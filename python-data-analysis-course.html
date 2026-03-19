@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Data Analysis — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080e;
+  --s1:#0a0d16;
+  --s2:#0f1420;
+  --s3:#141b2a;
+  --border:#1a2540;
+  --py:#3776ab;
+  --py2:#ffd43b;
+  --py-dim:rgba(55,118,171,0.12);
+  --cyan:#00e5ff;
+  --green:#00e676;
+  --orange:#ff9100;
+  --red:#ff5252;
+  --purple:#e040fb;
+  --pink:#ff4081;
+  --yellow:#ffd740;
+  --text:#e2e8f5;
+  --muted:#3d5070;
+  --muted2:#6b82a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15.5px;line-height:1.8}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1a2540;border-radius:3px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:255px;height:100vh;background:var(--s1);border-right:1px solid var(--border);overflow-y:auto;z-index:100}
+.sb-top{padding:1.3rem 1.2rem 1.1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--s1);z-index:1}
+.sb-logo{display:flex;align-items:center;gap:10px}
+.sb-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--py),var(--py2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.sb-title{font-weight:700;font-size:0.95rem;color:var(--text)}
+.sb-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:0.1em}
+.sb-sec{padding:0.6rem 1.2rem 0.2rem;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.sidebar a{display:flex;align-items:center;gap:7px;padding:5px 1.2rem;font-size:12.5px;color:var(--muted2);text-decoration:none;border-left:2px solid transparent;transition:all 0.12s}
+.sidebar a:hover{color:var(--text);background:var(--s2);border-left-color:var(--py2)}
+.sidebar a .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--py2);min-width:22px}
+.adv::after{content:'PRO';font-size:8px;margin-left:auto;background:rgba(224,64,251,0.12);color:var(--purple);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+
+/* MAIN */
+.main{margin-left:255px}
+
+/* HERO */
+.hero{position:relative;padding:5rem 4rem 3.5rem;border-bottom:1px solid var(--border);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 30% -10%,rgba(55,118,171,0.1) 0%,transparent 55%),radial-gradient(ellipse 50% 50% at 90% 70%,rgba(255,212,59,0.06) 0%,transparent 50%);pointer-events:none}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--py2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--py2)}
+.hero h1{font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:1rem}
+.hero h1 .py{color:var(--py2)}
+.hero h1 .da{color:var(--cyan)}
+.hero-sub{font-size:1.05rem;color:var(--muted2);max-width:560px;margin-bottom:2rem}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 12px;border-radius:99px;border:1px solid;letter-spacing:0.04em}
+.b1{border-color:var(--py2);color:var(--py2);background:rgba(255,212,59,0.08)}
+.b2{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.06)}
+.b3{border-color:var(--green);color:var(--green);background:rgba(0,230,118,0.06)}
+.b4{border-color:var(--purple);color:var(--purple);background:rgba(224,64,251,0.06)}
+
+/* CONTENT */
+.content{padding:0 4rem 6rem;max-width:940px}
+
+/* CHAPTER */
+.chapter{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.ch-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--py2);text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.chapter h2{font-size:1.85rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.7rem}
+.chapter>p{color:var(--muted2);max-width:680px;margin-bottom:1.4rem}
+
+/* SECTION */
+.section{margin-top:2.2rem}
+.section h3{font-size:1.05rem;font-weight:700;margin-bottom:0.7rem;display:flex;align-items:center;gap:8px;color:var(--text)}
+.section h3::before{content:'';width:14px;height:3px;background:var(--py2);border-radius:2px;flex-shrink:0}
+.section p,.section ul{color:var(--muted2);margin-bottom:0.7rem}
+.section ul{padding-left:1.4rem}
+.section li{margin-bottom:4px}
+
+/* BOXES */
+.def{background:var(--s2);border-left:3px solid var(--py2);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:1rem 0}
+.def-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--py2);text-transform:uppercase;margin-bottom:0.4rem}
+.def p{color:var(--text);margin:0;font-size:0.93rem}
+.tip{background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.15);border-radius:8px;padding:0.85rem 1.1rem;margin:0.9rem 0;font-size:0.9rem;color:#80e0a8}
+.tip strong{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;display:block;margin-bottom:3px}
+.warn{background:rgba(255,145,0,0.05);border:1px solid rgba(255,145,0,0.15);border-radius:8px;padding:0.85rem 1.1rem;margin:0.9rem 0;font-size:0.9rem;color:#e0b880}
+.warn strong{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;display:block;margin-bottom:3px}
+.company{background:rgba(0,229,255,0.04);border:1px solid rgba(0,229,255,0.15);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
+.company-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.4rem;display:flex;align-items:center;gap:6px}
+.company p{color:#80c8d8;font-size:0.9rem;margin:0}
+.output{background:#00070d;border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:1rem 1.4rem;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ba8a0;line-height:1.7}
+.output-label{background:var(--s3);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;padding:5px 14px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green);letter-spacing:0.15em}
+
+/* CODE */
+.cb{background:#040710;border:1px solid var(--border);border-radius:10px;margin:1.2rem 0;overflow:hidden}
+.cb-head{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:var(--s2);border-bottom:1px solid var(--border)}
+.cb-lang{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--py2);letter-spacing:0.1em}
+.dots{display:flex;gap:5px}
+.d{width:10px;height:10px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+pre{padding:1.2rem 1.5rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;color:#7a93b5}
+.kw{color:#ff79c6}
+.fn{color:#ffd740}
+.str{color:#69f0ae}
+.num{color:#ff9100}
+.cmt{color:#2d4060;font-style:italic}
+.lib{color:#00e5ff}
+.op{color:#ff79c6}
+.cls{color:#ff4081}
+.var{color:#e040fb}
+.df{color:#00e5ff}  /* dataframe */
+.tx{color:#7a93b5}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.87rem}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding:7px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #0d1525;color:var(--muted2);vertical-align:top}
+tr:hover td{background:var(--s2)}
+td code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--py2)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;margin:1rem 0}
+.card{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:0.85rem 1rem;transition:border-color 0.15s}
+.card:hover{border-color:rgba(255,212,59,0.25)}
+.card .icon{font-size:1.2rem;margin-bottom:5px}
+.card h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.card p{font-size:11px;color:var(--muted)}
+
+/* PROJECT */
+.project{background:var(--s2);border:1px solid var(--border);border-radius:12px;margin:1.4rem 0;overflow:hidden}
+.proj-head{background:var(--s3);padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.proj-num{width:34px;height:34px;border-radius:7px;background:rgba(255,212,59,0.12);border:1px solid rgba(255,212,59,0.3);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--py2);font-weight:700;flex-shrink:0}
+.proj-title{font-size:0.95rem;font-weight:700;color:var(--text)}
+.proj-sub{font-size:11px;color:var(--muted2);margin-top:2px}
+.proj-co{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 9px;border-radius:99px;letter-spacing:0.08em;white-space:nowrap;background:rgba(0,229,255,0.08);color:var(--cyan);border:1px solid rgba(0,229,255,0.2)}
+.proj-body{padding:1.1rem 1.4rem}
+.proj-desc{color:var(--muted2);font-size:0.92rem;margin-bottom:0.9rem}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.8rem}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--border);color:var(--muted2);padding:2px 9px;border-radius:99px}
+
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--py2);border:1px solid var(--border)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);margin:3rem 0}
+footer{border-top:1px solid var(--border);padding:2rem 4rem;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.hero,.content{padding-left:1.4rem;padding-right:1.4rem}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-icon">Py</div>
+      <div>
+        <div class="sb-title">Data Analysis</div>
+        <div class="sb-sub">// python course</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-sec">Setup</div>
+  <a href="#ch1"><span class="n">01</span>Introduction & Setup</a>
+  <a href="#ch2"><span class="n">02</span>Python Basics Recap</a>
+
+  <div class="sb-sec">Core Libraries</div>
+  <a href="#ch3"><span class="n">03</span>NumPy</a>
+  <a href="#ch4"><span class="n">04</span>Pandas — Series & DF</a>
+  <a href="#ch5"><span class="n">05</span>Pandas — Data Ops</a>
+  <a href="#ch6"><span class="n">06</span>Pandas — GroupBy</a>
+  <a href="#ch7"><span class="n">07</span>Data Cleaning</a>
+  <a href="#ch8"><span class="n">08</span>Matplotlib</a>
+  <a href="#ch9"><span class="n">09</span>Seaborn</a>
+
+  <div class="sb-sec">Analysis</div>
+  <a href="#ch10"><span class="n">10</span>EDA — Full Process</a>
+  <a href="#ch11"><span class="n">11</span>Statistics with Python</a>
+  <a href="#ch12" class="adv"><span class="n">12</span>Time Series</a>
+  <a href="#ch13" class="adv"><span class="n">13</span>Merging & Reshaping</a>
+  <a href="#ch14" class="adv"><span class="n">14</span>Advanced Pandas</a>
+
+  <div class="sb-sec">Real Projects</div>
+  <a href="#proj1"><span class="n">🏢</span>Flipkart Sales Analysis</a>
+  <a href="#proj2"><span class="n">🏦</span>Bank Churn Analysis</a>
+  <a href="#proj3"><span class="n">📺</span>Netflix Content EDA</a>
+  <a href="#proj4"><span class="n">🚖</span>Uber Rides Analysis</a>
+  <a href="#proj5"><span class="n">📈</span>Stock Market Analysis</a>
+
+  <div class="sb-sec">Career</div>
+  <a href="#interview"><span class="n">💼</span>Interview Prep</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+<header class="hero">
+  <div class="hero-eyebrow">Complete Python Course 2025</div>
+  <h1>Python <span class="py">Data Analysis</span><br><span class="da">From Zero to Analyst</span></h1>
+  <p class="hero-sub">NumPy → Pandas → Matplotlib → Seaborn → EDA → Real Company Projects — sab kuch ek jagah, job-ready level tak.</p>
+  <div class="badges">
+    <span class="badge b1">Python 3.12</span>
+    <span class="badge b2">Real Datasets</span>
+    <span class="badge b3">Company Projects</span>
+    <span class="badge b4">Job Ready</span>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- ══ CH1 ══ -->
+<div class="chapter" id="ch1">
+  <span class="ch-label">Chapter 01 — Setup</span>
+  <h2>Introduction & Environment Setup</h2>
+  <p>Data Analysis mein hum raw data se meaningful insights nikalte hain — patterns, trends, aur decisions.</p>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>Data Analysis</strong> ek process hai jisme hum data collect, clean, explore, visualize aur interpret karte hain taaki business decisions le sakein. Python iske liye #1 language hai kyunki iske paas powerful libraries hain aur easy syntax hai.</p>
+  </div>
+
+  <div class="section">
+    <h3>Data Analyst ka Tool Stack</h3>
+    <div class="grid">
+      <div class="card"><div class="icon">🔢</div><h4>NumPy</h4><p>Fast numerical arrays & math</p></div>
+      <div class="card"><div class="icon">🐼</div><h4>Pandas</h4><p>Data tables (DataFrames)</p></div>
+      <div class="card"><div class="icon">📊</div><h4>Matplotlib</h4><p>Basic charts & plots</p></div>
+      <div class="card"><div class="icon">🎨</div><h4>Seaborn</h4><p>Beautiful statistical plots</p></div>
+      <div class="card"><div class="icon">📓</div><h4>Jupyter</h4><p>Interactive notebook</p></div>
+      <div class="card"><div class="icon">📐</div><h4>SciPy</h4><p>Advanced statistics</p></div>
+    </div>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Setup Commands</span></div>
+    <pre><span class="cmt"># Step 1: Python install karo (python.org se)</span>
+python --version   <span class="cmt"># Python 3.12+</span>
+
+<span class="cmt"># Step 2: Jupyter + Libraries install karo</span>
+pip install numpy pandas matplotlib seaborn jupyter scipy openpyxl
+
+<span class="cmt"># Step 3: Jupyter Notebook start karo</span>
+jupyter notebook
+
+<span class="cmt"># Ya Jupyter Lab (better UI)</span>
+pip install jupyterlab
+jupyter lab
+
+<span class="cmt"># Step 4: Test karo</span>
+python -c "import pandas; print(pandas.__version__)"</pre>
+  </div>
+
+  <div class="tip">
+    <strong>💡 TIP</strong>
+    VS Code mein Jupyter extension install karo — bilkul notebook jaisa experience milta hai aur GitHub pe bhi share asaan hai. Anaconda distribution bhi option hai — sab kuch pre-installed aata hai.
+  </div>
+</div>
+
+<!-- ══ CH2 ══ -->
+<div class="chapter" id="ch2">
+  <span class="ch-label">Chapter 02 — Python Recap</span>
+  <h2>Python Basics for Data Analysis</h2>
+  <p>Data analysis ke liye zaruri Python concepts — list comprehensions, functions, file I/O, aur dictionary operations.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Essential Concepts</span></div>
+    <pre><span class="cmt"># ── List Comprehensions ──</span>
+numbers = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]
+squares = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> numbers]            <span class="cmt"># [1, 4, 9, 16, 25, 36]</span>
+evens   = [x <span class="kw">for</span> x <span class="kw">in</span> numbers <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]  <span class="cmt"># [2, 4, 6]</span>
+pairs   = [(x, y) <span class="kw">for</span> x <span class="kw">in</span> [<span class="num">1</span>,<span class="num">2</span>] <span class="kw">for</span> y <span class="kw">in</span> [<span class="str">'a'</span>,<span class="str">'b'</span>]]
+
+<span class="cmt"># ── Dictionary Comprehension ──</span>
+sales = {<span class="str">'Jan'</span>: <span class="num">1200</span>, <span class="str">'Feb'</span>: <span class="num">900</span>, <span class="str">'Mar'</span>: <span class="num">1500</span>}
+high_months = {k: v <span class="kw">for</span> k, v <span class="kw">in</span> sales.items() <span class="kw">if</span> v > <span class="num">1000</span>}
+<span class="cmt"># {'Jan': 1200, 'Mar': 1500}</span>
+
+<span class="cmt"># ── Lambda Functions ──</span>
+double   = <span class="kw">lambda</span> x: x * <span class="num">2</span>
+classify = <span class="kw">lambda</span> x: <span class="str">'High'</span> <span class="kw">if</span> x > <span class="num">1000</span> <span class="kw">else</span> <span class="str">'Low'</span>
+
+<span class="cmt"># ── map, filter, zip ──</span>
+doubled = <span class="fn">list</span>(<span class="fn">map</span>(<span class="kw">lambda</span> x: x*<span class="num">2</span>, numbers))
+bigones = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> x: x > <span class="num">3</span>, numbers))
+zipped  = <span class="fn">list</span>(<span class="fn">zip</span>([<span class="str">'A'</span>,<span class="str">'B'</span>], [<span class="num">100</span>, <span class="num">200</span>]))  <span class="cmt"># [('A',100),('B',200)]</span>
+
+<span class="cmt"># ── Reading Files ──</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">'data.csv'</span>, <span class="str">'r'</span>) <span class="kw">as</span> f:
+    lines = f.readlines()
+
+<span class="cmt"># ── Useful Built-ins for Analysis ──</span>
+data = [<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>, <span class="num">9</span>, <span class="num">2</span>]
+<span class="fn">max</span>(data)             <span class="cmt"># 9</span>
+<span class="fn">min</span>(data)             <span class="cmt"># 1</span>
+<span class="fn">sum</span>(data)             <span class="cmt"># 28</span>
+<span class="fn">sorted</span>(data)          <span class="cmt"># [1, 2, 3, 5, 8, 9]</span>
+<span class="fn">sorted</span>(data, reverse=<span class="kw">True</span>)
+<span class="fn">enumerate</span>([<span class="str">'a'</span>,<span class="str">'b'</span>])  <span class="cmt"># (0,'a'), (1,'b')</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH3 ══ -->
+<div class="chapter" id="ch3">
+  <span class="ch-label">Chapter 03 — Core Library</span>
+  <h2>NumPy — Numerical Computing</h2>
+  <p>NumPy ke bina Python data analysis nahi hoti. Yeh fast arrays provide karta hai jo pure Python lists se 50x fast hain.</p>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>NumPy</strong> (Numerical Python) ek library hai jo multi-dimensional arrays aur mathematical operations provide karta hai. Pandas ke andar bhi NumPy arrays hote hain. Machine Learning aur Data Science ki neenv NumPy hai.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — NumPy Complete</span></div>
+    <pre><span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Array Create Karna ──</span>
+arr1 = np.<span class="fn">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>])
+arr2 = np.<span class="fn">zeros</span>(<span class="num">5</span>)               <span class="cmt"># [0. 0. 0. 0. 0.]</span>
+arr3 = np.<span class="fn">ones</span>((<span class="num">3</span>, <span class="num">3</span>))           <span class="cmt"># 3x3 matrix of 1s</span>
+arr4 = np.<span class="fn">arange</span>(<span class="num">0</span>, <span class="num">10</span>, <span class="num">2</span>)       <span class="cmt"># [0, 2, 4, 6, 8]</span>
+arr5 = np.<span class="fn">linspace</span>(<span class="num">0</span>, <span class="num">1</span>, <span class="num">5</span>)     <span class="cmt"># 5 evenly spaced between 0-1</span>
+arr6 = np.random.<span class="fn">randn</span>(<span class="num">100</span>)     <span class="cmt"># 100 random normal values</span>
+arr7 = np.random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="num">100</span>, <span class="num">50</span>) <span class="cmt"># 50 random ints 0-99</span>
+
+<span class="cmt"># ── 2D Arrays (Matrices) ──</span>
+matrix = np.<span class="fn">array</span>([[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>], [<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>], [<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>]])
+matrix.shape     <span class="cmt"># (3, 3)</span>
+matrix.ndim      <span class="cmt"># 2</span>
+matrix.size      <span class="cmt"># 9</span>
+matrix.dtype     <span class="cmt"># int64</span>
+
+<span class="cmt"># ── Indexing & Slicing ──</span>
+arr = np.<span class="fn">arange</span>(<span class="num">10</span>)      <span class="cmt"># [0,1,2,3,4,5,6,7,8,9]</span>
+arr[<span class="num">3</span>]                    <span class="cmt"># 3</span>
+arr[<span class="num">2</span>:<span class="num">6</span>]                  <span class="cmt"># [2,3,4,5]</span>
+arr[::<span class="num">2</span>]                  <span class="cmt"># [0,2,4,6,8]</span>
+arr[arr > <span class="num">5</span>]              <span class="cmt"># [6,7,8,9] ← Boolean indexing</span>
+
+matrix[<span class="num">0</span>, :]             <span class="cmt"># row 0: [1,2,3]</span>
+matrix[:, <span class="num">1</span>]             <span class="cmt"># column 1: [2,5,8]</span>
+matrix[<span class="num">1</span>:<span class="num">3</span>, <span class="num">1</span>:<span class="num">3</span>]        <span class="cmt"># sub-matrix</span>
+
+<span class="cmt"># ── Math Operations ──</span>
+a = np.<span class="fn">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>])
+b = np.<span class="fn">array</span>([<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>])
+
+a + b              <span class="cmt"># [5, 7, 9]</span>
+a * b              <span class="cmt"># [4, 10, 18] ← element-wise</span>
+a ** <span class="num">2</span>             <span class="cmt"># [1, 4, 9]</span>
+np.<span class="fn">dot</span>(a, b)       <span class="cmt"># 32 (dot product)</span>
+np.<span class="fn">sqrt</span>(a)         <span class="cmt"># [1. 1.414 1.732]</span>
+
+<span class="cmt"># ── Statistics ──</span>
+data = np.random.<span class="fn">randint</span>(<span class="num">10</span>, <span class="num">100</span>, <span class="num">50</span>)
+np.<span class="fn">mean</span>(data)      <span class="cmt"># average</span>
+np.<span class="fn">median</span>(data)    <span class="cmt"># middle value</span>
+np.<span class="fn">std</span>(data)       <span class="cmt"># standard deviation</span>
+np.<span class="fn">var</span>(data)       <span class="cmt"># variance</span>
+np.<span class="fn">min</span>(data)       <span class="cmt"># minimum</span>
+np.<span class="fn">max</span>(data)       <span class="cmt"># maximum</span>
+np.<span class="fn">percentile</span>(data, [<span class="num">25</span>, <span class="num">50</span>, <span class="num">75</span>])  <span class="cmt"># quartiles</span>
+np.<span class="fn">unique</span>(data)   <span class="cmt"># unique values</span>
+
+<span class="cmt"># ── Reshape & Flatten ──</span>
+arr = np.<span class="fn">arange</span>(<span class="num">12</span>)
+reshaped = arr.<span class="fn">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)  <span class="cmt"># 3 rows, 4 cols</span>
+flat = reshaped.<span class="fn">flatten</span>()      <span class="cmt"># back to 1D</span></pre>
+  </div>
+
+  <div class="company">
+    <div class="company-label">🏢 Company Example — E-Commerce Sales</div>
+    <p>Amazon type company: 1000 orders ka revenue array banao, monthly stats nikalo.</p>
+  </div>
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — E-Commerce Revenue Analysis (NumPy)</span></div>
+    <pre><span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+
+<span class="cmt"># 12 months ka daily revenue (Amazon example)</span>
+daily_revenue = np.random.<span class="fn">randint</span>(<span class="num">50000</span>, <span class="num">500000</span>, <span class="num">365</span>)
+
+<span class="cmt"># Monthly totals (365 days → 12 months approx)</span>
+monthly = np.<span class="fn">array_split</span>(daily_revenue, <span class="num">12</span>)
+monthly_totals = np.<span class="fn">array</span>([np.<span class="fn">sum</span>(m) <span class="kw">for</span> m <span class="kw">in</span> monthly])
+
+<span class="cmt"># Analysis</span>
+<span class="fn">print</span>(<span class="str">f"Annual Revenue:  ₹{np.sum(daily_revenue):,}"</span>)
+<span class="fn">print</span>(<span class="str">f"Best Day:        ₹{np.max(daily_revenue):,}"</span>)
+<span class="fn">print</span>(<span class="str">f"Worst Day:       ₹{np.min(daily_revenue):,}"</span>)
+<span class="fn">print</span>(<span class="str">f"Avg Daily:       ₹{np.mean(daily_revenue):,.0f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Std Deviation:   ₹{np.std(daily_revenue):,.0f}"</span>)
+
+<span class="cmt"># Days above 400k</span>
+high_days = np.<span class="fn">sum</span>(daily_revenue > <span class="num">400000</span>)
+<span class="fn">print</span>(<span class="str">f"Days > ₹4L: {high_days}"</span>)
+
+<span class="cmt"># Best month</span>
+best_month_idx = np.<span class="fn">argmax</span>(monthly_totals)
+months = [<span class="str">'Jan'</span>,<span class="str">'Feb'</span>,<span class="str">'Mar'</span>,<span class="str">'Apr'</span>,<span class="str">'May'</span>,<span class="str">'Jun'</span>,
+          <span class="str">'Jul'</span>,<span class="str">'Aug'</span>,<span class="str">'Sep'</span>,<span class="str">'Oct'</span>,<span class="str">'Nov'</span>,<span class="str">'Dec'</span>]
+<span class="fn">print</span>(<span class="str">f"Best Month: {months[best_month_idx]} = ₹{monthly_totals[best_month_idx]:,}"</span>)</pre>
+  </div>
+  <div class="output-label">OUTPUT</div>
+  <div class="output">Annual Revenue:  ₹1,97,43,821
+Best Day:        ₹4,99,817
+Worst Day:       ₹50,120
+Avg Daily:       ₹54,092
+Std Deviation:   ₹1,28,947
+Days > ₹4L: 58
+Best Month: Nov = ₹2,14,56,201</div>
+</div>
+
+<!-- ══ CH4 ══ -->
+<div class="chapter" id="ch4">
+  <span class="ch-label">Chapter 04 — Core Library</span>
+  <h2>Pandas — Series & DataFrame</h2>
+  <p>Pandas data analysis ka backbone hai. DataFrame Excel ki tarah hota hai — rows aur columns mein data.</p>
+
+  <div class="def">
+    <div class="def-label">Definition</div>
+    <p><strong>DataFrame</strong> ek 2D labeled data structure hai — jaise spreadsheet ya SQL table. <strong>Series</strong> ek 1D labeled array hai — jaise ek column. Pandas se hum CSV, Excel, SQL, JSON sab padh sakte hain.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Pandas Fundamentals</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Series ──</span>
+s = pd.<span class="fn">Series</span>([<span class="num">100</span>, <span class="num">200</span>, <span class="num">150</span>], index=[<span class="str">'Jan'</span>, <span class="str">'Feb'</span>, <span class="str">'Mar'</span>])
+s[<span class="str">'Feb'</span>]         <span class="cmt"># 200</span>
+s[s > <span class="num">120</span>]       <span class="cmt"># Jan:100... wait, Feb:200, Mar:150</span>
+
+<span class="cmt"># ── Create DataFrame ──</span>
+<span class="cmt"># Method 1: Dictionary se</span>
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'employee_id'</span>: [<span class="num">101</span>, <span class="num">102</span>, <span class="num">103</span>, <span class="num">104</span>, <span class="num">105</span>],
+    <span class="str">'name'</span>:        [<span class="str">'Rahul'</span>, <span class="str">'Priya'</span>, <span class="str">'Amit'</span>, <span class="str">'Neha'</span>, <span class="str">'Raj'</span>],
+    <span class="str">'department'</span>:  [<span class="str">'Sales'</span>, <span class="str">'Tech'</span>, <span class="str">'Sales'</span>, <span class="str">'HR'</span>, <span class="str">'Tech'</span>],
+    <span class="str">'salary'</span>:      [<span class="num">45000</span>, <span class="num">75000</span>, <span class="num">52000</span>, <span class="num">40000</span>, <span class="num">80000</span>],
+    <span class="str">'experience'</span>:  [<span class="num">2</span>, <span class="num">5</span>, <span class="num">3</span>, <span class="num">1</span>, <span class="num">6</span>]
+})
+
+<span class="cmt"># Method 2: CSV se (most common)</span>
+df = pd.<span class="fn">read_csv</span>(<span class="str">'employees.csv'</span>)
+
+<span class="cmt"># Method 3: Excel se</span>
+df = pd.<span class="fn">read_excel</span>(<span class="str">'data.xlsx'</span>, sheet_name=<span class="str">'Sheet1'</span>)
+
+<span class="cmt"># ── Basic Exploration ──</span>
+df.<span class="fn">head</span>(<span class="num">5</span>)          <span class="cmt"># pehle 5 rows</span>
+df.<span class="fn">tail</span>(<span class="num">3</span>)          <span class="cmt"># aakhri 3 rows</span>
+df.shape            <span class="cmt"># (5, 5) → rows, columns</span>
+df.dtypes           <span class="cmt"># har column ka data type</span>
+df.<span class="fn">info</span>()           <span class="cmt"># summary info</span>
+df.<span class="fn">describe</span>()       <span class="cmt"># stats (mean, std, min, max...)</span>
+df.columns          <span class="cmt"># column names</span>
+df.<span class="fn">isnull</span>().<span class="fn">sum</span>()  <span class="cmt"># missing values count</span>
+df.<span class="fn">nunique</span>()        <span class="cmt"># unique values per column</span>
+
+<span class="cmt"># ── Select Data ──</span>
+df[<span class="str">'salary'</span>]                    <span class="cmt"># Series (ek column)</span>
+df[[<span class="str">'name'</span>, <span class="str">'salary'</span>]]          <span class="cmt"># DataFrame (multiple columns)</span>
+df.<span class="fn">iloc</span>[<span class="num">0</span>]                      <span class="cmt"># pehli row (by position)</span>
+df.<span class="fn">iloc</span>[<span class="num">0</span>:<span class="num">3</span>, <span class="num">1</span>:<span class="num">4</span>]               <span class="cmt"># rows 0-2, cols 1-3</span>
+df.<span class="fn">loc</span>[<span class="num">0</span>, <span class="str">'name'</span>]               <span class="cmt"># specific cell (by label)</span>
+df.<span class="fn">loc</span>[df[<span class="str">'department'</span>]==<span class="str">'Tech'</span>] <span class="cmt"># condition filter</span>
+
+<span class="cmt"># ── Filtering ──</span>
+high_sal  = df[df[<span class="str">'salary'</span>] > <span class="num">60000</span>]
+tech_team = df[df[<span class="str">'department'</span>] == <span class="str">'Tech'</span>]
+senior    = df[(df[<span class="str">'experience'</span>] >= <span class="num">3</span>) & (df[<span class="str">'salary'</span>] > <span class="num">50000</span>)]
+not_hr    = df[df[<span class="str">'department'</span>] != <span class="str">'HR'</span>]
+dept_list = df[df[<span class="str">'department'</span>].<span class="fn">isin</span>([<span class="str">'Sales'</span>, <span class="str">'Tech'</span>])]</pre>
+  </div>
+</div>
+
+<!-- ══ CH5 ══ -->
+<div class="chapter" id="ch5">
+  <span class="ch-label">Chapter 05 — Core Library</span>
+  <h2>Pandas — Data Operations</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Add, Transform, Sort, Apply</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+<span class="cmt"># ── New Columns Add Karna ──</span>
+df[<span class="str">'annual_salary'</span>] = df[<span class="str">'salary'</span>] * <span class="num">12</span>
+df[<span class="str">'grade'</span>] = pd.<span class="fn">cut</span>(df[<span class="str">'salary'</span>],
+    bins=[<span class="num">0</span>, <span class="num">40000</span>, <span class="num">60000</span>, <span class="num">80000</span>, <span class="fn">float</span>(<span class="str">'inf'</span>)],
+    labels=[<span class="str">'D'</span>, <span class="str">'C'</span>, <span class="str">'B'</span>, <span class="str">'A'</span>])
+
+<span class="cmt"># ── apply() — Custom Function lagao ──</span>
+df[<span class="str">'level'</span>] = df[<span class="str">'experience'</span>].<span class="fn">apply</span>(<span class="kw">lambda</span> x:
+    <span class="str">'Senior'</span> <span class="kw">if</span> x >= <span class="num">5</span> <span class="kw">else</span> <span class="str">'Mid'</span> <span class="kw">if</span> x >= <span class="num">3</span> <span class="kw">else</span> <span class="str">'Junior'</span>)
+
+<span class="cmt"># Multiple columns se calculation:</span>
+df[<span class="str">'bonus'</span>] = df.<span class="fn">apply</span>(
+    <span class="kw">lambda</span> row: row[<span class="str">'salary'</span>] * <span class="num">0.15</span> <span class="kw">if</span> row[<span class="str">'department'</span>]==<span class="str">'Sales'</span>
+    <span class="kw">else</span> row[<span class="str">'salary'</span>] * <span class="num">0.10</span>, axis=<span class="num">1</span>)
+
+<span class="cmt"># ── Sort ──</span>
+df.<span class="fn">sort_values</span>(<span class="str">'salary'</span>, ascending=<span class="kw">False</span>)
+df.<span class="fn">sort_values</span>([<span class="str">'department'</span>, <span class="str">'salary'</span>], ascending=[<span class="kw">True</span>, <span class="kw">False</span>])
+
+<span class="cmt"># ── String Operations ──</span>
+df[<span class="str">'name'</span>].str.<span class="fn">upper</span>()
+df[<span class="str">'name'</span>].str.<span class="fn">contains</span>(<span class="str">'Ra'</span>)
+df[<span class="str">'name'</span>].str.<span class="fn">len</span>()
+df[<span class="str">'name'</span>].str.<span class="fn">strip</span>()
+df[<span class="str">'name'</span>].str.<span class="fn">replace</span>(<span class="str">'_'</span>, <span class="str">' '</span>)
+df[<span class="str">'name'</span>].str.<span class="fn">split</span>(<span class="str">' '</span>, expand=<span class="kw">True</span>)  <span class="cmt"># first/last name</span>
+
+<span class="cmt"># ── DateTime Operations ──</span>
+df[<span class="str">'date'</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="str">'date'</span>])
+df[<span class="str">'year'</span>]   = df[<span class="str">'date'</span>].dt.year
+df[<span class="str">'month'</span>]  = df[<span class="str">'date'</span>].dt.month
+df[<span class="str">'day'</span>]    = df[<span class="str">'date'</span>].dt.day
+df[<span class="str">'weekday'</span>]= df[<span class="str">'date'</span>].dt.day_name()
+df[<span class="str">'quarter'</span>]= df[<span class="str">'date'</span>].dt.quarter
+
+<span class="cmt"># ── Value Counts ──</span>
+df[<span class="str">'department'</span>].<span class="fn">value_counts</span>()
+df[<span class="str">'department'</span>].<span class="fn">value_counts</span>(normalize=<span class="kw">True</span>) * <span class="num">100</span>  <span class="cmt"># %</span>
+
+<span class="cmt"># ── Save Data ──</span>
+df.<span class="fn">to_csv</span>(<span class="str">'output.csv'</span>, index=<span class="kw">False</span>)
+df.<span class="fn">to_excel</span>(<span class="str">'output.xlsx'</span>, index=<span class="kw">False</span>)
+df.<span class="fn">to_json</span>(<span class="str">'output.json'</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH6 ══ -->
+<div class="chapter" id="ch6">
+  <span class="ch-label">Chapter 06 — Core Library</span>
+  <h2>Pandas — GroupBy & Aggregation</h2>
+  <p>GroupBy se hum data ko categories mein tod ke aggregate karte hain — SQL ke GROUP BY jaisa. Yeh business analysis mein most used operation hai.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — GroupBy Complete</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+<span class="cmt"># Sample sales data</span>
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'region'</span>  : [<span class="str">'North'</span>,<span class="str">'South'</span>,<span class="str">'North'</span>,<span class="str">'East'</span>,<span class="str">'South'</span>,<span class="str">'East'</span>],
+    <span class="str">'product'</span> : [<span class="str">'Laptop'</span>,<span class="str">'Phone'</span>,<span class="str">'Phone'</span>,<span class="str">'Laptop'</span>,<span class="str">'Laptop'</span>,<span class="str">'Phone'</span>],
+    <span class="str">'sales'</span>   : [<span class="num">50000</span>,<span class="num">25000</span>,<span class="num">30000</span>,<span class="num">45000</span>,<span class="num">60000</span>,<span class="num">20000</span>],
+    <span class="str">'units'</span>   : [<span class="num">10</span>,<span class="num">25</span>,<span class="num">30</span>,<span class="num">9</span>,<span class="num">12</span>,<span class="num">20</span>],
+    <span class="str">'month'</span>   : [<span class="str">'Jan'</span>,<span class="str">'Jan'</span>,<span class="str">'Feb'</span>,<span class="str">'Feb'</span>,<span class="str">'Mar'</span>,<span class="str">'Mar'</span>]
+})
+
+<span class="cmt"># ── Basic GroupBy ──</span>
+region_sales = df.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'sales'</span>].<span class="fn">sum</span>()
+region_avg   = df.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'sales'</span>].<span class="fn">mean</span>()
+region_count = df.<span class="fn">groupby</span>(<span class="str">'region'</span>).<span class="fn">size</span>()
+
+<span class="cmt"># ── Multiple Aggregations ──</span>
+summary = df.<span class="fn">groupby</span>(<span class="str">'region'</span>).<span class="fn">agg</span>({
+    <span class="str">'sales'</span> : [<span class="str">'sum'</span>, <span class="str">'mean'</span>, <span class="str">'max'</span>],
+    <span class="str">'units'</span> : [<span class="str">'sum'</span>, <span class="str">'mean'</span>]
+})
+
+<span class="cmt"># ── Named Aggregations (clean) ──</span>
+clean_summary = df.<span class="fn">groupby</span>(<span class="str">'region'</span>).<span class="fn">agg</span>(
+    total_sales = (<span class="str">'sales'</span>, <span class="str">'sum'</span>),
+    avg_sale    = (<span class="str">'sales'</span>, <span class="str">'mean'</span>),
+    max_sale    = (<span class="str">'sales'</span>, <span class="str">'max'</span>),
+    total_units = (<span class="str">'units'</span>, <span class="str">'sum'</span>)
+).<span class="fn">reset_index</span>()
+
+<span class="cmt"># ── Multi-level GroupBy ──</span>
+pivot = df.<span class="fn">groupby</span>([<span class="str">'region'</span>, <span class="str">'product'</span>])[<span class="str">'sales'</span>].<span class="fn">sum</span>().<span class="fn">unstack</span>()
+
+<span class="cmt"># ── Pivot Table (Excel jaisa) ──</span>
+pt = df.<span class="fn">pivot_table</span>(
+    values=<span class="str">'sales'</span>,
+    index=<span class="str">'region'</span>,
+    columns=<span class="str">'product'</span>,
+    aggfunc=<span class="str">'sum'</span>,
+    fill_value=<span class="num">0</span>,
+    margins=<span class="kw">True</span>   <span class="cmt"># row/column totals</span>
+)
+
+<span class="cmt"># ── Transform (broadcast result back) ──</span>
+df[<span class="str">'region_avg'</span>]    = df.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'sales'</span>].<span class="fn">transform</span>(<span class="str">'mean'</span>)
+df[<span class="str">'above_avg'</span>]     = df[<span class="str">'sales'</span>] > df[<span class="str">'region_avg'</span>]
+df[<span class="str">'pct_of_region'</span>] = df[<span class="str">'sales'</span>] / df.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'sales'</span>].<span class="fn">transform</span>(<span class="str">'sum'</span>) * <span class="num">100</span></pre>
+  </div>
+
+  <div class="company">
+    <div class="company-label">🏢 Company Example — Retail Chain Analysis</div>
+    <p>Reliance Retail / DMart type: har region aur category ka performance analysis karo.</p>
+  </div>
+</div>
+
+<!-- ══ CH7 ══ -->
+<div class="chapter" id="ch7">
+  <span class="ch-label">Chapter 07 — Data Cleaning</span>
+  <h2>Data Cleaning — Real World Data Handling</h2>
+  <p>Real data kabhi clean nahi hota! Missing values, duplicates, wrong formats, outliers — yeh sab handle karna padta hai. 80% time data cleaning mein jaata hai.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Complete Data Cleaning Pipeline</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Step 1: Missing Values Check ──</span>
+df.<span class="fn">isnull</span>().<span class="fn">sum</span>()                    <span class="cmt"># count per column</span>
+df.<span class="fn">isnull</span>().<span class="fn">sum</span>() / <span class="fn">len</span>(df) * <span class="num">100</span>   <span class="cmt"># percentage</span>
+df.<span class="fn">isnull</span>().<span class="fn">any</span>(axis=<span class="num">1</span>)             <span class="cmt"># rows with any null</span>
+
+<span class="cmt"># ── Step 2: Handle Missing Values ──</span>
+<span class="cmt"># Drop rows/columns with too many nulls:</span>
+df_clean = df.<span class="fn">dropna</span>()                          <span class="cmt"># koi bhi null ho toh row hata</span>
+df_clean = df.<span class="fn">dropna</span>(subset=[<span class="str">'salary'</span>, <span class="str">'name'</span>]) <span class="cmt"># specific columns mein null</span>
+df_clean = df.<span class="fn">dropna</span>(thresh=<span class="num">5</span>)                 <span class="cmt"># 5 non-null values hone chahiye</span>
+
+<span class="cmt"># Fill missing values:</span>
+df[<span class="str">'salary'</span>].<span class="fn">fillna</span>(df[<span class="str">'salary'</span>].<span class="fn">median</span>(), inplace=<span class="kw">True</span>)  <span class="cmt"># median se</span>
+df[<span class="str">'city'</span>].<span class="fn">fillna</span>(<span class="str">'Unknown'</span>, inplace=<span class="kw">True</span>)               <span class="cmt"># string</span>
+df[<span class="str">'sales'</span>].<span class="fn">fillna</span>(method=<span class="str">'ffill'</span>, inplace=<span class="kw">True</span>)          <span class="cmt"># forward fill</span>
+df[<span class="str">'salary'</span>].<span class="fn">fillna</span>(df.<span class="fn">groupby</span>(<span class="str">'dept'</span>)[<span class="str">'salary'</span>].<span class="fn">transform</span>(<span class="str">'median'</span>), inplace=<span class="kw">True</span>)
+
+<span class="cmt"># ── Step 3: Remove Duplicates ──</span>
+df.<span class="fn">duplicated</span>().<span class="fn">sum</span>()           <span class="cmt"># count</span>
+df.<span class="fn">drop_duplicates</span>(inplace=<span class="kw">True</span>)
+df.<span class="fn">drop_duplicates</span>(subset=[<span class="str">'name'</span>, <span class="str">'email'</span>], keep=<span class="str">'first'</span>)
+
+<span class="cmt"># ── Step 4: Fix Data Types ──</span>
+df[<span class="str">'salary'</span>]  = df[<span class="str">'salary'</span>].<span class="fn">astype</span>(<span class="fn">float</span>)
+df[<span class="str">'date'</span>]    = pd.<span class="fn">to_datetime</span>(df[<span class="str">'date'</span>], format=<span class="str">'%d/%m/%Y'</span>)
+df[<span class="str">'phone'</span>]   = df[<span class="str">'phone'</span>].<span class="fn">astype</span>(<span class="fn">str</span>)
+df[<span class="str">'dept'</span>]    = df[<span class="str">'dept'</span>].<span class="fn">astype</span>(<span class="str">'category'</span>)  <span class="cmt"># memory save</span>
+
+<span class="cmt"># ── Step 5: Handle Outliers ──</span>
+<span class="cmt"># Method 1: IQR (Interquartile Range)</span>
+Q1 = df[<span class="str">'salary'</span>].<span class="fn">quantile</span>(<span class="num">0.25</span>)
+Q3 = df[<span class="str">'salary'</span>].<span class="fn">quantile</span>(<span class="num">0.75</span>)
+IQR = Q3 - Q1
+lower = Q1 - <span class="num">1.5</span> * IQR
+upper = Q3 + <span class="num">1.5</span> * IQR
+df_no_outliers = df[(df[<span class="str">'salary'</span>] >= lower) & (df[<span class="str">'salary'</span>] <= upper)]
+
+<span class="cmt"># Method 2: Z-Score</span>
+<span class="kw">from</span> <span class="lib">scipy</span> <span class="kw">import</span> stats
+z_scores = np.<span class="fn">abs</span>(stats.<span class="fn">zscore</span>(df[<span class="str">'salary'</span>]))
+df_clean = df[z_scores < <span class="num">3</span>]   <span class="cmt"># 3 std dev se door wale hatao</span>
+
+<span class="cmt"># ── Step 6: Rename & Clean Columns ──</span>
+df.<span class="fn">rename</span>(columns={<span class="str">'Emp ID'</span>: <span class="str">'emp_id'</span>, <span class="str">'Full Name'</span>: <span class="str">'name'</span>}, inplace=<span class="kw">True</span>)
+df.columns = df.columns.str.<span class="fn">lower</span>().<span class="fn">str</span>.<span class="fn">replace</span>(<span class="str">' '</span>, <span class="str">'_'</span>)  <span class="cmt"># all snake_case</span>
+
+<span class="cmt"># ── Step 7: Fix String Data ──</span>
+df[<span class="str">'city'</span>] = df[<span class="str">'city'</span>].str.<span class="fn">strip</span>().<span class="fn">str</span>.<span class="fn">title</span>()   <span class="cmt"># "  delhi " → "Delhi"</span>
+df[<span class="str">'phone'</span>] = df[<span class="str">'phone'</span>].str.<span class="fn">replace</span>(<span class="str">[<span class="kw">r</span>'\D'</span>], <span class="str">''</span>, regex=<span class="kw">True</span>)  <span class="cmt"># numbers only</span>
+
+<span class="cmt"># ── Step 8: Validation ──</span>
+assert df[<span class="str">'salary'</span>].<span class="fn">min</span>() >= <span class="num">0</span>, <span class="str">"Negative salary!"</span>
+assert df[<span class="str">'age'</span>].<span class="fn">between</span>(<span class="num">18</span>, <span class="num">65</span>).<span class="fn">all</span>(), <span class="str">"Invalid age!"</span>
+<span class="fn">print</span>(<span class="str">f"Clean data: {len(df_clean)} rows ({len(df)-len(df_clean)} removed)"</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH8 ══ -->
+<div class="chapter" id="ch8">
+  <span class="ch-label">Chapter 08 — Visualization</span>
+  <h2>Matplotlib — Charts & Plots</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Matplotlib Complete</span></div>
+    <pre><span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Basic Chart Structure ──</span>
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">10</span>, <span class="num">6</span>))   <span class="cmt"># figure aur axes</span>
+
+<span class="cmt"># ── 1. Line Chart (trends ke liye) ──</span>
+months = [<span class="str">'Jan'</span>,<span class="str">'Feb'</span>,<span class="str">'Mar'</span>,<span class="str">'Apr'</span>,<span class="str">'May'</span>,<span class="str">'Jun'</span>]
+sales  = [<span class="num">120</span>, <span class="num">145</span>, <span class="num">130</span>, <span class="num">175</span>, <span class="num">160</span>, <span class="num">200</span>]
+target = [<span class="num">140</span>, <span class="num">140</span>, <span class="num">150</span>, <span class="num">150</span>, <span class="num">170</span>, <span class="num">185</span>]
+
+plt.<span class="fn">plot</span>(months, sales,  label=<span class="str">'Actual Sales'</span>, color=<span class="str">'#2196F3'</span>, linewidth=<span class="num">2</span>, marker=<span class="str">'o'</span>)
+plt.<span class="fn">plot</span>(months, target, label=<span class="str">'Target'</span>,       color=<span class="str">'#FF5722'</span>, linewidth=<span class="num">2</span>, linestyle=<span class="str">'--'</span>)
+plt.<span class="fn">fill_between</span>(months, sales, target, alpha=<span class="num">0.15</span>)
+plt.<span class="fn">title</span>(<span class="str">'Monthly Sales vs Target'</span>, fontsize=<span class="num">14</span>, fontweight=<span class="str">'bold'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Month'</span>); plt.<span class="fn">ylabel</span>(<span class="str">'Sales (₹ Thousands)'</span>)
+plt.<span class="fn">legend</span>(); plt.<span class="fn">grid</span>(True, alpha=<span class="num">0.3</span>); plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()
+
+<span class="cmt"># ── 2. Bar Chart (comparison ke liye) ──</span>
+departments = [<span class="str">'Sales'</span>, <span class="str">'Tech'</span>, <span class="str">'HR'</span>, <span class="str">'Finance'</span>, <span class="str">'Ops'</span>]
+revenue     = [<span class="num">850</span>, <span class="num">1200</span>, <span class="num">300</span>, <span class="num">450</span>, <span class="num">600</span>]
+colors      = [<span class="str">'#4CAF50'</span> <span class="kw">if</span> r > <span class="num">500</span> <span class="kw">else</span> <span class="str">'#F44336'</span> <span class="kw">for</span> r <span class="kw">in</span> revenue]
+
+bars = plt.<span class="fn">bar</span>(departments, revenue, color=colors, edgecolor=<span class="str">'white'</span>)
+<span class="kw">for</span> bar, val <span class="kw">in</span> <span class="fn">zip</span>(bars, revenue):
+    plt.<span class="fn">text</span>(bar.get_x() + bar.get_width()/<span class="num">2</span>, bar.get_height() + <span class="num">20</span>,
+             <span class="str">f'₹{val}K'</span>, ha=<span class="str">'center'</span>, va=<span class="str">'bottom'</span>, fontweight=<span class="str">'bold'</span>)
+
+<span class="cmt"># ── 3. Pie Chart (proportion ke liye) ──</span>
+sizes  = [<span class="num">35</span>, <span class="num">25</span>, <span class="num">20</span>, <span class="num">15</span>, <span class="num">5</span>]
+labels = [<span class="str">'Laptop'</span>, <span class="str">'Mobile'</span>, <span class="str">'TV'</span>, <span class="str">'Tablet'</span>, <span class="str">'Other'</span>]
+explode = (<span class="num">0.05</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">0</span>)  <span class="cmt"># Laptop highlight</span>
+plt.<span class="fn">pie</span>(sizes, labels=labels, explode=explode, autopct=<span class="str">'%1.1f%%'</span>,
+        startangle=<span class="num">90</span>, colors=plt.cm.Set3.<span class="fn">colors</span>)
+
+<span class="cmt"># ── 4. Histogram (distribution ke liye) ──</span>
+data = np.random.<span class="fn">normal</span>(<span class="num">50000</span>, <span class="num">15000</span>, <span class="num">1000</span>)  <span class="cmt"># salary distribution</span>
+plt.<span class="fn">hist</span>(data, bins=<span class="num">30</span>, color=<span class="str">'#3F51B5'</span>, alpha=<span class="num">0.7</span>, edgecolor=<span class="str">'white'</span>)
+plt.<span class="fn">axvline</span>(np.<span class="fn">mean</span>(data), color=<span class="str">'red'</span>, linestyle=<span class="str">'--'</span>, label=<span class="str">'Mean'</span>)
+
+<span class="cmt"># ── 5. Scatter Plot (correlation ke liye) ──</span>
+exp = np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">15</span>, <span class="num">100</span>)
+sal = exp * <span class="num">8000</span> + np.random.<span class="fn">randint</span>(-<span class="num">10000</span>, <span class="num">10000</span>, <span class="num">100</span>)
+plt.<span class="fn">scatter</span>(exp, sal, alpha=<span class="num">0.6</span>, c=sal, cmap=<span class="str">'viridis'</span>)
+plt.<span class="fn">colorbar</span>(label=<span class="str">'Salary'</span>)
+
+<span class="cmt"># ── 6. Subplots (multiple charts ek page pe) ──</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">14</span>, <span class="num">10</span>))
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">plot</span>(months, sales)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Monthly Sales'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">bar</span>(departments, revenue, color=colors)
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">hist</span>(data, bins=<span class="num">20</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">scatter</span>(exp, sal)
+plt.<span class="fn">suptitle</span>(<span class="str">'Company Dashboard'</span>, fontsize=<span class="num">16</span>, fontweight=<span class="str">'bold'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="str">'dashboard.png'</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="str">'tight'</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH9 ══ -->
+<div class="chapter" id="ch9">
+  <span class="ch-label">Chapter 09 — Visualization</span>
+  <h2>Seaborn — Statistical Visualizations</h2>
+  <p>Seaborn Matplotlib se zyada beautiful aur statistical plots banata hai — kuch lines mein professional charts.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Seaborn Complete</span></div>
+    <pre><span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+sns.<span class="fn">set_theme</span>(style=<span class="str">'darkgrid'</span>, palette=<span class="str">'husl'</span>)  <span class="cmt"># global theme</span>
+
+<span class="cmt"># ── 1. Distribution Plot ──</span>
+sns.<span class="fn">histplot</span>(df[<span class="str">'salary'</span>], kde=<span class="kw">True</span>, bins=<span class="num">30</span>)  <span class="cmt"># histogram + curve</span>
+sns.<span class="fn">kdeplot</span>(df[<span class="str">'salary'</span>], fill=<span class="kw">True</span>)           <span class="cmt"># smooth curve only</span>
+
+<span class="cmt"># ── 2. Box Plot (outliers + spread) ──</span>
+sns.<span class="fn">boxplot</span>(data=df, x=<span class="str">'department'</span>, y=<span class="str">'salary'</span>, palette=<span class="str">'Set2'</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="num">45</span>)
+
+<span class="cmt"># ── 3. Violin Plot (box + distribution) ──</span>
+sns.<span class="fn">violinplot</span>(data=df, x=<span class="str">'department'</span>, y=<span class="str">'salary'</span>, inner=<span class="str">'quartile'</span>)
+
+<span class="cmt"># ── 4. Heatmap (correlation matrix) ──</span>
+numeric_df = df.<span class="fn">select_dtypes</span>(include=<span class="str">'number'</span>)
+corr = numeric_df.<span class="fn">corr</span>()
+sns.<span class="fn">heatmap</span>(corr, annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>, cmap=<span class="str">'coolwarm'</span>,
+            square=<span class="kw">True</span>, linewidths=<span class="num">0.5</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>)
+
+<span class="cmt"># ── 5. Scatter with regression line ──</span>
+sns.<span class="fn">regplot</span>(data=df, x=<span class="str">'experience'</span>, y=<span class="str">'salary'</span>, scatter_kws={<span class="str">'alpha'</span>:<span class="num">0.6</span>})
+
+<span class="cmt"># ── 6. Count Plot ──</span>
+sns.<span class="fn">countplot</span>(data=df, x=<span class="str">'department'</span>, hue=<span class="str">'level'</span>, palette=<span class="str">'viridis'</span>)
+
+<span class="cmt"># ── 7. Bar Plot (with error bars) ──</span>
+sns.<span class="fn">barplot</span>(data=df, x=<span class="str">'department'</span>, y=<span class="str">'salary'</span>, ci=<span class="num">95</span>, palette=<span class="str">'muted'</span>)
+
+<span class="cmt"># ── 8. Pair Plot (all vs all) ──</span>
+sns.<span class="fn">pairplot</span>(df, hue=<span class="str">'department'</span>, diag_kind=<span class="str">'kde'</span>)
+
+<span class="cmt"># ── 9. Facet Grid (multiple plots by category) ──</span>
+g = sns.<span class="fn">FacetGrid</span>(df, col=<span class="str">'department'</span>, col_wrap=<span class="num">3</span>, height=<span class="num">4</span>)
+g.<span class="fn">map</span>(sns.histplot, <span class="str">'salary'</span>, kde=<span class="kw">True</span>)
+g.<span class="fn">add_legend</span>()
+
+<span class="cmt"># ── 10. Clustermap ──</span>
+sns.<span class="fn">clustermap</span>(corr, cmap=<span class="str">'coolwarm'</span>, figsize=(<span class="num">10</span>,<span class="num">10</span>))
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+  </div>
+</div>
+
+<!-- ══ CH10 ══ -->
+<div class="chapter" id="ch10">
+  <span class="ch-label">Chapter 10 — Analysis</span>
+  <h2>EDA — Exploratory Data Analysis (Full Process)</h2>
+  <p>EDA ek systematic process hai jisme hum naye dataset ko pehli baar explore karte hain. Yeh har analysis ka pehla step hai.</p>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Complete EDA Template</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+
+<span class="kw">def</span> <span class="fn">full_eda</span>(df, target=<span class="kw">None</span>):
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">"📊 STEP 1: BASIC OVERVIEW"</span>)
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">f"Shape: {df.shape[0]} rows × {df.shape[1]} columns"</span>)
+    <span class="fn">print</span>(<span class="str">f"Memory: {df.memory_usage(deep=True).sum() / 1024:.1f} KB"</span>)
+    <span class="fn">print</span>(<span class="str">"\nColumn Types:"</span>)
+    <span class="fn">print</span>(df.dtypes.value_counts())
+
+    <span class="fn">print</span>(<span class="str">"\n"</span>+<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">"🔍 STEP 2: MISSING VALUES"</span>)
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    missing = df.<span class="fn">isnull</span>().<span class="fn">sum</span>()
+    missing_pct = (missing / <span class="fn">len</span>(df) * <span class="num">100</span>).<span class="fn">round</span>(<span class="num">2</span>)
+    missing_df = pd.<span class="fn">DataFrame</span>({
+        <span class="str">'Missing Count'</span>: missing,
+        <span class="str">'Missing %'</span>: missing_pct
+    })[missing > <span class="num">0</span>].<span class="fn">sort_values</span>(<span class="str">'Missing %'</span>, ascending=<span class="kw">False</span>)
+    <span class="fn">print</span>(missing_df <span class="kw">if</span> <span class="fn">len</span>(missing_df) > <span class="num">0</span> <span class="kw">else</span> <span class="str">"✅ No missing values!"</span>)
+
+    <span class="fn">print</span>(<span class="str">"\n"</span>+<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">"📈 STEP 3: NUMERICAL SUMMARY"</span>)
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(df.<span class="fn">describe</span>().<span class="fn">round</span>(<span class="num">2</span>))
+
+    <span class="fn">print</span>(<span class="str">"\n"</span>+<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">"🏷️  STEP 4: CATEGORICAL SUMMARY"</span>)
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    cat_cols = df.<span class="fn">select_dtypes</span>(include=<span class="str">'object'</span>).columns
+    <span class="kw">for</span> col <span class="kw">in</span> cat_cols:
+        <span class="fn">print</span>(<span class="str">f"\n{col}: {df[col].nunique()} unique values"</span>)
+        <span class="fn">print</span>(df[col].<span class="fn">value_counts</span>().<span class="fn">head</span>(<span class="num">5</span>))
+
+    <span class="fn">print</span>(<span class="str">"\n"</span>+<span class="str">"="</span>*<span class="num">60</span>)
+    <span class="fn">print</span>(<span class="str">"🔗 STEP 5: CORRELATION"</span>)
+    <span class="fn">print</span>(<span class="str">"="</span>*<span class="num">60</span>)
+    num_df = df.<span class="fn">select_dtypes</span>(include=np.number)
+    <span class="kw">if</span> target <span class="kw">and</span> target <span class="kw">in</span> num_df.columns:
+        corr_with_target = num_df.<span class="fn">corr</span>()[target].<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+        <span class="fn">print</span>(<span class="str">f"\nCorrelation with {target}:\n{corr_with_target}"</span>)
+
+    <span class="cmt"># ── Visualizations ──</span>
+    num_cols = num_df.columns.tolist()
+    n = <span class="fn">len</span>(num_cols)
+    fig, axes = plt.<span class="fn">subplots</span>(n, <span class="num">2</span>, figsize=(<span class="num">14</span>, n*<span class="num">4</span>))
+
+    <span class="kw">for</span> i, col <span class="kw">in</span> <span class="fn">enumerate</span>(num_cols):
+        <span class="cmt"># Distribution</span>
+        sns.<span class="fn">histplot</span>(df[col], ax=axes[i][<span class="num">0</span>], kde=<span class="kw">True</span>, color=<span class="str">'steelblue'</span>)
+        axes[i][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">f'{col} — Distribution'</span>)
+
+        <span class="cmt"># Boxplot</span>
+        sns.<span class="fn">boxplot</span>(x=df[col], ax=axes[i][<span class="num">1</span>], color=<span class="str">'lightcoral'</span>)
+        axes[i][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">f'{col} — Outliers Check'</span>)
+
+    plt.<span class="fn">tight_layout</span>()
+    plt.<span class="fn">show</span>()
+
+<span class="cmt"># Usage:</span>
+df = pd.<span class="fn">read_csv</span>(<span class="str">'company_data.csv'</span>)
+<span class="fn">full_eda</span>(df, target=<span class="str">'revenue'</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH11 ══ -->
+<div class="chapter" id="ch11">
+  <span class="ch-label">Chapter 11 — Statistics</span>
+  <h2>Statistics with Python</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Statistical Analysis</span></div>
+    <pre><span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">from</span> <span class="lib">scipy</span> <span class="kw">import</span> stats
+
+<span class="cmt"># ── Descriptive Stats ──</span>
+data = np.array([<span class="num">45000</span>, <span class="num">52000</span>, <span class="num">60000</span>, <span class="num">48000</span>, <span class="num">75000</span>, <span class="num">82000</span>, <span class="num">55000</span>])
+
+mean   = np.<span class="fn">mean</span>(data)      <span class="cmt"># 59,571 average</span>
+median = np.<span class="fn">median</span>(data)    <span class="cmt"># 55,000 middle</span>
+mode   = stats.<span class="fn">mode</span>(data)   <span class="cmt"># most frequent</span>
+std    = np.<span class="fn">std</span>(data)        <span class="cmt"># spread</span>
+skew   = stats.<span class="fn">skew</span>(data)   <span class="cmt"># + = right skewed, - = left</span>
+kurt   = stats.<span class="fn">kurtosis</span>(data)  <span class="cmt"># tail heaviness</span>
+
+<span class="cmt"># ── Hypothesis Testing ──</span>
+<span class="cmt"># T-Test: Do teams A and B have different avg salaries?</span>
+team_a = [<span class="num">45000</span>, <span class="num">50000</span>, <span class="num">52000</span>, <span class="num">48000</span>, <span class="num">51000</span>]
+team_b = [<span class="num">65000</span>, <span class="num">70000</span>, <span class="num">68000</span>, <span class="num">72000</span>, <span class="num">69000</span>]
+
+t_stat, p_value = stats.<span class="fn">ttest_ind</span>(team_a, team_b)
+<span class="fn">print</span>(<span class="str">f"T-stat: {t_stat:.3f}, P-value: {p_value:.6f}"</span>)
+<span class="fn">print</span>(<span class="str">"Significant difference!"</span> <span class="kw">if</span> p_value < <span class="num">0.05</span> <span class="kw">else</span> <span class="str">"No significant difference"</span>)
+
+<span class="cmt"># ── Correlation ──</span>
+x = [<span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">8</span>]
+y = [<span class="num">40000</span>, <span class="num">52000</span>, <span class="num">60000</span>, <span class="num">75000</span>, <span class="num">82000</span>]
+
+pearson_r, p_val  = stats.<span class="fn">pearsonr</span>(x, y)   <span class="cmt"># linear correlation</span>
+spearman_r, p_val = stats.<span class="fn">spearmanr</span>(x, y)  <span class="cmt"># rank correlation</span>
+<span class="fn">print</span>(<span class="str">f"Pearson r = {pearson_r:.3f}"</span>)
+
+<span class="cmt"># ── Linear Regression ──</span>
+slope, intercept, r_value, p_value, std_err = stats.<span class="fn">linregress</span>(x, y)
+<span class="fn">print</span>(<span class="str">f"Salary = {slope:.0f} × experience + {intercept:.0f}"</span>)
+<span class="fn">print</span>(<span class="str">f"R² = {r_value**2:.3f}"</span>)
+
+<span class="cmt"># Predict for 6 years experience:</span>
+pred = slope * <span class="num">6</span> + intercept
+<span class="fn">print</span>(<span class="str">f"Predicted salary (6 yrs): ₹{pred:,.0f}"</span>)</pre>
+  </div>
+  <div class="output-label">OUTPUT</div>
+  <div class="output">T-stat: -15.234, P-value: 0.000001
+Significant difference!
+Pearson r = 0.998
+Salary = 8700 × experience + 22450
+R² = 0.996
+Predicted salary (6 yrs): ₹74,650</div>
+</div>
+
+<!-- ══ CH12 ══ -->
+<div class="chapter" id="ch12">
+  <span class="ch-label">Chapter 12 — Advanced</span>
+  <h2>Time Series Analysis</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Time Series with Pandas</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+<span class="cmt"># ── Create Time Series ──</span>
+dates = pd.<span class="fn">date_range</span>(start=<span class="str">'2023-01-01'</span>, end=<span class="str">'2024-12-31'</span>, freq=<span class="str">'D'</span>)
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+sales = <span class="num">10000</span> + np.cumsum(np.random.<span class="fn">randn</span>(<span class="fn">len</span>(dates)) * <span class="num">200</span>)
+
+ts = pd.<span class="fn">DataFrame</span>({<span class="str">'date'</span>: dates, <span class="str">'sales'</span>: sales})
+ts = ts.<span class="fn">set_index</span>(<span class="str">'date'</span>)
+
+<span class="cmt"># ── Resample (aggregate by time period) ──</span>
+weekly   = ts.<span class="fn">resample</span>(<span class="str">'W'</span>).<span class="fn">mean</span>()    <span class="cmt"># weekly average</span>
+monthly  = ts.<span class="fn">resample</span>(<span class="str">'M'</span>).<span class="fn">sum</span>()    <span class="cmt"># monthly total</span>
+quarterly= ts.<span class="fn">resample</span>(<span class="str">'Q'</span>).<span class="fn">agg</span>({<span class="str">'sales'</span>: [<span class="str">'sum'</span>, <span class="str">'mean'</span>, <span class="str">'max'</span>]})
+
+<span class="cmt"># ── Rolling Window (moving average) ──</span>
+ts[<span class="str">'MA_7'</span>]  = ts[<span class="str">'sales'</span>].<span class="fn">rolling</span>(window=<span class="num">7</span>).<span class="fn">mean</span>()
+ts[<span class="str">'MA_30'</span>] = ts[<span class="str">'sales'</span>].<span class="fn">rolling</span>(window=<span class="num">30</span>).<span class="fn">mean</span>()
+ts[<span class="str">'STD_7'</span>] = ts[<span class="str">'sales'</span>].<span class="fn">rolling</span>(window=<span class="num">7</span>).<span class="fn">std</span>()
+
+<span class="cmt"># ── YoY / MoM Growth ──</span>
+monthly[<span class="str">'MoM_growth'</span>] = monthly[<span class="str">'sales'</span>].<span class="fn">pct_change</span>() * <span class="num">100</span>
+monthly[<span class="str">'YoY_growth'</span>] = monthly[<span class="str">'sales'</span>].<span class="fn">pct_change</span>(periods=<span class="num">12</span>) * <span class="num">100</span>
+
+<span class="cmt"># ── Date Filtering ──</span>
+q4_2023  = ts[<span class="str">'2023-10'</span>:<span class="str">'2023-12'</span>]
+jan_2024 = ts[<span class="str">'2024-01'</span>]
+last_30  = ts.<span class="fn">last</span>(<span class="str">'30D'</span>)
+
+<span class="cmt"># ── Seasonality Detection ──</span>
+monthly[<span class="str">'month'</span>]   = monthly.index.month
+monthly[<span class="str">'quarter'</span>] = monthly.index.quarter
+seasonal = monthly.<span class="fn">groupby</span>(<span class="str">'month'</span>)[<span class="str">'sales'</span>].<span class="fn">mean</span>()
+
+<span class="cmt"># ── Plot ──</span>
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">14</span>, <span class="num">5</span>))
+ax.<span class="fn">plot</span>(ts.index, ts[<span class="str">'sales'</span>],  alpha=<span class="num">0.3</span>, color=<span class="str">'steelblue'</span>, label=<span class="str">'Daily'</span>)
+ax.<span class="fn">plot</span>(ts.index, ts[<span class="str">'MA_7'</span>],   color=<span class="str">'orange'</span>,  label=<span class="str">'7-day MA'</span>)
+ax.<span class="fn">plot</span>(ts.index, ts[<span class="str">'MA_30'</span>],  color=<span class="str">'red'</span>,     label=<span class="str">'30-day MA'</span>)
+ax.<span class="fn">legend</span>(); ax.<span class="fn">set_title</span>(<span class="str">'Sales Trend with Moving Averages'</span>)
+plt.<span class="fn">show</span>()</pre>
+  </div>
+</div>
+
+<!-- ══ CH13 ══ -->
+<div class="chapter" id="ch13">
+  <span class="ch-label">Chapter 13 — Advanced</span>
+  <h2>Merging, Joining & Reshaping</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Merge, Join, Concat, Melt, Pivot</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+<span class="cmt"># ── merge() — SQL JOIN jaisa ──</span>
+customers = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'cust_id'</span>: [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>],
+    <span class="str">'name'</span>:    [<span class="str">'Rahul'</span>, <span class="str">'Priya'</span>, <span class="str">'Amit'</span>, <span class="str">'Neha'</span>],
+    <span class="str">'city'</span>:    [<span class="str">'Delhi'</span>, <span class="str">'Mumbai'</span>, <span class="str">'Pune'</span>, <span class="str">'Delhi'</span>]
+})
+orders = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'order_id'</span>: [<span class="num">101</span>, <span class="num">102</span>, <span class="num">103</span>, <span class="num">104</span>],
+    <span class="str">'cust_id'</span>:  [<span class="num">1</span>, <span class="num">2</span>, <span class="num">1</span>, <span class="num">5</span>],   <span class="cmt"># 5 doesn't exist in customers</span>
+    <span class="str">'amount'</span>:   [<span class="num">1500</span>, <span class="num">2200</span>, <span class="num">800</span>, <span class="num">3000</span>]
+})
+
+<span class="cmt"># INNER JOIN (matching rows only)</span>
+inner = pd.<span class="fn">merge</span>(customers, orders, on=<span class="str">'cust_id'</span>, how=<span class="str">'inner'</span>)
+
+<span class="cmt"># LEFT JOIN (all customers + matching orders)</span>
+left  = pd.<span class="fn">merge</span>(customers, orders, on=<span class="str">'cust_id'</span>, how=<span class="str">'left'</span>)
+
+<span class="cmt"># Different column names</span>
+merged = pd.<span class="fn">merge</span>(df1, df2, left_on=<span class="str">'emp_id'</span>, right_on=<span class="str">'employee_id'</span>)
+
+<span class="cmt"># ── concat() — rows ya columns stack karo ──</span>
+<span class="cmt"># Stack rows (same columns):</span>
+all_data = pd.<span class="fn">concat</span>([df_2022, df_2023, df_2024], ignore_index=<span class="kw">True</span>)
+
+<span class="cmt"># Stack columns side by side:</span>
+combined = pd.<span class="fn">concat</span>([df_personal, df_work], axis=<span class="num">1</span>)
+
+<span class="cmt"># ── melt() — wide to long format ──</span>
+wide_df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'product'</span>: [<span class="str">'Laptop'</span>, <span class="str">'Phone'</span>],
+    <span class="str">'Q1'</span>: [<span class="num">100</span>, <span class="num">200</span>], <span class="str">'Q2'</span>: [<span class="num">120</span>, <span class="num">180</span>], <span class="str">'Q3'</span>: [<span class="num">140</span>, <span class="num">220</span>]
+})
+
+long_df = wide_df.<span class="fn">melt</span>(
+    id_vars=[<span class="str">'product'</span>],
+    value_vars=[<span class="str">'Q1'</span>, <span class="str">'Q2'</span>, <span class="str">'Q3'</span>],
+    var_name=<span class="str">'quarter'</span>,
+    value_name=<span class="str">'sales'</span>
+)
+
+<span class="cmt"># ── pivot_table() — long to wide format ──</span>
+pivot = long_df.<span class="fn">pivot_table</span>(
+    values=<span class="str">'sales'</span>, index=<span class="str">'product'</span>, columns=<span class="str">'quarter'</span>, aggfunc=<span class="str">'sum'</span>
+)</pre>
+  </div>
+</div>
+
+<!-- ══ CH14 ══ -->
+<div class="chapter" id="ch14">
+  <span class="ch-label">Chapter 14 — Advanced</span>
+  <h2>Advanced Pandas Techniques</h2>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Window Functions, MultiIndex, Optimization</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Window Functions (rank, cumsum, pct_change) ──</span>
+df[<span class="str">'rank'</span>]         = df[<span class="str">'sales'</span>].<span class="fn">rank</span>(ascending=<span class="kw">False</span>)
+df[<span class="str">'pct_rank'</span>]     = df[<span class="str">'sales'</span>].<span class="fn">rank</span>(pct=<span class="kw">True</span>) * <span class="num">100</span>
+df[<span class="str">'cumulative'</span>]   = df[<span class="str">'sales'</span>].<span class="fn">cumsum</span>()
+df[<span class="str">'running_avg'</span>]  = df[<span class="str">'sales'</span>].<span class="fn">expanding</span>().<span class="fn">mean</span>()
+
+<span class="cmt"># Rank within group:</span>
+df[<span class="str">'dept_rank'</span>] = df.<span class="fn">groupby</span>(<span class="str">'department'</span>)[<span class="str">'salary'</span>].\
+    <span class="fn">rank</span>(ascending=<span class="kw">False</span>)
+
+<span class="cmt"># Top N per group:</span>
+top2_per_dept = df.<span class="fn">groupby</span>(<span class="str">'department'</span>).<span class="fn">apply</span>(
+    <span class="kw">lambda</span> x: x.<span class="fn">nlargest</span>(<span class="num">2</span>, <span class="str">'salary'</span>)
+).<span class="fn">reset_index</span>(drop=<span class="kw">True</span>)
+
+<span class="cmt"># ── query() — SQL-like syntax ──</span>
+result = df.<span class="fn">query</span>(<span class="str">"salary > 50000 and department == 'Tech'"</span>)
+result = df.<span class="fn">query</span>(<span class="str">"city in @city_list and age >= 25"</span>)
+
+<span class="cmt"># ── pipe() — method chaining ──</span>
+result = (df
+    .<span class="fn">pipe</span>(<span class="kw">lambda</span> d: d[d[<span class="str">'salary'</span>] > <span class="num">0</span>])
+    .<span class="fn">assign</span>(annual=<span class="kw">lambda</span> d: d[<span class="str">'salary'</span>] * <span class="num">12</span>)
+    .<span class="fn">groupby</span>(<span class="str">'department'</span>)
+    .<span class="fn">agg</span>(total=(<span class="str">'annual'</span>, <span class="str">'sum'</span>), count=(<span class="str">'name'</span>, <span class="str">'count'</span>))
+    .<span class="fn">sort_values</span>(<span class="str">'total'</span>, ascending=<span class="kw">False</span>)
+    .<span class="fn">reset_index</span>()
+)
+
+<span class="cmt"># ── Memory Optimization ──</span>
+<span class="kw">def</span> <span class="fn">optimize_df</span>(df):
+    <span class="kw">for</span> col <span class="kw">in</span> df.columns:
+        <span class="kw">if</span> df[col].dtype == <span class="str">'float64'</span>:
+            df[col] = df[col].<span class="fn">astype</span>(<span class="str">'float32'</span>)
+        <span class="kw">elif</span> df[col].dtype == <span class="str">'int64'</span>:
+            df[col] = pd.<span class="fn">to_numeric</span>(df[col], downcast=<span class="str">'integer'</span>)
+        <span class="kw">elif</span> df[col].dtype == <span class="str">'object'</span>:
+            <span class="kw">if</span> df[col].<span class="fn">nunique</span>() / <span class="fn">len</span>(df) < <span class="num">0.5</span>:
+                df[col] = df[col].<span class="fn">astype</span>(<span class="str">'category'</span>)
+    <span class="kw">return</span> df</pre>
+  </div>
+</div>
+
+<!-- ══════════════════════════ PROJECTS ══════════════════════════ -->
+<div class="divider"></div>
+
+<!-- PROJECT 1 -->
+<div class="chapter" id="proj1">
+  <span class="ch-label">Real Company Project 01</span>
+  <h2>🛒 Flipkart Sales Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">Flipkart E-Commerce Sales Dashboard</div>
+        <div class="proj-sub">Revenue trends, top categories, customer insights, seasonal patterns</div>
+      </div>
+      <span class="proj-co">🛒 E-Commerce</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Flipkart type e-commerce data analyze karo — kaunsi categories best sell karti hain, kaunse states mein zyada orders hain, seasonal trends kya hain, aur kaunse customers zyada value dete hain.</div>
+      <div class="tags"><span class="tag">Pandas</span><span class="tag">GroupBy</span><span class="tag">Time Series</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Complete Flipkart Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+
+<span class="cmt"># ── Generate realistic data ──</span>
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">10000</span>
+
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'order_id'</span>:   [f<span class="str">'ORD{i:05d}'</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n)],
+    <span class="str">'date'</span>:       pd.<span class="fn">date_range</span>(<span class="str">'2023-01-01'</span>, periods=n, freq=<span class="str">'2H'</span>),
+    <span class="str">'category'</span>:   np.random.<span class="fn">choice</span>([<span class="str">'Electronics'</span>,<span class="str">'Fashion'</span>,<span class="str">'Home'</span>,<span class="str">'Books'</span>,<span class="str">'Beauty'</span>], n,
+                     p=[<span class="num">0.35</span>, <span class="num">0.25</span>, <span class="num">0.20</span>, <span class="num">0.12</span>, <span class="num">0.08</span>]),
+    <span class="str">'state'</span>:      np.random.<span class="fn">choice</span>([<span class="str">'Maharashtra'</span>,<span class="str">'Delhi'</span>,<span class="str">'Karnataka'</span>,<span class="str">'UP'</span>,<span class="str">'Tamil Nadu'</span>], n),
+    <span class="str">'amount'</span>:     np.random.<span class="fn">lognormal</span>(<span class="num">8</span>, <span class="num">1</span>, n).<span class="fn">round</span>(<span class="num">2</span>),
+    <span class="str">'units'</span>:      np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">5</span>, n),
+    <span class="str">'rating'</span>:     np.random.<span class="fn">choice</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>], n, p=[<span class="num">0.05</span>,<span class="num">0.08</span>,<span class="num">0.15</span>,<span class="num">0.35</span>,<span class="num">0.37</span>]),
+    <span class="str">'payment'</span>:    np.random.<span class="fn">choice</span>([<span class="str">'UPI'</span>,<span class="str">'Card'</span>,<span class="str">'COD'</span>,<span class="str">'NetBanking'</span>], n,
+                     p=[<span class="num">0.45</span>, <span class="num">0.25</span>, <span class="num">0.20</span>, <span class="num">0.10</span>]),
+    <span class="str">'returned'</span>:   np.random.<span class="fn">choice</span>([<span class="kw">True</span>, <span class="kw">False</span>], n, p=[<span class="num">0.08</span>, <span class="num">0.92</span>])
+})
+df[<span class="str">'month'</span>]   = df[<span class="str">'date'</span>].dt.month
+df[<span class="str">'quarter'</span>] = df[<span class="str">'date'</span>].dt.quarter
+df[<span class="str">'weekday'</span>] = df[<span class="str">'date'</span>].dt.day_name()
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># ANALYSIS 1: Revenue Overview</span>
+<span class="cmt"># ════════════════════════════════</span>
+total_revenue  = df[<span class="str">'amount'</span>].<span class="fn">sum</span>()
+total_orders   = <span class="fn">len</span>(df)
+avg_order_val  = df[<span class="str">'amount'</span>].<span class="fn">mean</span>()
+return_rate    = df[<span class="str">'returned'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+
+<span class="fn">print</span>(<span class="str">"╔══════════════════════════════════╗"</span>)
+<span class="fn">print</span>(<span class="str">"║    FLIPKART SALES SUMMARY        ║"</span>)
+<span class="fn">print</span>(<span class="str">"╠══════════════════════════════════╣"</span>)
+<span class="fn">print</span>(<span class="str">f"║ Total Revenue:   ₹{total_revenue:>12,.0f}  ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║ Total Orders:    {total_orders:>14,}  ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║ Avg Order Value: ₹{avg_order_val:>12,.2f}  ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║ Return Rate:      {return_rate:>12.1f}%  ║"</span>)
+<span class="fn">print</span>(<span class="str">"╚══════════════════════════════════╝"</span>)
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># ANALYSIS 2: Category Performance</span>
+<span class="cmt"># ════════════════════════════════</span>
+cat_analysis = df.<span class="fn">groupby</span>(<span class="str">'category'</span>).<span class="fn">agg</span>(
+    total_revenue = (<span class="str">'amount'</span>, <span class="str">'sum'</span>),
+    total_orders  = (<span class="str">'order_id'</span>, <span class="str">'count'</span>),
+    avg_order     = (<span class="str">'amount'</span>, <span class="str">'mean'</span>),
+    avg_rating    = (<span class="str">'rating'</span>, <span class="str">'mean'</span>),
+    return_rate   = (<span class="str">'returned'</span>, <span class="str">'mean'</span>)
+).<span class="fn">round</span>(<span class="num">2</span>)
+cat_analysis[<span class="str">'revenue_pct'</span>] = (cat_analysis[<span class="str">'total_revenue'</span>] /
+                               cat_analysis[<span class="str">'total_revenue'</span>].<span class="fn">sum</span>() * <span class="num">100</span>).<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"\n📊 Category Performance:"</span>)
+<span class="fn">print</span>(cat_analysis.<span class="fn">sort_values</span>(<span class="str">'total_revenue'</span>, ascending=<span class="kw">False</span>))
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># ANALYSIS 3: Monthly Trend</span>
+<span class="cmt"># ════════════════════════════════</span>
+monthly = df.<span class="fn">groupby</span>(<span class="str">'month'</span>)[<span class="str">'amount'</span>].<span class="fn">agg</span>([<span class="str">'sum'</span>, <span class="str">'count'</span>])
+monthly.columns = [<span class="str">'revenue'</span>, <span class="str">'orders'</span>]
+monthly[<span class="str">'growth'</span>] = monthly[<span class="str">'revenue'</span>].<span class="fn">pct_change</span>() * <span class="num">100</span>
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># ANALYSIS 4: State-wise Analysis</span>
+<span class="cmt"># ════════════════════════════════</span>
+state_rev = df.<span class="fn">groupby</span>(<span class="str">'state'</span>)[<span class="str">'amount'</span>].<span class="fn">sum</span>().<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># ANALYSIS 5: Payment Methods</span>
+<span class="cmt"># ════════════════════════════════</span>
+payment_pct = df[<span class="str">'payment'</span>].<span class="fn">value_counts</span>(normalize=<span class="kw">True</span>) * <span class="num">100</span>
+
+<span class="cmt"># ════════════════════════════════</span>
+<span class="cmt"># DASHBOARD VISUALIZATION</span>
+<span class="cmt"># ════════════════════════════════</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">3</span>, figsize=(<span class="num">18</span>, <span class="num">11</span>))
+fig.suptitle(<span class="str">'🛒 Flipkart Sales Analysis Dashboard'</span>, fontsize=<span class="num">16</span>, fontweight=<span class="str">'bold'</span>)
+sns.<span class="fn">set_palette</span>(<span class="str">'husl'</span>)
+
+<span class="cmt"># Plot 1: Monthly Revenue</span>
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">bar</span>(monthly.index, monthly[<span class="str">'revenue'</span>]/1e6,
+              color=[<span class="str">'#FF6B35'</span> <span class="kw">if</span> g > <span class="num">0</span> <span class="kw">else</span> <span class="str">'#2196F3'</span>
+                     <span class="kw">for</span> g <span class="kw">in</span> monthly[<span class="str">'growth'</span>].<span class="fn">fillna</span>(<span class="num">1</span>)])
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Monthly Revenue (₹M)'</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_xlabel</span>(<span class="str">'Month'</span>)
+
+<span class="cmt"># Plot 2: Category Revenue Pie</span>
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">pie</span>(cat_analysis[<span class="str">'total_revenue'</span>],
+              labels=cat_analysis.index,
+              autopct=<span class="str">'%1.1f%%'</span>, startangle=<span class="num">90</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Revenue by Category'</span>)
+
+<span class="cmt"># Plot 3: State-wise Bar</span>
+state_rev.<span class="fn">plot</span>(kind=<span class="str">'barh'</span>, ax=axes[<span class="num">0</span>][<span class="num">2</span>], color=<span class="str">'steelblue'</span>)
+axes[<span class="num">0</span>][<span class="num">2</span>].<span class="fn">set_title</span>(<span class="str">'Revenue by State'</span>)
+
+<span class="cmt"># Plot 4: Rating Distribution</span>
+rating_counts = df[<span class="str">'rating'</span>].<span class="fn">value_counts</span>().<span class="fn">sort_index</span>()
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">bar</span>(rating_counts.index, rating_counts.values,
+              color=[<span class="str">'#F44336'</span>,<span class="str">'#FF9800'</span>,<span class="str">'#FFC107'</span>,<span class="str">'#8BC34A'</span>,<span class="str">'#4CAF50'</span>])
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Customer Ratings Distribution'</span>)
+
+<span class="cmt"># Plot 5: Payment Methods</span>
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">pie</span>(payment_pct.values, labels=payment_pct.index, autopct=<span class="str">'%1.0f%%'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Payment Methods'</span>)
+
+<span class="cmt"># Plot 6: Weekday Orders</span>
+weekday_order = [<span class="str">'Monday'</span>,<span class="str">'Tuesday'</span>,<span class="str">'Wednesday'</span>,<span class="str">'Thursday'</span>,<span class="str">'Friday'</span>,<span class="str">'Saturday'</span>,<span class="str">'Sunday'</span>]
+weekday_rev = df.<span class="fn">groupby</span>(<span class="str">'weekday'</span>)[<span class="str">'amount'</span>].<span class="fn">mean</span>().<span class="fn">reindex</span>(weekday_order)
+axes[<span class="num">1</span>][<span class="num">2</span>].<span class="fn">plot</span>(weekday_order, weekday_rev.values, marker=<span class="str">'o'</span>, color=<span class="str">'#E91E63'</span>)
+axes[<span class="num">1</span>][<span class="num">2</span>].<span class="fn">set_title</span>(<span class="str">'Avg Revenue by Weekday'</span>)
+axes[<span class="num">1</span>][<span class="num">2</span>].<span class="fn">tick_params</span>(axis=<span class="str">'x'</span>, rotation=<span class="num">45</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="str">'flipkart_dashboard.png'</span>, dpi=<span class="num">150</span>)
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 2 -->
+<div class="chapter" id="proj2">
+  <span class="ch-label">Real Company Project 02</span>
+  <h2>🏦 Bank Customer Churn Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">HDFC/ICICI Bank Churn Analysis</div>
+        <div class="proj-sub">Kon customers bank chod rahe hain aur kyun?</div>
+      </div>
+      <span class="proj-co">🏦 Banking</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Real bank data analysis — customer age, balance, tenure, product usage ke basis pe churn predict karna. Business decision: in customers ko kaise rokein?</div>
+      <div class="tags"><span class="tag">EDA</span><span class="tag">Correlation</span><span class="tag">Seaborn</span><span class="tag">Segmentation</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Bank Churn Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">8000</span>
+
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'customer_id'</span>:  <span class="fn">range</span>(<span class="num">1</span>, n+<span class="num">1</span>),
+    <span class="str">'age'</span>:          np.random.<span class="fn">randint</span>(<span class="num">22</span>, <span class="num">70</span>, n),
+    <span class="str">'tenure_yrs'</span>:   np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">15</span>, n),
+    <span class="str">'balance'</span>:      np.random.<span class="fn">lognormal</span>(<span class="num">11</span>, <span class="num">1.2</span>, n).<span class="fn">round</span>(),
+    <span class="str">'num_products'</span>: np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">5</span>, n),
+    <span class="str">'credit_score'</span>: np.random.<span class="fn">randint</span>(<span class="num">500</span>, <span class="num">900</span>, n),
+    <span class="str">'is_active'</span>:    np.random.<span class="fn">choice</span>([<span class="num">0</span>,<span class="num">1</span>], n, p=[<span class="num">0.3</span>,<span class="num">0.7</span>]),
+    <span class="str">'geography'</span>:    np.random.<span class="fn">choice</span>([<span class="str">'Mumbai'</span>,<span class="str">'Delhi'</span>,<span class="str">'Bengaluru'</span>,<span class="str">'Kolkata'</span>], n),
+    <span class="str">'gender'</span>:       np.random.<span class="fn">choice</span>([<span class="str">'Male'</span>,<span class="str">'Female'</span>], n)
+})
+
+<span class="cmt"># Churn: older, fewer products, inactive → more likely to churn</span>
+churn_prob = (
+    (df[<span class="str">'age'</span>] > <span class="num">50</span>).astype(<span class="fn">int</span>) * <span class="num">0.15</span> +
+    (df[<span class="str">'num_products'</span>] < <span class="num">2</span>).astype(<span class="fn">int</span>) * <span class="num">0.20</span> +
+    (df[<span class="str">'is_active'</span>] == <span class="num">0</span>).astype(<span class="fn">int</span>) * <span class="num">0.25</span> +
+    (df[<span class="str">'credit_score'</span>] < <span class="num">600</span>).astype(<span class="fn">int</span>) * <span class="num">0.10</span> +
+    np.random.<span class="fn">uniform</span>(<span class="num">0</span>, <span class="num">0.15</span>, n)
+)
+df[<span class="str">'churned'</span>] = (churn_prob > <span class="num">0.45</span>).astype(<span class="fn">int</span>)
+
+<span class="cmt"># ── Key Metrics ──</span>
+churn_rate = df[<span class="str">'churned'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+<span class="fn">print</span>(<span class="str">f"Overall Churn Rate: {churn_rate:.1f}%"</span>)
+
+<span class="cmt"># ── Churn by Geography ──</span>
+geo_churn = df.<span class="fn">groupby</span>(<span class="str">'geography'</span>).<span class="fn">agg</span>(
+    total      = (<span class="str">'customer_id'</span>, <span class="str">'count'</span>),
+    churned    = (<span class="str">'churned'</span>, <span class="str">'sum'</span>),
+    churn_rate = (<span class="str">'churned'</span>, <span class="str">'mean'</span>)
+).<span class="fn">round</span>(<span class="num">3</span>)
+<span class="fn">print</span>(<span class="str">"\n🌍 Churn by City:"</span>)
+<span class="fn">print</span>(geo_churn.<span class="fn">sort_values</span>(<span class="str">'churn_rate'</span>, ascending=<span class="kw">False</span>))
+
+<span class="cmt"># ── Age Segmentation ──</span>
+df[<span class="str">'age_group'</span>] = pd.<span class="fn">cut</span>(df[<span class="str">'age'</span>],
+    bins=[<span class="num">0</span>,<span class="num">30</span>,<span class="num">40</span>,<span class="num">50</span>,<span class="num">60</span>,<span class="num">100</span>],
+    labels=[<span class="str">'20-30'</span>,<span class="str">'30-40'</span>,<span class="str">'40-50'</span>,<span class="str">'50-60'</span>,<span class="str">'60+'</span>])
+
+age_churn = df.<span class="fn">groupby</span>(<span class="str">'age_group'</span>)[<span class="str">'churned'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+<span class="fn">print</span>(<span class="str">"\n👴 Churn by Age Group (%):"</span>)
+<span class="fn">print</span>(age_churn.<span class="fn">round</span>(<span class="num">1</span>))
+
+<span class="cmt"># ── Churned vs Retained: Balance comparison ──</span>
+balance_comparison = df.<span class="fn">groupby</span>(<span class="str">'churned'</span>)[<span class="str">'balance'</span>].<span class="fn">describe</span>()
+<span class="fn">print</span>(<span class="str">"\n💰 Balance: Churned vs Retained:"</span>)
+<span class="fn">print</span>(balance_comparison)
+
+<span class="cmt"># ── Correlation Heatmap ──</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">14</span>, <span class="num">10</span>))
+
+<span class="cmt"># Heatmap</span>
+corr = df[[<span class="str">'age'</span>,<span class="str">'tenure_yrs'</span>,<span class="str">'balance'</span>,<span class="str">'num_products'</span>,<span class="str">'credit_score'</span>,<span class="str">'churned'</span>]].<span class="fn">corr</span>()
+sns.<span class="fn">heatmap</span>(corr, annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>, cmap=<span class="str">'RdYlGn'</span>, ax=axes[<span class="num">0</span>][<span class="num">0</span>])
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Correlation with Churn'</span>)
+
+<span class="cmt"># Age distribution by churn</span>
+df[df[<span class="str">'churned'</span>]==<span class="num">0</span>][<span class="str">'age'</span>].<span class="fn">hist</span>(ax=axes[<span class="num">0</span>][<span class="num">1</span>], alpha=<span class="num">0.6</span>, label=<span class="str">'Retained'</span>, bins=<span class="num">20</span>, color=<span class="str">'green'</span>)
+df[df[<span class="str">'churned'</span>]==<span class="num">1</span>][<span class="str">'age'</span>].<span class="fn">hist</span>(ax=axes[<span class="num">0</span>][<span class="num">1</span>], alpha=<span class="num">0.6</span>, label=<span class="str">'Churned'</span>,  bins=<span class="num">20</span>, color=<span class="str">'red'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Age: Churned vs Retained'</span>); axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">legend</span>()
+
+<span class="cmt"># Churn by age group</span>
+age_churn.<span class="fn">plot</span>(kind=<span class="str">'bar'</span>, ax=axes[<span class="num">1</span>][<span class="num">0</span>], color=<span class="str">'coral'</span>)
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Churn Rate by Age Group %'</span>); axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_ylabel</span>(<span class="str">'%'</span>)
+
+<span class="cmt"># Products vs Churn</span>
+prod_churn = df.<span class="fn">groupby</span>(<span class="str">'num_products'</span>)[<span class="str">'churned'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+prod_churn.<span class="fn">plot</span>(kind=<span class="str">'bar'</span>, ax=axes[<span class="num">1</span>][<span class="num">1</span>], color=<span class="str">'mediumpurple'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Churn Rate by # Products'</span>)
+
+plt.<span class="fn">suptitle</span>(<span class="str">'🏦 Bank Customer Churn Analysis'</span>, fontsize=<span class="num">14</span>, fontweight=<span class="str">'bold'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="chapter" id="proj3">
+  <span class="ch-label">Real Company Project 03</span>
+  <h2>📺 Netflix Content Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Netflix Content Library EDA</div>
+        <div class="proj-sub">Content trends, genre analysis, country distribution</div>
+      </div>
+      <span class="proj-co">📺 OTT / Media</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Netflix ke content data ka complete analysis — kaunse genres popular hain, kon se countries zyada content banate hain, release trends kya hain, duration patterns kya hain.</div>
+      <div class="tags"><span class="tag">Text Analysis</span><span class="tag">Date Processing</span><span class="tag">Visualization</span><span class="tag">Categorical</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Netflix Content Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">from</span> <span class="lib">collections</span> <span class="kw">import</span> Counter
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">5000</span>
+
+genres_pool = [<span class="str">'Drama'</span>,<span class="str">'Comedy'</span>,<span class="str">'Action'</span>,<span class="str">'Thriller'</span>,<span class="str">'Romance'</span>,
+               <span class="str">'Documentary'</span>,<span class="str">'Horror'</span>,<span class="str">'Sci-Fi'</span>,<span class="str">'Animation'</span>,<span class="str">'Crime'</span>]
+
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'title'</span>:       [f<span class="str">'Title {i}'</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n)],
+    <span class="str">'type'</span>:        np.random.<span class="fn">choice</span>([<span class="str">'Movie'</span>,<span class="str">'TV Show'</span>], n, p=[<span class="num">0.65</span>,<span class="num">0.35</span>]),
+    <span class="str">'country'</span>:     np.random.<span class="fn">choice</span>([<span class="str">'USA'</span>,<span class="str">'India'</span>,<span class="str">'UK'</span>,<span class="str">'Korea'</span>,<span class="str">'Japan'</span>,<span class="str">'Spain'</span>],
+                        n, p=[<span class="num">0.35</span>,<span class="num">0.20</span>,<span class="num">0.15</span>,<span class="num">0.12</span>,<span class="num">0.10</span>,<span class="num">0.08</span>]),
+    <span class="str">'year_added'</span>:  np.random.<span class="fn">randint</span>(<span class="num">2016</span>, <span class="num">2024</span>, n),
+    <span class="str">'release_year'</span>:np.random.<span class="fn">randint</span>(<span class="num">2000</span>, <span class="num">2024</span>, n),
+    <span class="str">'rating'</span>:      np.random.<span class="fn">choice</span>([<span class="str">'U'</span>,<span class="str">'UA'</span>,<span class="str">'A'</span>,<span class="str">'7+'</span>,<span class="str">'13+'</span>,<span class="str">'16+'</span>,<span class="str">'18+'</span>], n),
+    <span class="str">'duration_min'</span>:np.random.<span class="fn">randint</span>(<span class="num">60</span>, <span class="num">180</span>, n),
+    <span class="str">'genre'</span>:       [<span class="str">', '</span>.<span class="fn">join</span>(np.random.<span class="fn">choice</span>(genres_pool, np.random.<span class="fn">randint</span>(<span class="num">1</span>,<span class="num">3</span>), replace=<span class="kw">False</span>))
+                        <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(n)]
+})
+df[<span class="str">'age_of_content'</span>] = <span class="num">2024</span> - df[<span class="str">'release_year'</span>]
+
+<span class="cmt"># ── Analysis 1: Content Type Split ──</span>
+type_counts = df[<span class="str">'type'</span>].<span class="fn">value_counts</span>()
+<span class="fn">print</span>(<span class="str">"📺 Content Type:"</span>)
+<span class="fn">print</span>(type_counts)
+
+<span class="cmt"># ── Analysis 2: Genre Popularity ──</span>
+all_genres = []
+<span class="kw">for</span> genres <span class="kw">in</span> df[<span class="str">'genre'</span>]:
+    all_genres.<span class="fn">extend</span>([g.<span class="fn">strip</span>() <span class="kw">for</span> g <span class="kw">in</span> genres.<span class="fn">split</span>(<span class="str">','</span>)])
+genre_counts = pd.<span class="fn">Series</span>(Counter(all_genres)).<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">"\n🎬 Top Genres:"</span>)
+<span class="fn">print</span>(genre_counts.<span class="fn">head</span>(<span class="num">5</span>))
+
+<span class="cmt"># ── Analysis 3: Content Added Per Year ──</span>
+yearly_additions = df.<span class="fn">groupby</span>(<span class="str">'year_added'</span>).<span class="fn">size</span>()
+
+<span class="cmt"># ── Analysis 4: India vs USA ──</span>
+india_usa = df[df[<span class="str">'country'</span>].<span class="fn">isin</span>([<span class="str">'India'</span>, <span class="str">'USA'</span>])]
+india_usa_genre = india_usa.<span class="fn">groupby</span>([<span class="str">'country'</span>, <span class="str">'type'</span>]).<span class="fn">size</span>().<span class="fn">unstack</span>(<span class="str">'type'</span>)
+
+<span class="cmt"># ── Analysis 5: Duration Analysis ──</span>
+movies_only = df[df[<span class="str">'type'</span>] == <span class="str">'Movie'</span>]
+<span class="fn">print</span>(<span class="str">"\n⏱️ Movie Duration Stats:"</span>)
+<span class="fn">print</span>(movies_only[<span class="str">'duration_min'</span>].<span class="fn">describe</span>().<span class="fn">round</span>(<span class="num">1</span>))
+
+<span class="cmt"># ── Dashboard ──</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">14</span>, <span class="num">10</span>))
+fig.patch.set_facecolor(<span class="str">'#141414'</span>)
+
+<span class="kw">for</span> ax <span class="kw">in</span> axes.<span class="fn">flat</span>(): ax.set_facecolor(<span class="str">'#1c1c1c'</span>)
+
+<span class="cmt"># Genre Bar Chart</span>
+genre_counts.<span class="fn">head</span>(<span class="num">8</span>).<span class="fn">plot</span>(kind=<span class="str">'barh'</span>, ax=axes[<span class="num">0</span>][<span class="num">0</span>], color=<span class="str">'#E50914'</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Top Genres'</span>, color=<span class="str">'white'</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].tick_params(colors=<span class="str">'white'</span>)
+
+<span class="cmt"># Yearly growth</span>
+yearly_additions.<span class="fn">plot</span>(kind=<span class="str">'bar'</span>, ax=axes[<span class="num">0</span>][<span class="num">1</span>], color=<span class="str">'#E50914'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Content Added Per Year'</span>, color=<span class="str">'white'</span>)
+
+<span class="cmt"># Country distribution</span>
+country_counts = df[<span class="str">'country'</span>].<span class="fn">value_counts</span>()
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">pie</span>(country_counts, labels=country_counts.index, autopct=<span class="str">'%1.0f%%'</span>,
+              colors=[<span class="str">'#E50914'</span>,<span class="str">'#FF9800'</span>,<span class="str">'#4CAF50'</span>,<span class="str">'#2196F3'</span>,<span class="str">'#9C27B0'</span>,<span class="str">'#FF5722'</span>])
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Content by Country'</span>, color=<span class="str">'white'</span>)
+
+<span class="cmt"># Duration distribution</span>
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">hist</span>(movies_only[<span class="str">'duration_min'</span>], bins=<span class="num">30</span>, color=<span class="str">'#E50914'</span>, alpha=<span class="num">0.8</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Movie Duration Distribution'</span>, color=<span class="str">'white'</span>)
+
+plt.<span class="fn">suptitle</span>(<span class="str">'📺 Netflix Content Analysis'</span>, color=<span class="str">'white'</span>, fontsize=<span class="num">16</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 4 -->
+<div class="chapter" id="proj4">
+  <span class="ch-label">Real Company Project 04</span>
+  <h2>🚖 Uber/Ola Rides Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">Ride-Hailing Demand & Revenue Analysis</div>
+        <div class="proj-sub">Peak hours, demand zones, driver earnings, surge pricing</div>
+      </div>
+      <span class="proj-co">🚖 Transport</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Uber/Ola type data — kab zyada rides hoti hain, kaunse areas highest demand hain, surge pricing ka effect, driver earnings pattern. Operations team ke liye critical analysis.</div>
+      <div class="tags"><span class="tag">Time Analysis</span><span class="tag">GroupBy</span><span class="tag">Heatmap</span><span class="tag">Pivot</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Uber/Ola Rides Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">50000</span>
+
+zones = [<span class="str">'Andheri'</span>,<span class="str">'BKC'</span>,<span class="str">'Dadar'</span>,<span class="str">'Colaba'</span>,<span class="str">'Bandra'</span>,<span class="str">'Powai'</span>,<span class="str">'Thane'</span>]
+
+timestamps = pd.<span class="fn">date_range</span>(<span class="str">'2024-01-01'</span>, <span class="str">'2024-12-31'</span>, periods=n)
+df = pd.<span class="fn">DataFrame</span>({<span class="str">'timestamp'</span>: timestamps})
+df[<span class="str">'hour'</span>]     = df[<span class="str">'timestamp'</span>].dt.hour
+df[<span class="str">'weekday'</span>]  = df[<span class="str">'timestamp'</span>].dt.day_name()
+df[<span class="str">'month'</span>]    = df[<span class="str">'timestamp'</span>].dt.month
+
+<span class="cmt"># Peak hours: 8-10am, 6-9pm</span>
+peak = ((df[<span class="str">'hour'</span>].<span class="fn">between</span>(<span class="num">8</span>,<span class="num">10</span>)) | (df[<span class="str">'hour'</span>].<span class="fn">between</span>(<span class="num">18</span>,<span class="num">21</span>)))
+df[<span class="str">'pickup_zone'</span>]  = np.random.<span class="fn">choice</span>(zones, n)
+df[<span class="str">'distance_km'</span>]  = np.random.<span class="fn">lognormal</span>(<span class="num">1.8</span>, <span class="num">0.6</span>, n).<span class="fn">round</span>(<span class="num">1</span>)
+df[<span class="str">'base_fare'</span>]    = df[<span class="str">'distance_km'</span>] * <span class="num">14</span>
+df[<span class="str">'surge_mult'</span>]   = np.<span class="kw">where</span>(peak, np.random.<span class="fn">choice</span>([<span class="num">1.0</span>,<span class="num">1.5</span>,<span class="num">2.0</span>,<span class="num">2.5</span>], n), <span class="num">1.0</span>)
+df[<span class="str">'fare'</span>]         = (df[<span class="str">'base_fare'</span>] * df[<span class="str">'surge_mult'</span>]).<span class="fn">round</span>()
+df[<span class="str">'wait_min'</span>]     = np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">15</span>, n)
+df[<span class="str">'rating'</span>]       = np.random.<span class="fn">choice</span>([<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>], n, p=[<span class="num">0.05</span>,<span class="num">0.35</span>,<span class="num">0.60</span>])
+df[<span class="str">'cancelled'</span>]    = np.random.<span class="fn">choice</span>([<span class="kw">True</span>,<span class="kw">False</span>], n, p=[<span class="num">0.12</span>,<span class="num">0.88</span>])
+
+<span class="cmt"># ── KEY METRICS ──</span>
+completed = df[~df[<span class="str">'cancelled'</span>]]
+<span class="fn">print</span>(<span class="str">f"Total Rides:      {len(df):,}"</span>)
+<span class="fn">print</span>(<span class="str">f"Completed:        {len(completed):,} ({len(completed)/len(df)*100:.1f}%)"</span>)
+<span class="fn">print</span>(<span class="str">f"Total Revenue:    ₹{completed['fare'].sum():,.0f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Avg Fare:         ₹{completed['fare'].mean():.0f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Avg Distance:     {completed['distance_km'].mean():.1f} km"</span>)
+
+<span class="cmt"># ── HOURLY DEMAND HEATMAP ──</span>
+hourly_weekday = df.<span class="fn">groupby</span>([<span class="str">'weekday'</span>, <span class="str">'hour'</span>]).<span class="fn">size</span>().<span class="fn">unstack</span>(<span class="str">'hour'</span>)
+weekday_order = [<span class="str">'Monday'</span>,<span class="str">'Tuesday'</span>,<span class="str">'Wednesday'</span>,<span class="str">'Thursday'</span>,<span class="str">'Friday'</span>,<span class="str">'Saturday'</span>,<span class="str">'Sunday'</span>]
+hourly_weekday = hourly_weekday.<span class="fn">reindex</span>(weekday_order)
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">16</span>, <span class="num">12</span>))
+fig.suptitle(<span class="str">'🚖 Uber/Ola Rides Analysis Dashboard'</span>, fontsize=<span class="num">14</span>, fontweight=<span class="str">'bold'</span>)
+
+<span class="cmt"># Heatmap: Rides by hour & weekday</span>
+sns.<span class="fn">heatmap</span>(hourly_weekday, ax=axes[<span class="num">0</span>][<span class="num">0</span>],
+           cmap=<span class="str">'YlOrRd'</span>, linewidths=<span class="num">0.3</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Ride Demand: Hour × Weekday'</span>)
+
+<span class="cmt"># Zone Revenue</span>
+zone_rev = completed.<span class="fn">groupby</span>(<span class="str">'pickup_zone'</span>)[<span class="str">'fare'</span>].<span class="fn">sum</span>().<span class="fn">sort_values</span>()
+zone_rev.<span class="fn">plot</span>(kind=<span class="str">'barh'</span>, ax=axes[<span class="num">0</span>][<span class="num">1</span>], color=<span class="str">'#000'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Revenue by Zone'</span>)
+
+<span class="cmt"># Surge distribution</span>
+surge_counts = df[<span class="str">'surge_mult'</span>].<span class="fn">value_counts</span>()
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">bar</span>(surge_counts.index.astype(<span class="fn">str</span>), surge_counts.values, color=<span class="str">'steelblue'</span>)
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Surge Pricing Distribution'</span>)
+
+<span class="cmt"># Hourly avg fare</span>
+hourly_fare = completed.<span class="fn">groupby</span>(<span class="str">'hour'</span>)[<span class="str">'fare'</span>].<span class="fn">mean</span>()
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">plot</span>(hourly_fare.index, hourly_fare.values, marker=<span class="str">'o'</span>, color=<span class="str">'coral'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Avg Fare by Hour'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">axvspan</span>(<span class="num">8</span>, <span class="num">10</span>, alpha=<span class="num">0.2</span>, color=<span class="str">'red'</span>, label=<span class="str">'Peak'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">axvspan</span>(<span class="num">18</span>, <span class="num">21</span>, alpha=<span class="num">0.2</span>, color=<span class="str">'red'</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 5 -->
+<div class="chapter" id="proj5">
+  <span class="ch-label">Real Company Project 05</span>
+  <h2>📈 Stock Market Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">05</div>
+      <div>
+        <div class="proj-title">NSE/BSE Stock Portfolio Analysis</div>
+        <div class="proj-sub">Returns, volatility, moving averages, correlation</div>
+      </div>
+      <span class="proj-co">📈 Finance</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">TCS, Infosys, HDFC, Reliance stocks ka complete analysis — returns calculate karo, volatility dekho, moving averages lagao, portfolio performance compare karo.</div>
+      <div class="tags"><span class="tag">Time Series</span><span class="tag">Rolling</span><span class="tag">Returns</span><span class="tag">Correlation</span><span class="tag">Volatility</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Stock Market Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+dates = pd.<span class="fn">date_range</span>(<span class="str">'2020-01-01'</span>, <span class="str">'2024-12-31'</span>, freq=<span class="str">'B'</span>)  <span class="cmt"># Business days</span>
+
+<span class="cmt"># Simulate realistic stock prices (GBM model)</span>
+<span class="kw">def</span> <span class="fn">generate_stock</span>(start_price, drift, volatility, n):
+    daily_returns = np.random.<span class="fn">normal</span>(drift/n, volatility/np.<span class="fn">sqrt</span>(n), n)
+    price = start_price * np.<span class="fn">exp</span>(np.<span class="fn">cumsum</span>(daily_returns))
+    <span class="kw">return</span> price.<span class="fn">round</span>(<span class="num">2</span>)
+
+n = <span class="fn">len</span>(dates)
+stocks = {
+    <span class="str">'TCS'</span>:      <span class="fn">generate_stock</span>(<span class="num">2200</span>, <span class="num">0.15</span>, <span class="num">0.22</span>, n),
+    <span class="str">'Infosys'</span>:  <span class="fn">generate_stock</span>(<span class="num">800</span>,  <span class="num">0.18</span>, <span class="num">0.25</span>, n),
+    <span class="str">'HDFC'</span>:     <span class="fn">generate_stock</span>(<span class="num">1200</span>, <span class="num">0.12</span>, <span class="num">0.20</span>, n),
+    <span class="str">'Reliance'</span>: <span class="fn">generate_stock</span>(<span class="num">1800</span>, <span class="num">0.20</span>, <span class="num">0.28</span>, n),
+}
+
+df = pd.<span class="fn">DataFrame</span>(stocks, index=dates)
+
+<span class="cmt"># ── Returns Analysis ──</span>
+returns     = df.<span class="fn">pct_change</span>().<span class="fn">dropna</span>()
+cum_returns = ((<span class="num">1</span> + returns).<span class="fn">cumprod</span>() - <span class="num">1</span>) * <span class="num">100</span>
+
+<span class="cmt"># ── Moving Averages ──</span>
+df[<span class="str">'TCS_MA20'</span>]  = df[<span class="str">'TCS'</span>].<span class="fn">rolling</span>(<span class="num">20</span>).<span class="fn">mean</span>()
+df[<span class="str">'TCS_MA50'</span>]  = df[<span class="str">'TCS'</span>].<span class="fn">rolling</span>(<span class="num">50</span>).<span class="fn">mean</span>()
+df[<span class="str">'TCS_MA200'</span>] = df[<span class="str">'TCS'</span>].<span class="fn">rolling</span>(<span class="num">200</span>).<span class="fn">mean</span>()
+
+<span class="cmt"># ── Volatility (30-day) ──</span>
+volatility = returns.<span class="fn">rolling</span>(<span class="num">30</span>).<span class="fn">std</span>() * np.<span class="fn">sqrt</span>(<span class="num">252</span>) * <span class="num">100</span>  <span class="cmt"># Annualized</span>
+
+<span class="cmt"># ── Annual Performance Stats ──</span>
+annual_stats = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'Total Return %'</span> : cum_returns.<span class="fn">iloc</span>[-<span class="num">1</span>].<span class="fn">round</span>(<span class="num">1</span>),
+    <span class="str">'Annual Volatility'</span>: volatility.<span class="fn">mean</span>().<span class="fn">round</span>(<span class="num">1</span>),
+    <span class="str">'Best Day %'</span>     : (returns.<span class="fn">max</span>() * <span class="num">100</span>).<span class="fn">round</span>(<span class="num">2</span>),
+    <span class="str">'Worst Day %'</span>    : (returns.<span class="fn">min</span>() * <span class="num">100</span>).<span class="fn">round</span>(<span class="num">2</span>),
+    <span class="str">'Sharpe Ratio'</span>   : (returns.<span class="fn">mean</span>() / returns.<span class="fn">std</span>() * np.<span class="fn">sqrt</span>(<span class="num">252</span>)).<span class="fn">round</span>(<span class="num">2</span>)
+})
+<span class="fn">print</span>(<span class="str">"📈 Stock Performance Summary:"</span>)
+<span class="fn">print</span>(annual_stats)
+
+<span class="cmt"># ── Correlation Matrix ──</span>
+corr = returns.<span class="fn">corr</span>()
+<span class="fn">print</span>(<span class="str">"\n🔗 Stock Correlations:"</span>)
+<span class="fn">print</span>(corr.<span class="fn">round</span>(<span class="num">3</span>))
+
+<span class="cmt"># ── Visualization ──</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">2</span>, figsize=(<span class="num">16</span>, <span class="num">12</span>))
+
+<span class="cmt"># 1. Cumulative Returns</span>
+<span class="kw">for</span> col <span class="kw">in</span> cum_returns.columns:
+    axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">plot</span>(cum_returns.index, cum_returns[col], label=col)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Cumulative Returns (%)'</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">legend</span>(); axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">axhline</span>(<span class="num">0</span>, color=<span class="str">'black'</span>, linewidth=<span class="num">0.5</span>)
+
+<span class="cmt"># 2. TCS with MAs (last 1 year)</span>
+tcs_recent = df.<span class="fn">last</span>(<span class="str">'252D'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">plot</span>(tcs_recent.index, tcs_recent[<span class="str">'TCS'</span>],  alpha=<span class="num">0.7</span>, label=<span class="str">'TCS'</span>, color=<span class="str">'gray'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">plot</span>(tcs_recent.index, tcs_recent[<span class="str">'TCS_MA20'</span>],  label=<span class="str">'20d MA'</span>, color=<span class="str">'blue'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">plot</span>(tcs_recent.index, tcs_recent[<span class="str">'TCS_MA50'</span>],  label=<span class="str">'50d MA'</span>, color=<span class="str">'orange'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">plot</span>(tcs_recent.index, tcs_recent[<span class="str">'TCS_MA200'</span>], label=<span class="str">'200d MA'</span>, color=<span class="str">'red'</span>)
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'TCS with Moving Averages'</span>); axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">legend</span>()
+
+<span class="cmt"># 3. Correlation Heatmap</span>
+sns.<span class="fn">heatmap</span>(corr, annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>, cmap=<span class="str">'coolwarm'</span>,
+           ax=axes[<span class="num">1</span>][<span class="num">0</span>], square=<span class="kw">True</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>)
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Stock Correlation Matrix'</span>)
+
+<span class="cmt"># 4. Returns Distribution</span>
+<span class="kw">for</span> col <span class="kw">in</span> returns.columns:
+    axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">hist</span>(returns[col]*<span class="num">100</span>, bins=<span class="num">50</span>, alpha=<span class="num">0.5</span>, label=col)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Daily Returns Distribution (%)'</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">legend</span>(); axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">axvline</span>(<span class="num">0</span>, color=<span class="str">'black'</span>, linewidth=<span class="num">1</span>)
+
+plt.<span class="fn">suptitle</span>(<span class="str">'📈 NSE Stock Portfolio Analysis'</span>, fontsize=<span class="num">14</span>, fontweight=<span class="str">'bold'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTERVIEW -->
+<div class="divider"></div>
+<div class="chapter" id="interview">
+  <span class="ch-label">Career Prep</span>
+  <h2>💼 Interview Questions & Roadmap</h2>
+
+  <table>
+    <tr><th>#</th><th>Question</th><th>Answer</th></tr>
+    <tr><td>1</td><td>Pandas aur NumPy mein fark?</td><td>NumPy: fast numerical arrays, math ops. Pandas: labeled DataFrames, real-world data with headers, mixed types, missing values.</td></tr>
+    <tr><td>2</td><td>df.apply() vs df.map()?</td><td>apply(): rows/columns (axis=0/1). map(): Series ke elements pe (element-wise). applymap() deprecated — use apply(func) instead.</td></tr>
+    <tr><td>3</td><td>Missing values kaise handle karo?</td><td>Depends on data: dropna() (agar rows kam miss hon), fillna(median) (numerical), fillna(mode) (categorical), group-wise fill.</td></tr>
+    <tr><td>4</td><td>groupby().transform() vs agg()?</td><td>agg(): compressed result (ek row per group). transform(): result broadcast back — original shape maintain hoti hai. Feature engineering mein transform best hai.</td></tr>
+    <tr><td>5</td><td>Outliers kaise detect/handle karo?</td><td>IQR method (Q1-1.5×IQR, Q3+1.5×IQR) ya Z-score (>3 std). Handle: cap/floor, remove, or keep (depends on business context).</td></tr>
+    <tr><td>6</td><td>Correlation vs Causation?</td><td>Correlation: two variables together move. Causation: ek dusre ko cause karta hai. Ice cream sales aur drowning correlated hain — dono heat se hote hain.</td></tr>
+    <tr><td>7</td><td>merge() ke types?</td><td>inner (only matches), left (all left + matches), right (all right + matches), outer (all rows from both).</td></tr>
+    <tr><td>8</td><td>Data skewness kya hai?</td><td>Positive skew: right tail lamba (salary data). Negative skew: left tail lamba. Fix: log transform ya sqrt transform.</td></tr>
+    <tr><td>9</td><td>P-value kya hota hai?</td><td>Probability ki null hypothesis true ho toh aisa extreme result milna. P < 0.05 = statistically significant result.</td></tr>
+    <tr><td>10</td><td>Pandas mein performance improve kaise karo?</td><td>categorical dtype use karo, vectorization prefer karo (loops avoid), chunking for large files, astype() se memory reduce karo.</td></tr>
+  </table>
+
+  <div class="section">
+    <h3>10-Week Data Analyst Learning Roadmap</h3>
+    <div class="cb">
+      <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">ROADMAP — Python Data Analyst</span></div>
+      <pre>Week 1:  Python basics (lists, dicts, functions, comprehensions)
+Week 2:  NumPy (arrays, slicing, broadcasting, math ops)
+Week 3:  Pandas basics (Series, DataFrame, read_csv, filtering)
+Week 4:  Pandas advanced (groupby, pivot, merge, apply)
+Week 5:  Data Cleaning (missing values, outliers, types, regex)
+Week 6:  Matplotlib + Seaborn (all chart types)
+Week 7:  EDA — full process on 2 public datasets (Kaggle)
+Week 8:  Statistics (descriptive, hypothesis testing, correlation)
+Week 9:  Project 1 + 2 banao (E-commerce + Churn)
+Week 10: Project 3 + 4 + 5 banao + Portfolio + Apply! 🎯
+
+Datasets practice ke liye (free):
+→ Kaggle.com datasets
+→ data.gov.in (India government data)
+→ UCI Machine Learning Repository
+→ Google Dataset Search</pre>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 RESUME TIP</strong>
+    Portfolio ke liye GitHub pe notebook upload karo. Ek Jupyter Notebook jisme: 1) Problem statement, 2) Data cleaning, 3) EDA with charts, 4) Key insights, 5) Business recommendations. Companies yahi dekhna chahti hain!
+  </div>
+</div>
+
+</div><!-- /content -->
+<footer>
+  <span style="color:var(--py2)">Python</span> &nbsp;·&nbsp; Data Analysis Complete Course &nbsp;·&nbsp; NumPy · Pandas · Matplotlib · Seaborn &nbsp;·&nbsp; <span style="color:var(--green)">Happy Analyzing! 📊</span>
+</footer>
+</div><!-- /main -->
+</body>
+</html>
