@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Data Analysis — Advanced Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080e;--s1:#0a0d16;--s2:#0f1420;--s3:#141b2a;
+  --border:#1a2540;--py:#3776ab;--py2:#ffd43b;--py-dim:rgba(55,118,171,0.12);
+  --cyan:#00e5ff;--green:#00e676;--orange:#ff9100;--red:#ff5252;
+  --purple:#e040fb;--pink:#ff4081;--yellow:#ffd740;
+  --text:#e2e8f5;--muted:#3d5070;--muted2:#6b82a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:15.5px;line-height:1.8}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#1a2540;border-radius:3px}
+
+/* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--s1);border-right:1px solid var(--border);overflow-y:auto;z-index:100}
+.sb-top{padding:1.2rem 1.2rem 1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--s1);z-index:1}
+.sb-logo{display:flex;align-items:center;gap:10px}
+.sb-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--py),var(--py2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:#fff;flex-shrink:0}
+.sb-title{font-weight:700;font-size:0.92rem;color:var(--text)}
+.sb-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted2);letter-spacing:0.1em}
+.sb-sec{padding:0.6rem 1.2rem 0.2rem;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.sidebar a{display:flex;align-items:center;gap:7px;padding:5px 1.2rem;font-size:12px;color:var(--muted2);text-decoration:none;border-left:2px solid transparent;transition:all 0.12s}
+.sidebar a:hover{color:var(--text);background:var(--s2);border-left-color:var(--py2)}
+.sidebar a .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--py2);min-width:22px}
+.adv::after{content:'NEW';font-size:8px;margin-left:auto;background:rgba(0,230,118,0.12);color:var(--green);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+
+/* MAIN */
+.main{margin-left:260px}
+
+/* HERO */
+.hero{position:relative;padding:4.5rem 4rem 3rem;border-bottom:1px solid var(--border);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 30% -10%,rgba(55,118,171,0.1),transparent 55%),radial-gradient(ellipse 50% 50% at 90% 70%,rgba(255,212,59,0.06),transparent 50%);pointer-events:none}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--py2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--py2)}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:0.8rem}
+.hero h1 .py{color:var(--py2)}.hero h1 .da{color:var(--cyan)}
+.hero-sub{font-size:1rem;color:var(--muted2);max-width:560px;margin-bottom:1.5rem}
+.badges{display:flex;gap:7px;flex-wrap:wrap}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 11px;border-radius:99px;border:1px solid;letter-spacing:0.04em}
+.b1{border-color:var(--py2);color:var(--py2);background:rgba(255,212,59,0.08)}
+.b2{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.06)}
+.b3{border-color:var(--green);color:var(--green);background:rgba(0,230,118,0.06)}
+.b4{border-color:var(--purple);color:var(--purple);background:rgba(224,64,251,0.06)}
+.b5{border-color:var(--orange);color:var(--orange);background:rgba(255,145,0,0.06)}
+
+/* STEP GUIDE */
+.step-guide{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:1.8rem 2rem;margin:2rem 0}
+.step-guide-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--py2);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.step-guide-title::before{content:'';width:16px;height:2px;background:var(--py2);border-radius:2px}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:1rem;position:relative;padding-bottom:1.4rem}
+.step:last-child{padding-bottom:0}
+.step-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.step-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--py),var(--py2));display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#000;flex-shrink:0}
+.step-line{width:2px;flex:1;background:linear-gradient(to bottom,var(--py2),transparent);margin-top:4px;min-height:20px}
+.step:last-child .step-line{display:none}
+.step-content{padding-top:4px}
+.step-content h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.step-content p{font-size:13px;color:var(--muted2);margin:0}
+.step-content code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--s3);padding:1px 5px;border-radius:3px;color:var(--py2)}
+
+/* CONTENT */
+.content{padding:0 4rem 6rem;max-width:940px}
+.chapter{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.ch-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--py2);text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.chapter h2{font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.6rem}
+.chapter>p{color:var(--muted2);max-width:680px;margin-bottom:1.2rem}
+.section{margin-top:2rem}
+.section h3{font-size:1.05rem;font-weight:700;margin-bottom:0.7rem;display:flex;align-items:center;gap:8px;color:var(--text)}
+.section h3::before{content:'';width:14px;height:3px;background:var(--py2);border-radius:2px;flex-shrink:0}
+.section p,.section ul{color:var(--muted2);margin-bottom:0.7rem}
+.section ul{padding-left:1.4rem}
+.section li{margin-bottom:4px}
+
+/* EASY BOX */
+.easy{background:rgba(0,229,255,0.04);border:1px solid rgba(0,229,255,0.18);border-radius:10px;padding:1rem 1.3rem;margin:1rem 0}
+.easy-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.5rem}
+.easy p{color:#80c8d8;font-size:0.9rem;margin:0}
+
+/* BOXES */
+.def{background:var(--s2);border-left:3px solid var(--py2);border-radius:0 8px 8px 0;padding:0.9rem 1.1rem;margin:0.9rem 0}
+.def-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--py2);text-transform:uppercase;margin-bottom:0.4rem}
+.def p{color:var(--text);margin:0;font-size:0.92rem}
+.tip{background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.15);border-radius:8px;padding:0.8rem 1.1rem;margin:0.9rem 0;font-size:0.9rem;color:#80e0a8}
+.tip strong{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;display:block;margin-bottom:3px}
+.warn{background:rgba(255,145,0,0.05);border:1px solid rgba(255,145,0,0.15);border-radius:8px;padding:0.8rem 1.1rem;margin:0.9rem 0;font-size:0.9rem;color:#e0b880}
+.warn strong{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;display:block;margin-bottom:3px}
+.company{background:rgba(224,64,251,0.04);border:1px solid rgba(224,64,251,0.18);border-radius:8px;padding:0.9rem 1.2rem;margin:0.9rem 0}
+.company-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--purple);text-transform:uppercase;margin-bottom:0.4rem}
+.company p{color:#c8a0d8;font-size:0.9rem;margin:0}
+
+/* CODE */
+.cb{background:#040710;border:1px solid var(--border);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cb-head{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:var(--s2);border-bottom:1px solid var(--border)}
+.cb-lang{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--py2);letter-spacing:0.1em}
+.dots{display:flex;gap:5px}.d{width:10px;height:10px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#febc2e}.dg{background:#28c840}
+pre{padding:1.2rem 1.5rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;color:#7a93b5}
+.kw{color:#ff79c6}.fn{color:#ffd740}.str{color:#69f0ae}.num{color:#ff9100}
+.cmt{color:#2d4060;font-style:italic}.lib{color:#00e5ff}.cls{color:#ff4081}
+.var{color:#e040fb}.op{color:#ff79c6}
+
+/* OUTPUT */
+.out-label{background:var(--s3);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;padding:5px 14px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green);letter-spacing:0.15em}
+.out{background:#030609;border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:1rem 1.4rem;font-family:'JetBrains Mono',monospace;font-size:12px;color:#5a9488;line-height:1.7;margin-bottom:1rem}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.86rem}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);padding:7px 10px;text-align:left}
+td{padding:7px 10px;border-bottom:1px solid #0d1525;color:var(--muted2);vertical-align:top}
+tr:hover td{background:var(--s2)}
+td code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--py2)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin:1rem 0}
+.card{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:0.85rem 1rem;transition:border-color 0.15s}
+.card:hover{border-color:rgba(255,212,59,0.25)}
+.card .icon{font-size:1.2rem;margin-bottom:5px}
+.card h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.card p{font-size:11px;color:var(--muted)}
+
+/* PROJECT */
+.project{background:var(--s2);border:1px solid var(--border);border-radius:12px;margin:1.2rem 0;overflow:hidden}
+.proj-head{background:var(--s3);padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.proj-num{width:32px;height:32px;border-radius:7px;background:rgba(255,212,59,0.12);border:1px solid rgba(255,212,59,0.3);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--py2);font-weight:700;flex-shrink:0}
+.proj-title{font-size:0.92rem;font-weight:700;color:var(--text)}
+.proj-sub{font-size:11px;color:var(--muted2);margin-top:2px}
+.proj-co{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:99px;white-space:nowrap;background:rgba(0,229,255,0.08);color:var(--cyan);border:1px solid rgba(0,229,255,0.2)}
+.proj-body{padding:1rem 1.4rem}
+.proj-desc{color:var(--muted2);font-size:0.9rem;margin-bottom:0.8rem}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:0.7rem}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--border);color:var(--muted2);padding:2px 8px;border-radius:99px}
+
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--s2);padding:1px 5px;border-radius:4px;color:var(--py2);border:1px solid var(--border)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border) 30%,var(--border) 70%,transparent);margin:2.5rem 0}
+footer{border-top:1px solid var(--border);padding:2rem 4rem;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+/* PHASE BANNER */
+.phase{background:linear-gradient(135deg,rgba(55,118,171,0.15),rgba(255,212,59,0.08));border:1px solid rgba(255,212,59,0.2);border-radius:12px;padding:1.2rem 1.5rem;margin:2rem 0;display:flex;align-items:center;gap:1rem}
+.phase-num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:var(--py2);line-height:1}
+.phase-text h3{font-size:1.1rem;font-weight:700;color:var(--text)}
+.phase-text p{font-size:0.88rem;color:var(--muted2);margin:0}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.hero,.content{padding-left:1.4rem;padding-right:1.4rem}}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-icon">Py</div>
+      <div>
+        <div class="sb-title">Python Data Analysis</div>
+        <div class="sb-sub">// advanced + step guide</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-sec">🗺️ Step Guide</div>
+  <a href="#roadmap"><span class="n">📍</span>Complete Roadmap</a>
+
+  <div class="sb-sec">Phase 1 — Foundation</div>
+  <a href="#ch1"><span class="n">01</span>Setup & Workflow</a>
+  <a href="#ch2"><span class="n">02</span>NumPy Pro Tips</a>
+  <a href="#ch3"><span class="n">03</span>Pandas Mastery</a>
+
+  <div class="sb-sec">Phase 2 — Analysis</div>
+  <a href="#ch4"><span class="n">04</span>Advanced Cleaning</a>
+  <a href="#ch5"><span class="n">05</span>Feature Engineering</a>
+  <a href="#ch6"><span class="n">06</span>Advanced Visualization</a>
+  <a href="#ch7"><span class="n">07</span>Plotly (Interactive)</a>
+
+  <div class="sb-sec">Phase 3 — Advanced</div>
+  <a href="#ch8" class="adv"><span class="n">08</span>SQL + Python</a>
+  <a href="#ch9" class="adv"><span class="n">09</span>Regular Expressions</a>
+  <a href="#ch10" class="adv"><span class="n">10</span>Web Scraping</a>
+  <a href="#ch11" class="adv"><span class="n">11</span>ML for Analysts</a>
+  <a href="#ch12" class="adv"><span class="n">12</span>Automation Reports</a>
+  <a href="#ch13" class="adv"><span class="n">13</span>Big Data — Polars</a>
+  <a href="#ch14" class="adv"><span class="n">14</span>Dashboard — Streamlit</a>
+
+  <div class="sb-sec">Projects</div>
+  <a href="#proj1"><span class="n">🏢</span>HR Analytics</a>
+  <a href="#proj2"><span class="n">📦</span>Supply Chain</a>
+  <a href="#proj3"><span class="n">🤖</span>Customer Segmentation</a>
+  <a href="#proj4"><span class="n">📊</span>Auto Report System</a>
+
+  <div class="sb-sec">Career</div>
+  <a href="#tips"><span class="n">💼</span>Job Tips & Interview</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+<header class="hero">
+  <div class="hero-eyebrow">Advanced Python Course — Step-by-Step Guide</div>
+  <h1><span class="py">Python Data Analysis</span><br><span class="da">Advanced + Easy Steps</span></h1>
+  <p class="hero-sub">Pehle wale notes ke upar — aur advanced topics, easy step guide, interactive charts, ML basics, automation, aur real company projects.</p>
+  <div class="badges">
+    <span class="badge b1">Step-by-Step</span>
+    <span class="badge b2">Interactive Charts</span>
+    <span class="badge b3">ML Basics</span>
+    <span class="badge b4">Automation</span>
+    <span class="badge b5">Streamlit Dashboard</span>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- ══ ROADMAP ══ -->
+<div class="chapter" id="roadmap">
+  <span class="ch-label">Start Here — Complete Roadmap</span>
+  <h2>📍 Step-by-Step Learning Guide</h2>
+  <p>Pehle yeh roadmap samjho — phir chapter by chapter seekho. Har phase complete karo tab agle pe jao.</p>
+
+  <div class="step-guide">
+    <div class="step-guide-title">Data Analyst Banne Ka Sahi Rasta</div>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🛠️ Environment Setup (Day 1)</h4>
+          <p>Python install karo → Jupyter Lab setup → libraries install karo (<code>pip install pandas numpy matplotlib seaborn plotly scikit-learn</code>) → pehla notebook chalao. Agar kuch error aaye toh Google karo — yeh normal hai!</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🔢 NumPy + Pandas Basics (Week 1-2)</h4>
+          <p>Arrays, DataFrames, filtering, groupby — yeh aane chahiye. Roz 1 ghanta practice karo. Kaggle ke chhote datasets pe karo — <code>iris.csv</code>, <code>titanic.csv</code> se shuru karo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🧹 Data Cleaning Master Karo (Week 3)</h4>
+          <p>Real datasets mein missing values, wrong types, duplicates hote hain. Cleaning pipeline banao — yeh skill sabse zyada important hai job mein. Messy real-world datasets Kaggle pe milte hain.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>📊 Visualization (Week 4-5)</h4>
+          <p>Matplotlib → Seaborn → Plotly (interactive). Charts sirf banana nahi — <em>sahi chart sahi situation mein lagana</em> seekho. Har chart ke liye socho: "Yeh kya story bata raha hai?"</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🗄️ SQL + Python (Week 6)</h4>
+          <p>Companies mein 80% data SQL databases mein hota hai. Python se SQL run karna seekho — pandas + SQLite ya PostgreSQL. SQL + Pandas = unbeatable combo!</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🤖 Basic ML for Analysts (Week 7)</h4>
+          <p>Full ML engineer mat bano — lekin clustering, regression, classification ka basic use seekho. Business insights ke liye kaam aata hai. Scikit-learn se shuru karo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">7</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>🏗️ Real Projects + Portfolio (Week 8-10)</h4>
+          <p>3-4 complete projects banao. GitHub pe upload karo. Jupyter notebook mein acha documentation likho. LinkedIn pe share karo. Recruiters yahi dhundh te hain!</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">8</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>📈 Streamlit Dashboard (Week 11)</h4>
+          <p>Interactive web dashboard banao apne analysis ka — koi frontend knowledge nahi chahiye! Sirf Python se. Yeh portfolio mein wow factor deta hai interviewers ko.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-left"><div class="step-num">9</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <h4>💼 Apply + Interview Prep (Week 12+)</h4>
+          <p>Resume update karo, LinkedIn optimize karo, mock interviews karo. Practice sites: LeetCode (pandas problems), StrataScratch, Mode Analytics. Apply karna start karo — practice parallel mein hoti rahegi!</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 SABSE IMPORTANT TIP</strong>
+    Theory padhne se better hai practical karna. Har chapter ke baad ek chhota dataset lo aur apply karo. Galti hogi — wo normal hai. Error messages Google karo, Stack Overflow dekho. Yahi real data analysts karte hain!
+  </div>
+</div>
+
+<!-- ══ PHASE 1 ══ -->
+<div class="phase">
+  <div class="phase-num">1</div>
+  <div class="phase-text">
+    <h3>Phase 1 — Foundation Strengthen Karo</h3>
+    <p>Jupyter workflow, NumPy pro tips, Pandas advanced ops — pehle wale chapter ko aur deepen karo</p>
+  </div>
+</div>
+
+<!-- ══ CH1 ══ -->
+<div class="chapter" id="ch1">
+  <span class="ch-label">Chapter 01 — Setup & Workflow</span>
+  <h2>Professional Jupyter Workflow</h2>
+  <p>Ek professional data analyst ki tarah kaam karna seekho — notebook structure, magic commands, shortcuts.</p>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Jupyter Notebook samjho ek interactive diary ki tarah — jahan code likhte ho, run karte ho, aur uska output turant neeche dikha deta hai. Ek cell = ek chhota kaam.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">JUPYTER — Magic Commands + Shortcuts</span></div>
+    <pre><span class="cmt"># ── Jupyter Magic Commands ──</span>
+<span class="cmt"># % = single line magic, %% = whole cell magic</span>
+
+<span class="var">%matplotlib inline</span>    <span class="cmt"># charts notebook ke andar dikhao</span>
+<span class="var">%time</span> df.<span class="fn">groupby</span>(<span class="str">'col'</span>).<span class="fn">sum</span>()    <span class="cmt"># ek line ka time</span>
+<span class="var">%%time</span>                             <span class="cmt"># poore cell ka time</span>
+
+<span class="var">%who</span>          <span class="cmt"># saari variables list</span>
+<span class="var">%whos</span>         <span class="cmt"># variables detail ke saath</span>
+<span class="var">%history</span>      <span class="cmt"># saare commands history</span>
+<span class="var">%reset</span>        <span class="cmt"># saari variables clear</span>
+<span class="var">%load_ext</span> autoreload   <span class="cmt"># auto-reload modules</span>
+
+<span class="cmt"># ── Professional Notebook Setup ──</span>
+<span class="kw">import</span> <span class="lib">warnings</span>
+warnings.<span class="fn">filterwarnings</span>(<span class="str">'ignore'</span>)    <span class="cmt"># warnings band karo</span>
+
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+
+<span class="cmt"># Display settings</span>
+pd.<span class="fn">set_option</span>(<span class="str">'display.max_columns'</span>, <span class="kw">None</span>)  <span class="cmt"># saare columns dikhao</span>
+pd.<span class="fn">set_option</span>(<span class="str">'display.max_rows'</span>, <span class="num">100</span>)
+pd.<span class="fn">set_option</span>(<span class="str">'display.float_format'</span>, <span class="str">'{:.2f}'</span>.<span class="fn">format</span>)
+pd.<span class="fn">set_option</span>(<span class="str">'display.width'</span>, <span class="num">200</span>)
+
+<span class="cmt"># Plot style</span>
+plt.rcParams[<span class="str">'figure.figsize'</span>] = (<span class="num">12</span>, <span class="num">5</span>)
+plt.rcParams[<span class="str">'font.size'</span>] = <span class="num">12</span>
+sns.<span class="fn">set_theme</span>(style=<span class="str">'whitegrid'</span>, palette=<span class="str">'husl'</span>)
+
+<span class="fn">print</span>(<span class="str">"✅ Setup complete! Ready to analyze."</span>)</pre>
+  </div>
+
+  <div class="section">
+    <h3>Notebook Ko Structure Karo</h3>
+    <div class="easy">
+      <div class="easy-label">🟢 Easy Way</div>
+      <p>Har notebook ko sections mein todo: 1) Problem Statement, 2) Data Loading, 3) EDA, 4) Cleaning, 5) Analysis, 6) Insights. Yeh structure follow karo — professional dikhta hai aur samajhna asaan hota hai.</p>
+    </div>
+    <div class="cb">
+      <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Professional Analysis Template</span></div>
+      <pre><span class="cmt">"""
+═══════════════════════════════════════
+  Project: Flipkart Sales Analysis
+  Author: Rahul Sharma
+  Date: 2025-01-15
+  Goal: Monthly revenue trends + top categories
+═══════════════════════════════════════
+"""</span>
+
+<span class="cmt"># ═══ 1. IMPORT LIBRARIES ═══</span>
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ═══ 2. LOAD DATA ═══</span>
+df = pd.<span class="fn">read_csv</span>(<span class="str">'flipkart_sales.csv'</span>)
+<span class="fn">print</span>(<span class="str">f"Loaded: {df.shape[0]:,} rows, {df.shape[1]} columns"</span>)
+
+<span class="cmt"># ═══ 3. QUICK LOOK ═══</span>
+df.<span class="fn">head</span>()
+
+<span class="cmt"># ═══ 4. DATA QUALITY CHECK ═══</span>
+<span class="fn">print</span>(<span class="str">"Missing:"</span>, df.<span class="fn">isnull</span>().<span class="fn">sum</span>().<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="str">"Duplicates:"</span>, df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+
+<span class="cmt"># ═══ 5. CLEAN ═══</span>
+df_clean = df.<span class="fn">dropna</span>().<span class="fn">drop_duplicates</span>()
+
+<span class="cmt"># ═══ 6. ANALYZE ═══</span>
+results = df_clean.<span class="fn">groupby</span>(<span class="str">'category'</span>)[<span class="str">'amount'</span>].<span class="fn">sum</span>()
+
+<span class="cmt"># ═══ 7. VISUALIZE ═══</span>
+results.<span class="fn">plot</span>(kind=<span class="str">'bar'</span>, title=<span class="str">'Revenue by Category'</span>)
+plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
+
+<span class="cmt"># ═══ 8. INSIGHTS ═══</span>
+<span class="fn">print</span>(<span class="str">"✅ Key Finding: Electronics = highest revenue"</span>)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CH2 ══ -->
+<div class="chapter" id="ch2">
+  <span class="ch-label">Chapter 02 — NumPy Pro</span>
+  <h2>NumPy — Advanced Pro Tips</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>NumPy arrays ko lists ki jagah use karo — 50x fast hai. Socho NumPy ek super-powered calculator hai jo hazaron numbers par ek saath kaam kar sakta hai bina loop ke.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — NumPy Advanced</span></div>
+    <pre><span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Broadcasting (powerful trick) ──</span>
+<span class="cmt"># Matrix ka har row se ek value minus karo:</span>
+matrix = np.<span class="fn">array</span>([[<span class="num">100</span>,<span class="num">200</span>,<span class="num">300</span>], [<span class="num">400</span>,<span class="num">500</span>,<span class="num">600</span>]])
+baseline = np.<span class="fn">array</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>])
+result = matrix - baseline  <span class="cmt"># [[90,180,270],[390,480,570]]</span>
+
+<span class="cmt"># ── Boolean Masking (data filter) ──</span>
+sales = np.<span class="fn">array</span>([<span class="num">1200</span>, <span class="num">800</span>, <span class="num">1500</span>, <span class="num">500</span>, <span class="num">2200</span>, <span class="num">300</span>])
+high = sales[sales > <span class="num">1000</span>]            <span class="cmt"># [1200, 1500, 2200]</span>
+sales[sales < <span class="num">500</span>] = <span class="num">500</span>              <span class="cmt"># 500 se neeche wale 500 kar do</span>
+
+<span class="cmt"># ── np.where (ternary in array) ──</span>
+flag = np.<span class="fn">where</span>(sales > <span class="num">1000</span>, <span class="str">'High'</span>, <span class="str">'Low'</span>)
+discounted = np.<span class="fn">where</span>(sales > <span class="num">1500</span>, sales * <span class="num">0.9</span>, sales)
+
+<span class="cmt"># ── Axis Operations ──</span>
+data = np.<span class="fn">random</span>.<span class="fn">randint</span>(<span class="num">10</span>, <span class="num">100</span>, (<span class="num">4</span>, <span class="num">5</span>))  <span class="cmt"># 4 stores, 5 products</span>
+row_total = data.<span class="fn">sum</span>(axis=<span class="num">1</span>)    <span class="cmt"># har store ka total</span>
+col_avg   = data.<span class="fn">mean</span>(axis=<span class="num">0</span>)   <span class="cmt"># har product ka avg</span>
+
+<span class="cmt"># ── Normalize data (0 to 1) ──</span>
+<span class="kw">def</span> <span class="fn">normalize</span>(arr):
+    <span class="kw">return</span> (arr - arr.<span class="fn">min</span>()) / (arr.<span class="fn">max</span>() - arr.<span class="fn">min</span>())
+
+<span class="cmt"># ── Vectorized custom function ──</span>
+<span class="fn">vectorized_fn</span> = np.<span class="fn">vectorize</span>(<span class="kw">lambda</span> x: <span class="str">'A'</span> <span class="kw">if</span> x>=<span class="num">90</span> <span class="kw">else</span> <span class="str">'B'</span> <span class="kw">if</span> x>=<span class="num">75</span> <span class="kw">else</span> <span class="str">'C'</span>)
+scores = np.<span class="fn">array</span>([<span class="num">85</span>, <span class="num">92</span>, <span class="num">70</span>, <span class="num">95</span>, <span class="num">68</span>])
+grades = <span class="fn">vectorized_fn</span>(scores)   <span class="cmt"># ['B' 'A' 'C' 'A' 'C']</span>
+
+<span class="cmt"># ── Structured Array (table without pandas) ──</span>
+dtype = np.<span class="fn">dtype</span>([(<span class="str">'name'</span>, <span class="str">'U20'</span>), (<span class="str">'salary'</span>, <span class="str">'f4'</span>), (<span class="str">'dept'</span>, <span class="str">'U10'</span>)])
+employees = np.<span class="fn">array</span>([
+    (<span class="str">'Rahul'</span>, <span class="num">75000</span>, <span class="str">'Tech'</span>),
+    (<span class="str">'Priya'</span>, <span class="num">60000</span>, <span class="str">'Sales'</span>)
+], dtype=dtype)
+employees[<span class="str">'salary'</span>]    <span class="cmt"># [75000. 60000.]</span>
+
+<span class="cmt"># ── Performance: loop vs numpy ──</span>
+<span class="kw">import</span> <span class="lib">time</span>
+data = np.<span class="fn">random</span>.<span class="fn">rand</span>(<span class="num">1_000_000</span>)
+
+t0 = time.<span class="fn">time</span>()
+result_loop = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> data]
+<span class="fn">print</span>(<span class="str">f"Loop: {time.time()-t0:.3f}s"</span>)   <span class="cmt"># ~0.8s</span>
+
+t0 = time.<span class="fn">time</span>()
+result_np = data**<span class="num">2</span>
+<span class="fn">print</span>(<span class="str">f"NumPy: {time.time()-t0:.3f}s"</span>) <span class="cmt"># ~0.003s ← 250x faster!</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH3 ══ -->
+<div class="chapter" id="ch3">
+  <span class="ch-label">Chapter 03 — Pandas Mastery</span>
+  <h2>Pandas — Pro Level Techniques</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Pandas DataFrame ko ek super-smart Excel samjho — jisme formulas ki jagah Python code hai, aur millions of rows ek second mein process ho jaate hain. Jo Excel mein 1 ghanta lagta hai, pandas mein 5 seconds!</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Advanced Pandas Patterns</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Method Chaining (ek line mein sab karo) ──</span>
+result = (
+    pd.<span class="fn">read_csv</span>(<span class="str">'sales.csv'</span>)
+      .<span class="fn">rename</span>(columns=<span class="fn">str</span>.lower)
+      .<span class="fn">query</span>(<span class="str">"amount > 0 and status == 'completed'"</span>)
+      .<span class="fn">assign</span>(
+          month    = <span class="kw">lambda</span> d: pd.<span class="fn">to_datetime</span>(d[<span class="str">'date'</span>]).dt.month,
+          revenue  = <span class="kw">lambda</span> d: d[<span class="str">'amount'</span>] * d[<span class="str">'quantity'</span>],
+          is_big   = <span class="kw">lambda</span> d: d[<span class="str">'revenue'</span>] > <span class="num">10000</span>
+      )
+      .<span class="fn">groupby</span>([<span class="str">'month'</span>, <span class="str">'category'</span>])
+      .<span class="fn">agg</span>(total=(<span class="str">'revenue'</span>, <span class="str">'sum'</span>), orders=(<span class="str">'order_id'</span>, <span class="str">'count'</span>))
+      .<span class="fn">reset_index</span>()
+      .<span class="fn">sort_values</span>(<span class="str">'total'</span>, ascending=<span class="kw">False</span>)
+)
+
+<span class="cmt"># ── Conditional Column Creation ──</span>
+conditions = [
+    df[<span class="str">'salary'</span>] >= <span class="num">80000</span>,
+    (df[<span class="str">'salary'</span>] >= <span class="num">50000</span>) & (df[<span class="str">'salary'</span>] < <span class="num">80000</span>),
+    df[<span class="str">'salary'</span>] < <span class="num">50000</span>
+]
+choices = [<span class="str">'Senior'</span>, <span class="str">'Mid'</span>, <span class="str">'Junior'</span>]
+df[<span class="str">'level'</span>] = np.<span class="fn">select</span>(conditions, choices, default=<span class="str">'Unknown'</span>)
+
+<span class="cmt"># ── explode() — list column ko rows mein ──</span>
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'user'</span>: [<span class="str">'Rahul'</span>, <span class="str">'Priya'</span>],
+    <span class="str">'items'</span>: [[<span class="str">'Laptop'</span>, <span class="str">'Mouse'</span>], [<span class="str">'Phone'</span>, <span class="str">'Case'</span>, <span class="str">'Charger'</span>]]
+})
+df.<span class="fn">explode</span>(<span class="str">'items'</span>)
+<span class="cmt"># Rahul Laptop, Rahul Mouse, Priya Phone, ...</span>
+
+<span class="cmt"># ── crosstab (count 2 categories) ──</span>
+ct = pd.<span class="fn">crosstab</span>(df[<span class="str">'department'</span>], df[<span class="str">'gender'</span>],
+                  margins=<span class="kw">True</span>, normalize=<span class="str">'index'</span>)
+
+<span class="cmt"># ── Efficient Large File Reading ──</span>
+<span class="cmt"># Big CSV ko chunks mein read karo:</span>
+chunk_size = <span class="num">50000</span>
+results = []
+<span class="kw">for</span> chunk <span class="kw">in</span> pd.<span class="fn">read_csv</span>(<span class="str">'big_file.csv'</span>, chunksize=chunk_size):
+    filtered = chunk[chunk[<span class="str">'amount'</span>] > <span class="num">1000</span>]
+    results.<span class="fn">append</span>(filtered)
+df = pd.<span class="fn">concat</span>(results, ignore_index=<span class="kw">True</span>)
+
+<span class="cmt"># ── Styling DataFrame for display ──</span>
+styled = (df.<span class="fn">groupby</span>(<span class="str">'department'</span>)[<span class="str">'salary'</span>]
+           .<span class="fn">agg</span>([<span class="str">'mean'</span>,<span class="str">'max'</span>,<span class="str">'count'</span>])
+           .<span class="fn">style</span>
+           .<span class="fn">background_gradient</span>(cmap=<span class="str">'YlGn'</span>, subset=[<span class="str">'mean'</span>])
+           .<span class="fn">format</span>({<span class="str">'mean'</span>: <span class="str">'₹{:,.0f}'</span>, <span class="str">'max'</span>: <span class="str">'₹{:,.0f}'</span>})
+           .<span class="fn">highlight_max</span>(color=<span class="str">'lightgreen'</span>)
+          )</pre>
+  </div>
+
+  <div class="warn">
+    <strong>⚠ COMMON MISTAKE</strong>
+    <code>df['col'] = value</code> karte waqt <code>SettingWithCopyWarning</code> aa sakta hai agar df kisi filter ka result ho. Fix: <code>df = df.copy()</code> pehle karo ya <code>.assign()</code> use karo.
+  </div>
+</div>
+
+<!-- ══ PHASE 2 ══ -->
+<div class="phase">
+  <div class="phase-num">2</div>
+  <div class="phase-text">
+    <h3>Phase 2 — Analysis Skills Badh ao</h3>
+    <p>Advanced cleaning, feature engineering, interactive charts — analysis ka actual kaam</p>
+  </div>
+</div>
+
+<!-- ══ CH4 ══ -->
+<div class="chapter" id="ch4">
+  <span class="ch-label">Chapter 04 — Advanced Cleaning</span>
+  <h2>Advanced Data Cleaning Pipeline</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Data cleaning ko ek recipe samjho — pehle ingredients check karo (missing values), kharab cheezein nikalo (outliers), aur sab sahi format mein karo (types). Yeh process reusable function mein likho taaki doosre datasets pe bhi use kar sako.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Reusable Cleaning Pipeline</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">from</span> <span class="lib">scipy</span> <span class="kw">import</span> stats
+<span class="kw">import</span> <span class="lib">re</span>
+
+<span class="kw">class</span> <span class="cls">DataCleaner</span>:
+    <span class="str">"""Reusable data cleaning pipeline"""</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, df):
+        self.df = df.<span class="fn">copy</span>()
+        self.report = []
+
+    <span class="kw">def</span> <span class="fn">clean_column_names</span>(self):
+        <span class="str">"""Column names ko snake_case mein convert karo"""</span>
+        self.df.columns = (
+            self.df.columns
+            .str.<span class="fn">lower</span>()
+            .str.<span class="fn">strip</span>()
+            .str.<span class="fn">replace</span>(<span class="str">r'[\s\-\.]+'</span>, <span class="str">'_'</span>, regex=<span class="kw">True</span>)
+            .str.<span class="fn">replace</span>(<span class="str">r'[^\w_]'</span>, <span class="str">''</span>, regex=<span class="kw">True</span>)
+        )
+        self.report.<span class="fn">append</span>(<span class="str">"✅ Column names cleaned"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">remove_duplicates</span>(self, subset=<span class="kw">None</span>):
+        n_before = <span class="fn">len</span>(self.df)
+        self.df.<span class="fn">drop_duplicates</span>(subset=subset, inplace=<span class="kw">True</span>)
+        removed = n_before - <span class="fn">len</span>(self.df)
+        self.report.<span class="fn">append</span>(<span class="str">f"✅ Removed {removed} duplicates"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">handle_missing</span>(self, strategy=<span class="str">'auto'</span>):
+        <span class="str">"""auto: numeric=median, text=mode"""</span>
+        <span class="kw">for</span> col <span class="kw">in</span> self.df.columns:
+            n_missing = self.df[col].<span class="fn">isnull</span>().<span class="fn">sum</span>()
+            <span class="kw">if</span> n_missing == <span class="num">0</span>:
+                <span class="kw">continue</span>
+            pct = n_missing / <span class="fn">len</span>(self.df)
+            <span class="kw">if</span> pct > <span class="num">0.5</span>:    <span class="cmt"># 50% se zyada missing → column hatao</span>
+                self.df.<span class="fn">drop</span>(columns=[col], inplace=<span class="kw">True</span>)
+                self.report.<span class="fn">append</span>(<span class="str">f"🗑️  Dropped {col} ({pct:.0%} missing)"</span>)
+            <span class="kw">elif</span> self.df[col].dtype <span class="kw">in</span> [<span class="str">'float64'</span>, <span class="str">'int64'</span>]:
+                self.df[col].<span class="fn">fillna</span>(self.df[col].<span class="fn">median</span>(), inplace=<span class="kw">True</span>)
+                self.report.<span class="fn">append</span>(<span class="str">f"🔧 {col}: filled {n_missing} with median"</span>)
+            <span class="kw">else</span>:
+                self.df[col].<span class="fn">fillna</span>(self.df[col].<span class="fn">mode</span>()[<span class="num">0</span>], inplace=<span class="kw">True</span>)
+                self.report.<span class="fn">append</span>(<span class="str">f"🔧 {col}: filled {n_missing} with mode"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">remove_outliers</span>(self, columns, method=<span class="str">'iqr'</span>, threshold=<span class="num">1.5</span>):
+        n_before = <span class="fn">len</span>(self.df)
+        <span class="kw">if</span> method == <span class="str">'iqr'</span>:
+            <span class="kw">for</span> col <span class="kw">in</span> columns:
+                Q1 = self.df[col].<span class="fn">quantile</span>(<span class="num">0.25</span>)
+                Q3 = self.df[col].<span class="fn">quantile</span>(<span class="num">0.75</span>)
+                IQR = Q3 - Q1
+                self.df = self.df[
+                    (self.df[col] >= Q1 - threshold*IQR) &
+                    (self.df[col] <= Q3 + threshold*IQR)
+                ]
+        removed = n_before - <span class="fn">len</span>(self.df)
+        self.report.<span class="fn">append</span>(<span class="str">f"✅ Removed {removed} outlier rows"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">fix_types</span>(self, date_cols=[], int_cols=[], float_cols=[]):
+        <span class="kw">for</span> col <span class="kw">in</span> date_cols:
+            self.df[col] = pd.<span class="fn">to_datetime</span>(self.df[col], errors=<span class="str">'coerce'</span>)
+        <span class="kw">for</span> col <span class="kw">in</span> int_cols:
+            self.df[col] = pd.<span class="fn">to_numeric</span>(self.df[col], errors=<span class="str">'coerce'</span>).<span class="fn">astype</span>(<span class="str">'Int64'</span>)
+        <span class="kw">for</span> col <span class="kw">in</span> float_cols:
+            self.df[col] = pd.<span class="fn">to_numeric</span>(self.df[col], errors=<span class="str">'coerce'</span>)
+        self.report.<span class="fn">append</span>(<span class="str">"✅ Data types fixed"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">clean_strings</span>(self, columns):
+        <span class="kw">for</span> col <span class="kw">in</span> columns:
+            self.df[col] = (self.df[col].str.<span class="fn">strip</span>()
+                                       .str.<span class="fn">title</span>()
+                                       .str.<span class="fn">replace</span>(<span class="str">r'\s+'</span>, <span class="str">' '</span>, regex=<span class="kw">True</span>))
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">summary</span>(self):
+        <span class="fn">print</span>(<span class="str">"╔══ CLEANING REPORT ═══════════════╗"</span>)
+        <span class="kw">for</span> line <span class="kw">in</span> self.report:
+            <span class="fn">print</span>(<span class="str">f"║ {line}"</span>)
+        <span class="fn">print</span>(<span class="str">f"║ Final shape: {self.df.shape}"</span>)
+        <span class="fn">print</span>(<span class="str">"╚══════════════════════════════════╝"</span>)
+        <span class="kw">return</span> self.df
+
+<span class="cmt"># ── Usage (3 lines mein clean!) ──</span>
+clean_df = (
+    <span class="cls">DataCleaner</span>(raw_df)
+    .<span class="fn">clean_column_names</span>()
+    .<span class="fn">remove_duplicates</span>()
+    .<span class="fn">handle_missing</span>()
+    .<span class="fn">remove_outliers</span>([<span class="str">'salary'</span>, <span class="str">'age'</span>])
+    .<span class="fn">fix_types</span>(date_cols=[<span class="str">'joining_date'</span>], float_cols=[<span class="str">'salary'</span>])
+    .<span class="fn">clean_strings</span>([<span class="str">'name'</span>, <span class="str">'city'</span>])
+    .<span class="fn">summary</span>()
+)</pre>
+  </div>
+</div>
+
+<!-- ══ CH5 ══ -->
+<div class="chapter" id="ch5">
+  <span class="ch-label">Chapter 05 — Feature Engineering</span>
+  <h2>Feature Engineering — Raw Data se Insights</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Feature Engineering matlab hai raw data se naye aur useful columns banana. Jaise age se "age_group" banana, ya purchase date se "day_of_week" nikalna. Yeh skills analysis aur ML dono mein kaam aati hain.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Feature Engineering Techniques</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+<span class="cmt"># ── Date Features ──</span>
+df[<span class="str">'date'</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="str">'date'</span>])
+df[<span class="str">'year'</span>]          = df[<span class="str">'date'</span>].dt.year
+df[<span class="str">'month'</span>]         = df[<span class="str">'date'</span>].dt.month
+df[<span class="str">'quarter'</span>]       = df[<span class="str">'date'</span>].dt.quarter
+df[<span class="str">'day_of_week'</span>]   = df[<span class="str">'date'</span>].dt.dayofweek   <span class="cmt"># 0=Mon, 6=Sun</span>
+df[<span class="str">'is_weekend'</span>]    = df[<span class="str">'day_of_week'</span>] >= <span class="num">5</span>
+df[<span class="str">'is_month_end'</span>]  = df[<span class="str">'date'</span>].dt.is_month_end
+df[<span class="str">'week_number'</span>]   = df[<span class="str">'date'</span>].dt.isocalendar().week
+df[<span class="str">'days_since'</span>]    = (pd.Timestamp.<span class="fn">now</span>() - df[<span class="str">'date'</span>]).dt.days
+df[<span class="str">'season'</span>]        = df[<span class="str">'month'</span>].<span class="fn">map</span>({
+    <span class="num">12</span>:<span class="str">'Winter'</span>,<span class="num">1</span>:<span class="str">'Winter'</span>,<span class="num">2</span>:<span class="str">'Winter'</span>,
+    <span class="num">3</span>:<span class="str">'Spring'</span>,<span class="num">4</span>:<span class="str">'Spring'</span>,<span class="num">5</span>:<span class="str">'Spring'</span>,
+    <span class="num">6</span>:<span class="str">'Summer'</span>,<span class="num">7</span>:<span class="str">'Summer'</span>,<span class="num">8</span>:<span class="str">'Summer'</span>,
+    <span class="num">9</span>:<span class="str">'Autumn'</span>,<span class="num">10</span>:<span class="str">'Autumn'</span>,<span class="num">11</span>:<span class="str">'Autumn'</span>
+})
+
+<span class="cmt"># ── Binning (continuous → categorical) ──</span>
+df[<span class="str">'age_group'</span>] = pd.<span class="fn">cut</span>(df[<span class="str">'age'</span>],
+    bins=[<span class="num">0</span>,<span class="num">25</span>,<span class="num">35</span>,<span class="num">45</span>,<span class="num">55</span>,<span class="num">100</span>],
+    labels=[<span class="str">'Gen Z'</span>,<span class="str">'Millennial'</span>,<span class="str">'Gen X'</span>,<span class="str">'Boomer'</span>,<span class="str">'Senior'</span>])
+
+df[<span class="str">'salary_band'</span>] = pd.<span class="fn">qcut</span>(df[<span class="str">'salary'</span>], q=<span class="num">4</span>,
+    labels=[<span class="str">'Q1-Low'</span>,<span class="str">'Q2-Mid'</span>,<span class="str">'Q3-High'</span>,<span class="str">'Q4-Top'</span>])
+
+<span class="cmt"># ── Ratio & Interaction Features ──</span>
+df[<span class="str">'salary_per_exp'</span>]   = df[<span class="str">'salary'</span>] / (df[<span class="str">'experience'</span>] + <span class="num">1</span>)
+df[<span class="str">'revenue_per_unit'</span>] = df[<span class="str">'revenue'</span>] / df[<span class="str">'units'</span>]
+df[<span class="str">'profit_margin'</span>]    = (df[<span class="str">'revenue'</span>] - df[<span class="str">'cost'</span>]) / df[<span class="str">'revenue'</span>] * <span class="num">100</span>
+
+<span class="cmt"># ── Lag Features (for time series) ──</span>
+df = df.<span class="fn">sort_values</span>(<span class="str">'date'</span>)
+df[<span class="str">'sales_prev_day'</span>]   = df[<span class="str">'sales'</span>].<span class="fn">shift</span>(<span class="num">1</span>)    <span class="cmt"># previous day</span>
+df[<span class="str">'sales_prev_week'</span>]  = df[<span class="str">'sales'</span>].<span class="fn">shift</span>(<span class="num">7</span>)    <span class="cmt"># prev week</span>
+df[<span class="str">'sales_7day_avg'</span>]   = df[<span class="str">'sales'</span>].<span class="fn">rolling</span>(<span class="num">7</span>).<span class="fn">mean</span>()
+df[<span class="str">'sales_growth'</span>]     = df[<span class="str">'sales'</span>].<span class="fn">pct_change</span>() * <span class="num">100</span>
+
+<span class="cmt"># ── Text Features ──</span>
+df[<span class="str">'name_length'</span>]    = df[<span class="str">'product_name'</span>].str.<span class="fn">len</span>()
+df[<span class="str">'word_count'</span>]     = df[<span class="str">'description'</span>].str.<span class="fn">split</span>().<span class="fn">str</span>.<span class="fn">len</span>()
+df[<span class="str">'has_discount'</span>]   = df[<span class="str">'product_name'</span>].str.<span class="fn">contains</span>(<span class="str">'sale|off|%'</span>, case=<span class="kw">False</span>)
+
+<span class="cmt"># ── RFM Score (Customer Value) ──</span>
+<span class="cmt"># Recency + Frequency + Monetary — e-commerce mein bahut use hota hai</span>
+today = pd.Timestamp.<span class="fn">now</span>()
+rfm = df.<span class="fn">groupby</span>(<span class="str">'customer_id'</span>).<span class="fn">agg</span>(
+    recency   = (<span class="str">'date'</span>,   <span class="kw">lambda</span> x: (today - x.<span class="fn">max</span>()).days),
+    frequency = (<span class="str">'order_id'</span>, <span class="str">'count'</span>),
+    monetary  = (<span class="str">'amount'</span>,   <span class="str">'sum'</span>)
+)
+<span class="cmt"># Score: 1-4 (higher is better for freq/monetary, lower for recency)</span>
+rfm[<span class="str">'R_score'</span>] = pd.<span class="fn">qcut</span>(rfm[<span class="str">'recency'</span>],   <span class="num">4</span>, labels=[<span class="num">4</span>,<span class="num">3</span>,<span class="num">2</span>,<span class="num">1</span>])
+rfm[<span class="str">'F_score'</span>] = pd.<span class="fn">qcut</span>(rfm[<span class="str">'frequency'</span>], <span class="num">4</span>, labels=[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>])
+rfm[<span class="str">'M_score'</span>] = pd.<span class="fn">qcut</span>(rfm[<span class="str">'monetary'</span>],  <span class="num">4</span>, labels=[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>])
+rfm[<span class="str">'RFM_Total'</span>] = rfm[<span class="str">'R_score'</span>].<span class="fn">astype</span>(<span class="fn">int</span>) + rfm[<span class="str">'F_score'</span>].<span class="fn">astype</span>(<span class="fn">int</span>) + rfm[<span class="str">'M_score'</span>].<span class="fn">astype</span>(<span class="fn">int</span>)
+rfm[<span class="str">'segment'</span>] = pd.<span class="fn">cut</span>(rfm[<span class="str">'RFM_Total'</span>], bins=[<span class="num">3</span>,<span class="num">6</span>,<span class="num">9</span>,<span class="num">12</span>],
+                        labels=[<span class="str">'At-Risk'</span>,<span class="str">'Loyal'</span>,<span class="str">'Champions'</span>])</pre>
+  </div>
+</div>
+
+<!-- ══ CH6 ══ -->
+<div class="chapter" id="ch6">
+  <span class="ch-label">Chapter 06 — Advanced Visualization</span>
+  <h2>Advanced Charts — Professional Level</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Chart Kab Use Karo — Easy Rule</div>
+    <p><strong>Trend over time</strong> → Line chart | <strong>Compare categories</strong> → Bar chart | <strong>Part of whole</strong> → Pie/Donut | <strong>Distribution</strong> → Histogram/Box | <strong>Relationship</strong> → Scatter | <strong>Two categories</strong> → Heatmap | <strong>Geographic</strong> → Map</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Advanced Charts</span></div>
+    <pre><span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+<span class="cmt"># ── 1. Waterfall Chart (revenue breakdown) ──</span>
+categories = [<span class="str">'Start'</span>,<span class="str">'Sales'</span>,<span class="str">'Returns'</span>,<span class="str">'Discounts'</span>,<span class="str">'COGS'</span>,<span class="str">'Net Profit'</span>]
+values     = [<span class="num">0</span>, <span class="num">500000</span>, -<span class="num">30000</span>, -<span class="num">50000</span>, -<span class="num">200000</span>, <span class="num">220000</span>]
+cumulative = np.<span class="fn">cumsum</span>(values)
+bottoms    = np.<span class="fn">roll</span>(cumulative, <span class="num">1</span>); bottoms[<span class="num">0</span>] = <span class="num">0</span>
+colors     = [<span class="str">'#2196F3'</span>] + [<span class="str">'#4CAF50'</span> <span class="kw">if</span> v >= <span class="num">0</span> <span class="kw">else</span> <span class="str">'#F44336'</span> <span class="kw">for</span> v <span class="kw">in</span> values[<span class="num">1</span>:-<span class="num">1</span>]] + [<span class="str">'#9C27B0'</span>]
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">12</span>,<span class="num">6</span>))
+bars = ax.<span class="fn">bar</span>(categories, np.<span class="fn">abs</span>(values), bottom=bottoms, color=colors, edgecolor=<span class="str">'white'</span>)
+<span class="kw">for</span> bar, val <span class="kw">in</span> <span class="fn">zip</span>(bars, values):
+    ax.<span class="fn">text</span>(bar.get_x()+bar.get_width()/<span class="num">2</span>, bar.get_height()+bar.get_y()+<span class="num">5000</span>,
+            <span class="str">f'₹{val:+,}'</span>, ha=<span class="str">'center'</span>, fontsize=<span class="num">9</span>, fontweight=<span class="str">'bold'</span>)
+ax.<span class="fn">set_title</span>(<span class="str">'Revenue Waterfall Chart'</span>, fontsize=<span class="num">14</span>); plt.<span class="fn">show</span>()
+
+<span class="cmt"># ── 2. Heatmap Calendar ──</span>
+dates = pd.<span class="fn">date_range</span>(<span class="str">'2024-01-01'</span>, <span class="str">'2024-12-31'</span>)
+sales_data = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'date'</span>: dates,
+    <span class="str">'sales'</span>: np.random.<span class="fn">randint</span>(<span class="num">100</span>, <span class="num">1000</span>, <span class="fn">len</span>(dates))
+})
+sales_data[<span class="str">'week'</span>] = sales_data[<span class="str">'date'</span>].dt.isocalendar().week
+sales_data[<span class="str">'day'</span>]  = sales_data[<span class="str">'date'</span>].dt.dayofweek
+
+cal_pivot = sales_data.<span class="fn">pivot_table</span>(values=<span class="str">'sales'</span>, index=<span class="str">'day'</span>, columns=<span class="str">'week'</span>, aggfunc=<span class="str">'sum'</span>)
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">20</span>, <span class="num">4</span>))
+sns.<span class="fn">heatmap</span>(cal_pivot, cmap=<span class="str">'YlGn'</span>, ax=ax, linewidths=<span class="num">0.5</span>,
+           yticklabels=[<span class="str">'Mon'</span>,<span class="str">'Tue'</span>,<span class="str">'Wed'</span>,<span class="str">'Thu'</span>,<span class="str">'Fri'</span>,<span class="str">'Sat'</span>,<span class="str">'Sun'</span>])
+ax.<span class="fn">set_title</span>(<span class="str">'Daily Sales Heatmap — 2024 (GitHub-style)'</span>); plt.<span class="fn">show</span>()
+
+<span class="cmt"># ── 3. Bullet Chart (target vs actual) ──</span>
+departments = [<span class="str">'Sales'</span>,<span class="str">'Tech'</span>,<span class="str">'Marketing'</span>,<span class="str">'HR'</span>]
+actual  = [<span class="num">85</span>, <span class="num">92</span>, <span class="num">74</span>, <span class="num">88</span>]
+target  = [<span class="num">80</span>, <span class="num">90</span>, <span class="num">85</span>, <span class="num">80</span>]
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">10</span>, <span class="num">4</span>))
+y = <span class="fn">range</span>(<span class="fn">len</span>(departments))
+ax.<span class="fn">barh</span>(y, actual, height=<span class="num">0.5</span>, color=<span class="str">'#2196F3'</span>, label=<span class="str">'Actual'</span>)
+ax.<span class="fn">scatter</span>(target, y, color=<span class="str">'red'</span>, zorder=<span class="num">5</span>, s=<span class="num">100</span>, marker=<span class="str">'|'</span>, linewidths=<span class="num">3</span>, label=<span class="str">'Target'</span>)
+ax.<span class="fn">set_yticks</span>(y); ax.<span class="fn">set_yticklabels</span>(departments)
+ax.<span class="fn">set_title</span>(<span class="str">'Department Performance vs Target'</span>); ax.<span class="fn">legend</span>(); plt.<span class="fn">show</span>()
+
+<span class="cmt"># ── 4. Dual Axis Chart ──</span>
+months = <span class="fn">range</span>(<span class="num">1</span>, <span class="num">13</span>)
+revenue = np.random.<span class="fn">randint</span>(<span class="num">100</span>, <span class="num">500</span>, <span class="num">12</span>)
+orders  = np.random.<span class="fn">randint</span>(<span class="num">50</span>,  <span class="num">200</span>, <span class="num">12</span>)
+
+fig, ax1 = plt.<span class="fn">subplots</span>(figsize=(<span class="num">12</span>, <span class="num">5</span>))
+ax2 = ax1.<span class="fn">twinx</span>()   <span class="cmt"># second y-axis</span>
+ax1.<span class="fn">bar</span>(months, revenue, alpha=<span class="num">0.6</span>, color=<span class="str">'steelblue'</span>, label=<span class="str">'Revenue (₹K)'</span>)
+ax2.<span class="fn">plot</span>(months, orders, color=<span class="str">'#FF5722'</span>, marker=<span class="str">'o'</span>, linewidth=<span class="num">2</span>, label=<span class="str">'Orders'</span>)
+ax1.<span class="fn">set_ylabel</span>(<span class="str">'Revenue (₹K)'</span>, color=<span class="str">'steelblue'</span>)
+ax2.<span class="fn">set_ylabel</span>(<span class="str">'Order Count'</span>,  color=<span class="str">'#FF5722'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Revenue vs Orders — Dual Axis'</span>); plt.<span class="fn">show</span>()</pre>
+  </div>
+</div>
+
+<!-- ══ CH7 ══ -->
+<div class="chapter" id="ch7">
+  <span class="ch-label">Chapter 07 — Interactive Charts</span>
+  <h2>Plotly — Interactive Visualizations</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Matplotlib ke charts static hote hain — jaise photo. Plotly ke charts interactive hote hain — hover karo toh data dikhta hai, zoom in/out kar sakte ho, click karo kuch hide ho jaata hai. Presentation aur dashboards ke liye perfect hai!</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Install</span></div>
+    <pre>pip install plotly</pre>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Plotly Interactive Charts</span></div>
+    <pre><span class="kw">import</span> <span class="lib">plotly.express</span> <span class="kw">as</span> px
+<span class="kw">import</span> <span class="lib">plotly.graph_objects</span> <span class="kw">as</span> go
+<span class="kw">from</span> <span class="lib">plotly.subplots</span> <span class="kw">import</span> make_subplots
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">500</span>
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'month'</span>:    pd.<span class="fn">date_range</span>(<span class="str">'2023-01'</span>, periods=<span class="num">12</span>, freq=<span class="str">'M'</span>),
+    <span class="str">'revenue'</span>:  np.random.<span class="fn">randint</span>(<span class="num">100000</span>, <span class="num">500000</span>, <span class="num">12</span>),
+    <span class="str">'category'</span>: np.random.<span class="fn">choice</span>([<span class="str">'Electronics'</span>,<span class="str">'Fashion'</span>,<span class="str">'Home'</span>], <span class="num">12</span>),
+    <span class="str">'region'</span>:   np.random.<span class="fn">choice</span>([<span class="str">'North'</span>,<span class="str">'South'</span>,<span class="str">'East'</span>,<span class="str">'West'</span>], <span class="num">12</span>)
+})
+
+<span class="cmt"># ── 1. Interactive Line Chart ──</span>
+fig = px.<span class="fn">line</span>(df, x=<span class="str">'month'</span>, y=<span class="str">'revenue'</span>, color=<span class="str">'category'</span>,
+              title=<span class="str">'Monthly Revenue by Category'</span>,
+              markers=<span class="kw">True</span>, template=<span class="str">'plotly_dark'</span>)
+fig.<span class="fn">update_traces</span>(hovertemplate=<span class="str">'Month: %{x}<br>Revenue: ₹%{y:,}'</span>)
+fig.<span class="fn">show</span>()
+
+<span class="cmt"># ── 2. Animated Bar Chart (year over year) ──</span>
+gapminder = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'year'</span>:     [<span class="num">2021</span>,<span class="num">2021</span>,<span class="num">2022</span>,<span class="num">2022</span>,<span class="num">2023</span>,<span class="num">2023</span>],
+    <span class="str">'city'</span>:     [<span class="str">'Mumbai'</span>,<span class="str">'Delhi'</span>]*<span class="num">3</span>,
+    <span class="str">'sales'</span>:    [<span class="num">120</span>,<span class="num">100</span>, <span class="num">150</span>,<span class="num">130</span>, <span class="num">200</span>,<span class="num">180</span>]
+})
+fig = px.<span class="fn">bar</span>(gapminder, x=<span class="str">'city'</span>, y=<span class="str">'sales'</span>, animation_frame=<span class="str">'year'</span>,
+              color=<span class="str">'city'</span>, title=<span class="str">'Sales Animation by Year'</span>)
+fig.<span class="fn">show</span>()
+
+<span class="cmt"># ── 3. Sunburst Chart (hierarchy) ──</span>
+fig = px.<span class="fn">sunburst</span>(
+    data_frame=pd.<span class="fn">DataFrame</span>({
+        <span class="str">'region'</span>:   [<span class="str">'North'</span>,<span class="str">'North'</span>,<span class="str">'South'</span>,<span class="str">'South'</span>,<span class="str">'East'</span>],
+        <span class="str">'state'</span>:    [<span class="str">'UP'</span>,<span class="str">'Delhi'</span>,<span class="str">'TN'</span>,<span class="str">'Kerala'</span>,<span class="str">'WB'</span>],
+        <span class="str">'revenue'</span>:  [<span class="num">500</span>,<span class="num">800</span>,<span class="num">600</span>,<span class="num">400</span>,<span class="num">700</span>]
+    }),
+    path=[<span class="str">'region'</span>,<span class="str">'state'</span>], values=<span class="str">'revenue'</span>,
+    title=<span class="str">'Revenue Hierarchy (Hover to Explore!)'</span>
+)
+fig.<span class="fn">show</span>()
+
+<span class="cmt"># ── 4. Interactive Dashboard ──</span>
+fig = <span class="fn">make_subplots</span>(
+    rows=<span class="num">2</span>, cols=<span class="num">2</span>,
+    subplot_titles=[<span class="str">'Revenue Trend'</span>, <span class="str">'Category Split'</span>, <span class="str">'Regional Sales'</span>, <span class="str">'Scatter'</span>]
+)
+
+fig.<span class="fn">add_trace</span>(go.<span class="fn">Scatter</span>(x=df[<span class="str">'month'</span>], y=df[<span class="str">'revenue'</span>],
+    mode=<span class="str">'lines+markers'</span>, name=<span class="str">'Revenue'</span>), row=<span class="num">1</span>, col=<span class="num">1</span>)
+
+cat_data = df.<span class="fn">groupby</span>(<span class="str">'category'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>()
+fig.<span class="fn">add_trace</span>(go.<span class="fn">Pie</span>(labels=cat_data.index, values=cat_data.values,
+    name=<span class="str">'Categories'</span>), row=<span class="num">1</span>, col=<span class="num">2</span>)
+
+reg_data = df.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>()
+fig.<span class="fn">add_trace</span>(go.<span class="fn">Bar</span>(x=reg_data.index, y=reg_data.values,
+    name=<span class="str">'Region'</span>, marker_color=<span class="str">'#00BCD4'</span>), row=<span class="num">2</span>, col=<span class="num">1</span>)
+
+fig.<span class="fn">update_layout</span>(title=<span class="str">'📊 Interactive Business Dashboard'</span>,
+                  height=<span class="num">700</span>, template=<span class="str">'plotly_dark'</span>)
+fig.<span class="fn">show</span>()
+<span class="cmt"># fig.write_html('dashboard.html') → share karo as HTML file</span></pre>
+  </div>
+</div>
+
+<!-- ══ PHASE 3 ══ -->
+<div class="phase">
+  <div class="phase-num">3</div>
+  <div class="phase-text">
+    <h3>Phase 3 — Advanced Topics (Job Level)</h3>
+    <p>SQL, Web Scraping, ML, Automation, Big Data, Streamlit — yeh companies mein actually use hote hain</p>
+  </div>
+</div>
+
+<!-- ══ CH8 ══ -->
+<div class="chapter" id="ch8">
+  <span class="ch-label">Chapter 08 — SQL + Python</span>
+  <h2>SQL with Python — Database se Data Lao</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Companies mein data CSV mein nahi — database mein hota hai. Python se SQL database pe query run karo aur directly DataFrame mein lao. SQLite = local database (practice ke liye), PostgreSQL = production companies mein.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — SQLite + Pandas Integration</span></div>
+    <pre><span class="kw">import</span> <span class="lib">sqlite3</span>
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">sqlalchemy</span>
+<span class="kw">from</span> <span class="lib">sqlalchemy</span> <span class="kw">import</span> create_engine
+
+<span class="cmt"># ── Step 1: Database Connection ──</span>
+conn = sqlite3.<span class="fn">connect</span>(<span class="str">'company.db'</span>)   <span class="cmt"># local file</span>
+
+<span class="cmt"># ── Step 2: Create Tables from DataFrames ──</span>
+employees = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'emp_id'</span>:  [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>],
+    <span class="str">'name'</span>:    [<span class="str">'Rahul'</span>,<span class="str">'Priya'</span>,<span class="str">'Amit'</span>,<span class="str">'Neha'</span>,<span class="str">'Raj'</span>],
+    <span class="str">'dept_id'</span>: [<span class="num">1</span>,<span class="num">2</span>,<span class="num">1</span>,<span class="num">3</span>,<span class="num">2</span>],
+    <span class="str">'salary'</span>:  [<span class="num">75000</span>,<span class="num">85000</span>,<span class="num">60000</span>,<span class="num">55000</span>,<span class="num">90000</span>]
+})
+departments = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'dept_id'</span>: [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>],
+    <span class="str">'dept_name'</span>: [<span class="str">'Tech'</span>,<span class="str">'Sales'</span>,<span class="str">'HR'</span>]
+})
+
+employees.<span class="fn">to_sql</span>(<span class="str">'employees'</span>, conn, if_exists=<span class="str">'replace'</span>, index=<span class="kw">False</span>)
+departments.<span class="fn">to_sql</span>(<span class="str">'departments'</span>, conn, if_exists=<span class="str">'replace'</span>, index=<span class="kw">False</span>)
+
+<span class="cmt"># ── Step 3: SQL Queries → DataFrame ──</span>
+
+<span class="cmt"># Basic select</span>
+df = pd.<span class="fn">read_sql</span>(<span class="str">"SELECT * FROM employees"</span>, conn)
+
+<span class="cmt"># JOIN</span>
+df_join = pd.<span class="fn">read_sql</span>(<span class="str">"""
+    SELECT e.name, e.salary, d.dept_name
+    FROM employees e
+    JOIN departments d ON e.dept_id = d.dept_id
+    ORDER BY e.salary DESC
+"""</span>, conn)
+
+<span class="cmt"># Aggregation</span>
+dept_stats = pd.<span class="fn">read_sql</span>(<span class="str">"""
+    SELECT d.dept_name,
+           COUNT(*) as headcount,
+           AVG(e.salary) as avg_salary,
+           MAX(e.salary) as max_salary,
+           MIN(e.salary) as min_salary
+    FROM employees e
+    JOIN departments d ON e.dept_id = d.dept_id
+    GROUP BY d.dept_name
+    HAVING COUNT(*) > 1
+    ORDER BY avg_salary DESC
+"""</span>, conn)
+<span class="fn">print</span>(dept_stats)
+
+<span class="cmt"># ── Step 4: Python variable ko SQL mein use karo ──</span>
+min_salary = <span class="num">70000</span>
+result = pd.<span class="fn">read_sql</span>(
+    <span class="str">"SELECT * FROM employees WHERE salary > ?"</span>,
+    conn, params=(min_salary,)
+)
+
+<span class="cmt"># ── Step 5: Analysis result wapas DB mein save karo ──</span>
+dept_stats.<span class="fn">to_sql</span>(<span class="str">'dept_analysis'</span>, conn, if_exists=<span class="str">'replace'</span>, index=<span class="kw">False</span>)
+
+conn.<span class="fn">close</span>()
+
+<span class="cmt"># ── SQLAlchemy (Production databases) ──</span>
+<span class="cmt"># PostgreSQL connection:</span>
+<span class="cmt"># engine = create_engine('postgresql://user:password@localhost/dbname')</span>
+<span class="cmt"># df = pd.read_sql('SELECT * FROM sales', engine)</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH9 ══ -->
+<div class="chapter" id="ch9">
+  <span class="ch-label">Chapter 09 — Regular Expressions</span>
+  <h2>Regex — Text Data Cleaning</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Regex ek powerful pattern matching tool hai. Socho tumhare paas 10,000 phone numbers hain — kuch mein dashes hain, kuch mein spaces, kuch mein country code. Regex se ek line mein sab clean kar sakte ho!</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Regex for Data Cleaning</span></div>
+    <pre><span class="kw">import</span> <span class="lib">re</span>
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+
+<span class="cmt"># ── Basic Patterns ──</span>
+<span class="cmt"># \d = digit, \w = word char, \s = space, . = any char</span>
+<span class="cmt"># + = one or more, * = zero or more, ? = optional</span>
+<span class="cmt"># ^ = start, $ = end, [] = character set</span>
+
+<span class="cmt"># ── Email Validation ──</span>
+email_pattern = <span class="str">r'^[\w\.-]+@[\w\.-]+\.\w{2,4}$'</span>
+emails = [<span class="str">'rahul@gmail.com'</span>, <span class="str">'invalid-email'</span>, <span class="str">'priya@company.co.in'</span>]
+valid_emails = [e <span class="kw">for</span> e <span class="kw">in</span> emails <span class="kw">if</span> re.<span class="fn">match</span>(email_pattern, e)]
+
+<span class="cmt"># ── Phone Number Cleaning ──</span>
+phones = [<span class="str">'+91-9876543210'</span>, <span class="str">'98765 43210'</span>, <span class="str">'(98765) 43210'</span>]
+clean_phones = [re.<span class="fn">sub</span>(<span class="str">r'[^\d]'</span>, <span class="str">''</span>, p)[-<span class="num">10</span>:] <span class="kw">for</span> p <span class="kw">in</span> phones]
+<span class="cmt"># All become: ['9876543210', '9876543210', '9876543210']</span>
+
+<span class="cmt"># ── Extract Numbers from Text ──</span>
+text = <span class="str">"Revenue was ₹1,25,000 and profit was ₹45,000 this quarter"</span>
+numbers = re.<span class="fn">findall</span>(<span class="str">r'[\d,]+'</span>, text)  <span class="cmt"># ['1,25,000', '45,000']</span>
+clean_nums = [<span class="fn">int</span>(n.<span class="fn">replace</span>(<span class="str">','</span>, <span class="str">''</span>)) <span class="kw">for</span> n <span class="kw">in</span> numbers]
+
+<span class="cmt"># ── Extract Named Groups ──</span>
+log = <span class="str">"2024-03-15 ERROR: Server timeout after 30 seconds"</span>
+pattern = <span class="str">r'(?P&lt;date&gt;\d{4}-\d{2}-\d{2}) (?P&lt;level&gt;\w+): (?P&lt;message&gt;.*)'</span>
+match = re.<span class="fn">match</span>(pattern, log)
+<span class="fn">print</span>(match.<span class="fn">group</span>(<span class="str">'date'</span>))      <span class="cmt"># '2024-03-15'</span>
+<span class="fn">print</span>(match.<span class="fn">group</span>(<span class="str">'level'</span>))     <span class="cmt"># 'ERROR'</span>
+<span class="fn">print</span>(match.<span class="fn">group</span>(<span class="str">'message'</span>))   <span class="cmt"># 'Server timeout after 30 seconds'</span>
+
+<span class="cmt"># ── Pandas + Regex ──</span>
+df[<span class="str">'phone_clean'</span>] = df[<span class="str">'phone'</span>].str.<span class="fn">replace</span>(<span class="str">r'[^\d]'</span>, <span class="str">''</span>, regex=<span class="kw">True</span>)
+df[<span class="str">'is_valid_email'</span>] = df[<span class="str">'email'</span>].str.<span class="fn">match</span>(<span class="str">r'^[\w\.-]+@[\w\.-]+\.\w+$'</span>)
+df[<span class="str">'pincode'</span>] = df[<span class="str">'address'</span>].str.<span class="fn">extract</span>(<span class="str">r'(\d{6})'</span>)  <span class="cmt"># 6 digit pincode</span>
+df[<span class="str">'first_name'</span>] = df[<span class="str">'full_name'</span>].str.<span class="fn">extract</span>(<span class="str">r'^(\w+)'</span>)
+df[<span class="str">'domain'</span>] = df[<span class="str">'email'</span>].str.<span class="fn">extract</span>(<span class="str">r'@([\w\.]+)'</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH10 ══ -->
+<div class="chapter" id="ch10">
+  <span class="ch-label">Chapter 10 — Web Scraping</span>
+  <h2>Web Scraping — Internet se Data Lao</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Web scraping matlab hai website ke HTML se data automatically extract karna. Jaise Amazon pe 1000 products ke prices manually copy karne ki jagah Python se ek code chalaao — sab apne aap ho jaayega!</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Install</span></div>
+    <pre>pip install requests beautifulsoup4 lxml</pre>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Web Scraping with BeautifulSoup</span></div>
+    <pre><span class="kw">import</span> <span class="lib">requests</span>
+<span class="kw">from</span> <span class="lib">bs4</span> <span class="kw">import</span> BeautifulSoup
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">time</span>
+
+<span class="cmt"># ── Step 1: Page Download Karo ──</span>
+headers = {<span class="str">'User-Agent'</span>: <span class="str">'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'</span>}
+url = <span class="str">'https://books.toscrape.com'</span>   <span class="cmt"># practice site</span>
+
+response = requests.<span class="fn">get</span>(url, headers=headers, timeout=<span class="num">10</span>)
+<span class="fn">print</span>(<span class="str">f"Status: {response.status_code}"</span>)  <span class="cmt"># 200 = success</span>
+
+<span class="cmt"># ── Step 2: HTML Parse Karo ──</span>
+soup = <span class="fn">BeautifulSoup</span>(response.text, <span class="str">'lxml'</span>)
+
+<span class="cmt"># ── Step 3: Data Extract Karo ──</span>
+books = []
+<span class="kw">for</span> book <span class="kw">in</span> soup.<span class="fn">find_all</span>(<span class="str">'article'</span>, class_=<span class="str">'product_pod'</span>):
+    title  = book.h3.a[<span class="str">'title'</span>]
+    price  = book.<span class="fn">find</span>(<span class="str">'p'</span>, class_=<span class="str">'price_color'</span>).text.<span class="fn">strip</span>()
+    rating = book.p[<span class="str">'class'</span>][<span class="num">1</span>]   <span class="cmt"># 'One', 'Two', 'Three'...</span>
+    instock = <span class="str">'In stock'</span> <span class="kw">in</span> book.<span class="fn">find</span>(<span class="str">'p'</span>, class_=<span class="str">'instock'</span>).text
+    books.<span class="fn">append</span>({<span class="str">'title'</span>: title, <span class="str">'price'</span>: price, <span class="str">'rating'</span>: rating, <span class="str">'in_stock'</span>: instock})
+
+df_books = pd.<span class="fn">DataFrame</span>(books)
+<span class="fn">print</span>(df_books.<span class="fn">head</span>())
+
+<span class="cmt"># ── Multi-page Scraping ──</span>
+all_data = []
+<span class="kw">for</span> page <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):   <span class="cmt"># pehle 5 pages</span>
+    url = <span class="str">f'https://books.toscrape.com/catalogue/page-{page}.html'</span>
+    resp = requests.<span class="fn">get</span>(url, headers=headers)
+    soup = <span class="fn">BeautifulSoup</span>(resp.text, <span class="str">'lxml'</span>)
+
+    <span class="kw">for</span> book <span class="kw">in</span> soup.<span class="fn">find_all</span>(<span class="str">'article'</span>, class_=<span class="str">'product_pod'</span>):
+        all_data.<span class="fn">append</span>({
+            <span class="str">'title'</span> : book.h3.a[<span class="str">'title'</span>],
+            <span class="str">'price'</span> : <span class="fn">float</span>(book.<span class="fn">find</span>(<span class="str">'p'</span>, class_=<span class="str">'price_color'</span>).text[<span class="num">2</span>:]),
+            <span class="str">'rating'</span>: book.p[<span class="str">'class'</span>][<span class="num">1</span>]
+        })
+    time.<span class="fn">sleep</span>(<span class="num">1</span>)   <span class="cmt"># polite pause — server pe load mat daalo</span>
+    <span class="fn">print</span>(<span class="str">f"Page {page} done ✅"</span>)
+
+df_all = pd.<span class="fn">DataFrame</span>(all_data)
+df_all.<span class="fn">to_csv</span>(<span class="str">'books_data.csv'</span>, index=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">f"Scraped {len(df_all)} books!"</span>)</pre>
+  </div>
+
+  <div class="warn">
+    <strong>⚠ LEGAL NOTE</strong>
+    Scraping karte waqt website ke robots.txt check karo. Personal practice aur public data ke liye theek hai. Commercial use ke liye website ka Terms of Service padho. APIs available hon toh pehle unhe use karo.
+  </div>
+</div>
+
+<!-- ══ CH11 ══ -->
+<div class="chapter" id="ch11">
+  <span class="ch-label">Chapter 11 — ML for Analysts</span>
+  <h2>Machine Learning Basics for Data Analysts</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>ML engineer mat bano — analyst ke liye sirf 3 cheezein seedhni hain: Clustering (groups banana), Regression (number predict karna), aur Classification (category predict karna). Scikit-learn se 5-10 lines mein ho jaata hai!</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — ML for Analysts (3 Essential Algorithms)</span></div>
+    <pre><span class="kw">from</span> <span class="lib">sklearn.cluster</span> <span class="kw">import</span> KMeans
+<span class="kw">from</span> <span class="lib">sklearn.linear_model</span> <span class="kw">import</span> LinearRegression, LogisticRegression
+<span class="kw">from</span> <span class="lib">sklearn.preprocessing</span> <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> <span class="lib">sklearn.model_selection</span> <span class="kw">import</span> train_test_split
+<span class="kw">from</span> <span class="lib">sklearn.metrics</span> <span class="kw">import</span> accuracy_score, r2_score, silhouette_score
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+
+<span class="cmt"># ════════════════════════════════════════</span>
+<span class="cmt"># 1. CLUSTERING — Customer Segments</span>
+<span class="cmt"># ════════════════════════════════════════</span>
+n = <span class="num">300</span>
+customers = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'spend'</span>:     np.random.<span class="fn">lognormal</span>(<span class="num">8</span>, <span class="num">1</span>, n),
+    <span class="str">'frequency'</span>: np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">30</span>, n),
+    <span class="str">'recency'</span>:   np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">365</span>, n)
+})
+
+scaler = <span class="fn">StandardScaler</span>()
+scaled = scaler.<span class="fn">fit_transform</span>(customers)
+
+<span class="cmt"># Find best k (Elbow method)</span>
+inertias = []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">8</span>):
+    km = <span class="fn">KMeans</span>(n_clusters=k, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+    km.<span class="fn">fit</span>(scaled)
+    inertias.<span class="fn">append</span>(km.inertia_)
+
+<span class="cmt"># Apply best k=3</span>
+kmeans = <span class="fn">KMeans</span>(n_clusters=<span class="num">3</span>, random_state=<span class="num">42</span>, n_init=<span class="num">10</span>)
+customers[<span class="str">'segment'</span>] = kmeans.<span class="fn">fit_predict</span>(scaled)
+
+segment_profile = customers.<span class="fn">groupby</span>(<span class="str">'segment'</span>).<span class="fn">agg</span>(<span class="str">'mean'</span>).<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"🎯 Customer Segments:"</span>)
+<span class="fn">print</span>(segment_profile)
+<span class="cmt"># Segment 0 = Low Value, 1 = Mid Value, 2 = High Value</span>
+
+<span class="cmt"># ════════════════════════════════════════</span>
+<span class="cmt"># 2. REGRESSION — Sales Prediction</span>
+<span class="cmt"># ════════════════════════════════════════</span>
+experience = np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">15</span>, <span class="num">200</span>)
+salary = experience * <span class="num">8000</span> + np.random.<span class="fn">randint</span>(-<span class="num">10000</span>, <span class="num">10000</span>, <span class="num">200</span>) + <span class="num">25000</span>
+
+df_sal = pd.<span class="fn">DataFrame</span>({<span class="str">'experience'</span>: experience, <span class="str">'salary'</span>: salary})
+X = df_sal[[<span class="str">'experience'</span>]]
+y = df_sal[<span class="str">'salary'</span>]
+
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
+
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train, y_train)
+predictions = model.<span class="fn">predict</span>(X_test)
+
+<span class="fn">print</span>(<span class="str">f"\n📈 Linear Regression:"</span>)
+<span class="fn">print</span>(<span class="str">f"R² Score: {r2_score(y_test, predictions):.3f}"</span>)
+<span class="fn">print</span>(<span class="str">f"Salary formula: ₹{model.intercept_:,.0f} + ₹{model.coef_[0]:,.0f} × experience"</span>)
+
+<span class="cmt"># Predict for new person:</span>
+new_exp = pd.<span class="fn">DataFrame</span>({<span class="str">'experience'</span>: [<span class="num">7</span>]})
+pred = model.<span class="fn">predict</span>(new_exp)[<span class="num">0</span>]
+<span class="fn">print</span>(<span class="str">f"Predicted salary for 7 yrs: ₹{pred:,.0f}"</span>)
+
+<span class="cmt"># ════════════════════════════════════════</span>
+<span class="cmt"># 3. CLASSIFICATION — Churn Prediction</span>
+<span class="cmt"># ════════════════════════════════════════</span>
+n = <span class="num">500</span>
+churn_df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'age'</span>:        np.random.<span class="fn">randint</span>(<span class="num">22</span>, <span class="num">65</span>, n),
+    <span class="str">'tenure'</span>:     np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10</span>, n),
+    <span class="str">'num_products'</span>:np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">5</span>, n),
+    <span class="str">'credit_score'</span>:np.random.<span class="fn">randint</span>(<span class="num">500</span>, <span class="num">900</span>, n),
+})
+churn_df[<span class="str">'churned'</span>] = (
+    (churn_df[<span class="str">'age'</span>] > <span class="num">50</span>) &
+    (churn_df[<span class="str">'num_products'</span>] < <span class="num">2</span>)
+).astype(<span class="fn">int</span>)
+
+X = churn_df.drop(<span class="str">'churned'</span>, axis=<span class="num">1</span>)
+y = churn_df[<span class="str">'churned'</span>]
+
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
+clf = <span class="fn">LogisticRegression</span>(random_state=<span class="num">42</span>)
+clf.<span class="fn">fit</span>(X_train, y_train)
+y_pred = clf.<span class="fn">predict</span>(X_test)
+
+<span class="fn">print</span>(<span class="str">f"\n🎯 Churn Prediction Accuracy: {accuracy_score(y_test, y_pred):.1%}"</span>)
+
+<span class="cmt"># Feature importance</span>
+importance = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'feature'</span>: X.columns,
+    <span class="str">'importance'</span>: abs(clf.coef_[<span class="num">0</span>])
+}).<span class="fn">sort_values</span>(<span class="str">'importance'</span>, ascending=<span class="kw">False</span>)
+<span class="fn">print</span>(<span class="str">"\nTop factors causing churn:"</span>)
+<span class="fn">print</span>(importance)</pre>
+  </div>
+</div>
+
+<!-- ══ CH12 ══ -->
+<div class="chapter" id="ch12">
+  <span class="ch-label">Chapter 12 — Automation</span>
+  <h2>Automated Reports — Schedule karo, manually mat karo!</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Roz manually Excel report banana boring aur time-waste hai. Python se automated report banaao — ek baar code likho, automatic PDF/Excel report ban jaayegi! Boss impressed ho jaayega.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Install</span></div>
+    <pre>pip install openpyxl xlsxwriter jinja2 schedule</pre>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Auto Excel Report with Charts</span></div>
+    <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">xlsxwriter</span>
+<span class="kw">from</span> <span class="lib">datetime</span> <span class="kw">import</span> datetime
+<span class="kw">import</span> <span class="lib">schedule</span>, <span class="lib">time</span>
+
+<span class="kw">def</span> <span class="fn">generate_sales_report</span>(df, filename=<span class="kw">None</span>):
+    <span class="str">"""Professional Excel report with charts"""</span>
+    <span class="kw">if</span> <span class="kw">not</span> filename:
+        date = datetime.<span class="fn">now</span>().<span class="fn">strftime</span>(<span class="str">'%Y-%m-%d'</span>)
+        filename = <span class="str">f'sales_report_{date}.xlsx'</span>
+
+    writer = pd.<span class="fn">ExcelWriter</span>(filename, engine=<span class="str">'xlsxwriter'</span>)
+    workbook = writer.book
+
+    <span class="cmt"># ── Formats ──</span>
+    header_fmt = workbook.<span class="fn">add_format</span>({
+        <span class="str">'bold'</span>: <span class="kw">True</span>, <span class="str">'bg_color'</span>: <span class="str">'#1565C0'</span>, <span class="str">'font_color'</span>: <span class="str">'white'</span>,
+        <span class="str">'border'</span>: <span class="num">1</span>, <span class="str">'align'</span>: <span class="str">'center'</span>
+    })
+    money_fmt = workbook.<span class="fn">add_format</span>({<span class="str">'num_format'</span>: <span class="str">'₹#,##0'</span>, <span class="str">'border'</span>: <span class="num">1</span>})
+    pct_fmt   = workbook.<span class="fn">add_format</span>({<span class="str">'num_format'</span>: <span class="str">'0.1%'</span>, <span class="str">'border'</span>: <span class="num">1</span>})
+    title_fmt = workbook.<span class="fn">add_format</span>({<span class="str">'bold'</span>: <span class="kw">True</span>, <span class="str">'font_size'</span>: <span class="num">16</span>, <span class="str">'font_color'</span>: <span class="str">'#1565C0'</span>})
+
+    <span class="cmt"># ── Sheet 1: Executive Summary ──</span>
+    ws_summary = workbook.<span class="fn">add_worksheet</span>(<span class="str">'Executive Summary'</span>)
+    ws_summary.<span class="fn">write</span>(<span class="str">'B2'</span>, <span class="str">f'📊 Sales Report — {datetime.now().strftime("%B %Y")}'</span>, title_fmt)
+
+    kpis = [
+        (<span class="str">'Total Revenue'</span>, df[<span class="str">'amount'</span>].<span class="fn">sum</span>(), <span class="str">'₹#,##0'</span>),
+        (<span class="str">'Total Orders'</span>, <span class="fn">len</span>(df), <span class="str">'#,##0'</span>),
+        (<span class="str">'Avg Order Value'</span>, df[<span class="str">'amount'</span>].<span class="fn">mean</span>(), <span class="str">'₹#,##0.00'</span>),
+        (<span class="str">'Top Category'</span>, df.<span class="fn">groupby</span>(<span class="str">'category'</span>)[<span class="str">'amount'</span>].<span class="fn">sum</span>().<span class="fn">idxmax</span>(), <span class="str">'@'</span>),
+    ]
+    <span class="kw">for</span> i, (label, value, fmt) <span class="kw">in</span> <span class="fn">enumerate</span>(kpis):
+        ws_summary.<span class="fn">write</span>(i+<span class="num">4</span>, <span class="num">1</span>, label, header_fmt)
+        ws_summary.<span class="fn">write</span>(i+<span class="num">4</span>, <span class="num">2</span>, value)
+
+    <span class="cmt"># ── Sheet 2: Category Analysis ──</span>
+    cat_summary = df.<span class="fn">groupby</span>(<span class="str">'category'</span>).<span class="fn">agg</span>(
+        Revenue=(<span class="str">'amount'</span>, <span class="str">'sum'</span>),
+        Orders=(<span class="str">'order_id'</span>, <span class="str">'count'</span>),
+        AvgOrder=(<span class="str">'amount'</span>, <span class="str">'mean'</span>)
+    ).<span class="fn">reset_index</span>()
+    cat_summary.<span class="fn">to_excel</span>(writer, sheet_name=<span class="str">'Category Analysis'</span>, index=<span class="kw">False</span>)
+
+    ws_cat = writer.sheets[<span class="str">'Category Analysis'</span>]
+    <span class="cmt"># Format headers</span>
+    <span class="kw">for</span> col_num, col <span class="kw">in</span> <span class="fn">enumerate</span>(cat_summary.columns):
+        ws_cat.<span class="fn">write</span>(<span class="num">0</span>, col_num, col, header_fmt)
+        ws_cat.<span class="fn">set_column</span>(col_num, col_num, <span class="num">15</span>)
+
+    <span class="cmt"># Add chart</span>
+    chart = workbook.<span class="fn">add_chart</span>({<span class="str">'type'</span>: <span class="str">'bar'</span>})
+    chart.<span class="fn">add_series</span>({
+        <span class="str">'name'</span>: <span class="str">'Revenue by Category'</span>,
+        <span class="str">'categories'</span>: [<span class="str">'Category Analysis'</span>, <span class="num">1</span>, <span class="num">0</span>, <span class="fn">len</span>(cat_summary), <span class="num">0</span>],
+        <span class="str">'values'</span>:     [<span class="str">'Category Analysis'</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="fn">len</span>(cat_summary), <span class="num">1</span>],
+    })
+    chart.<span class="fn">set_title</span>({<span class="str">'name'</span>: <span class="str">'Revenue by Category'</span>})
+    ws_cat.<span class="fn">insert_chart</span>(<span class="str">'F2'</span>, chart, {<span class="str">'x_scale'</span>: <span class="num">1.5</span>, <span class="str">'y_scale'</span>: <span class="num">1.5</span>})
+
+    writer.<span class="fn">close</span>()
+    <span class="fn">print</span>(<span class="str">f"✅ Report saved: {filename}"</span>)
+    <span class="kw">return</span> filename
+
+<span class="cmt"># ── Schedule karo (roz subah 9 baje) ──</span>
+<span class="kw">def</span> <span class="fn">daily_report</span>():
+    df = pd.<span class="fn">read_csv</span>(<span class="str">'latest_sales.csv'</span>)
+    <span class="fn">generate_sales_report</span>(df)
+    <span class="fn">print</span>(<span class="str">f"📧 Daily report generated at {datetime.now()}"</span>)
+
+schedule.<span class="fn">every</span>().day.at(<span class="str">"09:00"</span>).<span class="fn">do</span>(daily_report)
+<span class="kw">while</span> <span class="kw">True</span>:
+    schedule.<span class="fn">run_pending</span>()
+    time.<span class="fn">sleep</span>(<span class="num">60</span>)</pre>
+  </div>
+</div>
+
+<!-- ══ CH13 ══ -->
+<div class="chapter" id="ch13">
+  <span class="ch-label">Chapter 13 — Big Data</span>
+  <h2>Polars — Pandas se 10x Fast!</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Pandas 10 lakh rows ke baad slow ho jaata hai. Polars Rust language mein likha hai — 1 crore rows bhi ek second mein process kar deta hai! Syntax Pandas jaisa hi hai.</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Install</span></div>
+    <pre>pip install polars</pre>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Polars vs Pandas</span></div>
+    <pre><span class="kw">import</span> <span class="lib">polars</span> <span class="kw">as</span> pl
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">time</span>
+
+<span class="cmt"># ── Polars DataFrame ──</span>
+df = pl.<span class="fn">read_csv</span>(<span class="str">'large_file.csv'</span>)
+
+<span class="cmt"># ── Filtering ──</span>
+<span class="cmt"># Pandas:</span>
+<span class="cmt"># df[df['salary'] > 50000]</span>
+
+<span class="cmt"># Polars:</span>
+result = df.<span class="fn">filter</span>(pl.col(<span class="str">'salary'</span>) > <span class="num">50000</span>)
+
+<span class="cmt"># ── GroupBy (lazy evaluation — faster) ──</span>
+result = (
+    df
+    .<span class="fn">lazy</span>()                          <span class="cmt"># query plan banao</span>
+    .<span class="fn">filter</span>(pl.col(<span class="str">'amount'</span>) > <span class="num">0</span>)
+    .<span class="fn">groupby</span>([<span class="str">'department'</span>, <span class="str">'month'</span>])
+    .<span class="fn">agg</span>([
+        pl.col(<span class="str">'amount'</span>).<span class="fn">sum</span>().<span class="fn">alias</span>(<span class="str">'total'</span>),
+        pl.col(<span class="str">'amount'</span>).<span class="fn">mean</span>().<span class="fn">alias</span>(<span class="str">'avg'</span>),
+        pl.col(<span class="str">'order_id'</span>).<span class="fn">count</span>().<span class="fn">alias</span>(<span class="str">'orders'</span>)
+    ])
+    .<span class="fn">sort</span>(<span class="str">'total'</span>, descending=<span class="kw">True</span>)
+    .<span class="fn">collect</span>()                       <span class="cmt"># ab execute karo</span>
+)
+
+<span class="cmt"># ── Performance Comparison ──</span>
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+data = {<span class="str">'a'</span>: np.random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="num">100</span>, <span class="num">5_000_000</span>),
+        <span class="str">'b'</span>: np.random.<span class="fn">randn</span>(<span class="num">5_000_000</span>)}
+
+<span class="cmt"># Pandas</span>
+df_pd = pd.<span class="fn">DataFrame</span>(data)
+t0 = time.<span class="fn">time</span>()
+r_pd = df_pd.<span class="fn">groupby</span>(<span class="str">'a'</span>)[<span class="str">'b'</span>].<span class="fn">mean</span>()
+<span class="fn">print</span>(<span class="str">f"Pandas: {time.time()-t0:.2f}s"</span>)   <span class="cmt"># ~2.5s</span>
+
+<span class="cmt"># Polars</span>
+df_pl = pl.<span class="fn">DataFrame</span>(data)
+t0 = time.<span class="fn">time</span>()
+r_pl = df_pl.<span class="fn">groupby</span>(<span class="str">'a'</span>).<span class="fn">agg</span>(pl.col(<span class="str">'b'</span>).<span class="fn">mean</span>())
+<span class="fn">print</span>(<span class="str">f"Polars: {time.time()-t0:.2f}s"</span>)   <span class="cmt"># ~0.2s ← 12x faster!</span></pre>
+  </div>
+</div>
+
+<!-- ══ CH14 ══ -->
+<div class="chapter" id="ch14">
+  <span class="ch-label">Chapter 14 — Streamlit Dashboard</span>
+  <h2>Streamlit — Web Dashboard Banao (No HTML/CSS!)</h2>
+
+  <div class="easy">
+    <div class="easy-label">🟢 Easy Explanation</div>
+    <p>Streamlit se sirf Python likhke professional web dashboard banta hai! Frontend knowledge zero chahiye. Analysis complete hone ke baad isko web app mein convert karo — free mein deploy bhi kar sakte ho (Streamlit Cloud pe).</p>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">TERMINAL — Install & Run</span></div>
+    <pre>pip install streamlit plotly
+streamlit run app.py    <span class="cmt"># browser mein automatically khulega!</span></pre>
+  </div>
+
+  <div class="cb">
+    <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — app.py (Complete Dashboard)</span></div>
+    <pre><span class="kw">import</span> <span class="lib">streamlit</span> <span class="kw">as</span> st
+<span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">plotly.express</span> <span class="kw">as</span> px
+
+<span class="cmt"># ── Page Config ──</span>
+st.<span class="fn">set_page_config</span>(
+    page_title=<span class="str">"Sales Dashboard"</span>,
+    page_icon=<span class="str">"📊"</span>,
+    layout=<span class="str">"wide"</span>
+)
+
+<span class="cmt"># ── Header ──</span>
+st.<span class="fn">title</span>(<span class="str">"📊 Sales Analytics Dashboard"</span>)
+st.<span class="fn">markdown</span>(<span class="str">"Real-time sales analysis | Updated daily"</span>)
+
+<span class="cmt"># ── Load Data (cached!) ──</span>
+@st.<span class="fn">cache_data</span>
+<span class="kw">def</span> <span class="fn">load_data</span>():
+    np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+    n = <span class="num">5000</span>
+    <span class="kw">return</span> pd.<span class="fn">DataFrame</span>({
+        <span class="str">'date'</span>:     pd.<span class="fn">date_range</span>(<span class="str">'2024-01-01'</span>, periods=n, freq=<span class="str">'H'</span>),
+        <span class="str">'revenue'</span>:  np.random.<span class="fn">lognormal</span>(<span class="num">8</span>, <span class="num">1</span>, n),
+        <span class="str">'category'</span>: np.random.<span class="fn">choice</span>([<span class="str">'Electronics'</span>,<span class="str">'Fashion'</span>,<span class="str">'Home'</span>], n),
+        <span class="str">'region'</span>:   np.random.<span class="fn">choice</span>([<span class="str">'North'</span>,<span class="str">'South'</span>,<span class="str">'East'</span>,<span class="str">'West'</span>], n)
+    })
+
+df = <span class="fn">load_data</span>()
+
+<span class="cmt"># ── Sidebar Filters ──</span>
+st.<span class="fn">sidebar</span>.<span class="fn">header</span>(<span class="str">"🔍 Filters"</span>)
+categories = st.sidebar.<span class="fn">multiselect</span>(
+    <span class="str">"Category"</span>, df[<span class="str">'category'</span>].<span class="fn">unique</span>(), default=df[<span class="str">'category'</span>].<span class="fn">unique</span>())
+regions = st.sidebar.<span class="fn">multiselect</span>(
+    <span class="str">"Region"</span>, df[<span class="str">'region'</span>].<span class="fn">unique</span>(), default=df[<span class="str">'region'</span>].<span class="fn">unique</span>())
+min_rev, max_rev = st.sidebar.<span class="fn">slider</span>(<span class="str">"Revenue Range"</span>,
+    <span class="fn">int</span>(df[<span class="str">'revenue'</span>].<span class="fn">min</span>()), <span class="fn">int</span>(df[<span class="str">'revenue'</span>].<span class="fn">max</span>()),
+    (<span class="fn">int</span>(df[<span class="str">'revenue'</span>].<span class="fn">min</span>()), <span class="fn">int</span>(df[<span class="str">'revenue'</span>].<span class="fn">max</span>()))
+)
+
+<span class="cmt"># ── Filter Data ──</span>
+filtered = df[
+    (df[<span class="str">'category'</span>].<span class="fn">isin</span>(categories)) &
+    (df[<span class="str">'region'</span>].<span class="fn">isin</span>(regions)) &
+    (df[<span class="str">'revenue'</span>] >= min_rev) &
+    (df[<span class="str">'revenue'</span>] <= max_rev)
+]
+
+<span class="cmt"># ── KPI Cards (4 columns) ──</span>
+col1, col2, col3, col4 = st.<span class="fn">columns</span>(<span class="num">4</span>)
+col1.<span class="fn">metric</span>(<span class="str">"Total Revenue"</span>,   <span class="str">f"₹{filtered['revenue'].sum():,.0f}"</span>,
+            <span class="str">f"+{filtered['revenue'].mean():.0f} avg"</span>)
+col2.<span class="fn">metric</span>(<span class="str">"Total Orders"</span>,    <span class="str">f"{len(filtered):,}"</span>)
+col3.<span class="fn">metric</span>(<span class="str">"Avg Order Value"</span>, <span class="str">f"₹{filtered['revenue'].mean():,.0f}"</span>)
+col4.<span class="fn">metric</span>(<span class="str">"Top Region"</span>,
+            filtered.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>().<span class="fn">idxmax</span>())
+
+st.<span class="fn">divider</span>()
+
+<span class="cmt"># ── Charts (2 columns) ──</span>
+c1, c2 = st.<span class="fn">columns</span>(<span class="num">2</span>)
+
+<span class="kw">with</span> c1:
+    st.<span class="fn">subheader</span>(<span class="str">"Revenue by Category"</span>)
+    cat_data = filtered.<span class="fn">groupby</span>(<span class="str">'category'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>().<span class="fn">reset_index</span>()
+    fig = px.<span class="fn">pie</span>(cat_data, values=<span class="str">'revenue'</span>, names=<span class="str">'category'</span>, hole=<span class="num">0.4</span>)
+    st.<span class="fn">plotly_chart</span>(fig, use_container_width=<span class="kw">True</span>)
+
+<span class="kw">with</span> c2:
+    st.<span class="fn">subheader</span>(<span class="str">"Regional Revenue"</span>)
+    reg_data = filtered.<span class="fn">groupby</span>(<span class="str">'region'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>().<span class="fn">reset_index</span>()
+    fig2 = px.<span class="fn">bar</span>(reg_data, x=<span class="str">'region'</span>, y=<span class="str">'revenue'</span>, color=<span class="str">'region'</span>)
+    st.<span class="fn">plotly_chart</span>(fig2, use_container_width=<span class="kw">True</span>)
+
+<span class="cmt"># ── Data Table ──</span>
+st.<span class="fn">subheader</span>(<span class="str">"📋 Data Table"</span>)
+st.<span class="fn">dataframe</span>(filtered.<span class="fn">head</span>(<span class="num">50</span>), use_container_width=<span class="kw">True</span>)
+
+<span class="cmt"># ── Download Button ──</span>
+csv = filtered.<span class="fn">to_csv</span>(index=<span class="kw">False</span>).<span class="fn">encode</span>(<span class="str">'utf-8'</span>)
+st.<span class="fn">download_button</span>(<span class="str">"⬇️ Download Data"</span>, csv, <span class="str">"sales_data.csv"</span>, <span class="str">"text/csv"</span>)</pre>
+  </div>
+
+  <div class="tip">
+    <strong>💡 DEPLOY KARO FREE MEIN</strong>
+    code ko GitHub pe push karo → streamlit.io pe jaao → "New app" → GitHub repo connect karo → Deploy! URL milega jo kisi ko bhi share kar sakte ho. Bilkul free!
+  </div>
+</div>
+
+<!-- ══ PROJECTS ══ -->
+<div class="divider"></div>
+
+<!-- PROJECT 1 -->
+<div class="chapter" id="proj1">
+  <span class="ch-label">Advanced Project 01</span>
+  <h2>👥 HR Analytics Dashboard</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">Employee Attrition & Performance Analysis</div>
+        <div class="proj-sub">Kon employees chod rahe hain, kyun, aur kaise roken?</div>
+      </div>
+      <span class="proj-co">🏢 HR Domain</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Complete HR analytics — attrition prediction, performance vs salary, department health scores, salary bands analysis. Companies mein HR analysts ke liye exactly yeh kaam hota hai.</div>
+      <div class="tags"><span class="tag">Feature Engineering</span><span class="tag">Clustering</span><span class="tag">Visualization</span><span class="tag">Business Insights</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — HR Analytics Complete</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">import</span> <span class="lib">seaborn</span> <span class="kw">as</span> sns
+<span class="kw">from</span> <span class="lib">sklearn.cluster</span> <span class="kw">import</span> KMeans
+<span class="kw">from</span> <span class="lib">sklearn.preprocessing</span> <span class="kw">import</span> StandardScaler
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">2000</span>
+
+<span class="cmt"># Generate realistic HR data</span>
+df = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'emp_id'</span>:         <span class="fn">range</span>(<span class="num">1</span>, n+<span class="num">1</span>),
+    <span class="str">'department'</span>:     np.random.<span class="fn">choice</span>([<span class="str">'Tech'</span>,<span class="str">'Sales'</span>,<span class="str">'HR'</span>,<span class="str">'Finance'</span>,<span class="str">'Marketing'</span>], n,
+                        p=[<span class="num">0.30</span>,<span class="num">0.25</span>,<span class="num">0.15</span>,<span class="num">0.15</span>,<span class="num">0.15</span>]),
+    <span class="str">'age'</span>:            np.random.<span class="fn">randint</span>(<span class="num">22</span>, <span class="num">58</span>, n),
+    <span class="str">'experience'</span>:     np.random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="num">30</span>, n),
+    <span class="str">'salary'</span>:         np.random.<span class="fn">lognormal</span>(<span class="num">11</span>, <span class="num">0.4</span>, n).<span class="fn">round</span>(-<span class="num">3</span>),
+    <span class="str">'performance'</span>:    np.random.<span class="fn">choice</span>([<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>], n, p=[<span class="num">0.05</span>,<span class="num">0.10</span>,<span class="num">0.25</span>,<span class="num">0.40</span>,<span class="num">0.20</span>]),
+    <span class="str">'satisfaction'</span>:   np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">11</span>, n),
+    <span class="str">'overtime'</span>:       np.random.<span class="fn">choice</span>([<span class="kw">True</span>,<span class="kw">False</span>], n, p=[<span class="num">0.28</span>,<span class="num">0.72</span>]),
+    <span class="str">'tenure'</span>:         np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">20</span>, n),
+    <span class="str">'promotions'</span>:     np.random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="num">5</span>, n),
+    <span class="str">'gender'</span>:         np.random.<span class="fn">choice</span>([<span class="str">'M'</span>,<span class="str">'F'</span>], n, p=[<span class="num">0.55</span>,<span class="num">0.45</span>]),
+    <span class="str">'distance_km'</span>:    np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">50</span>, n)
+})
+
+<span class="cmt"># Attrition logic (realistic)</span>
+attrition_score = (
+    (df[<span class="str">'satisfaction'</span>] < <span class="num">4</span>).astype(<span class="fn">int</span>) * <span class="num">0.25</span> +
+    df[<span class="str">'overtime'</span>].astype(<span class="fn">int</span>)             * <span class="num">0.20</span> +
+    (df[<span class="str">'promotions'</span>] == <span class="num">0</span>).astype(<span class="fn">int</span>)  * <span class="num">0.15</span> +
+    (df[<span class="str">'distance_km'</span>] > <span class="num">30</span>).astype(<span class="fn">int</span>)* <span class="num">0.10</span> +
+    np.random.<span class="fn">uniform</span>(<span class="num">0</span>, <span class="num">0.3</span>, n)
+)
+df[<span class="str">'left'</span>] = (attrition_score > <span class="num">0.55</span>).astype(<span class="fn">int</span>)
+
+<span class="cmt"># ═══ ANALYSIS 1: ATTRITION OVERVIEW ═══</span>
+attrition_rate = df[<span class="str">'left'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+<span class="fn">print</span>(<span class="str">f"╔══════════════════════════════╗"</span>)
+<span class="fn">print</span>(<span class="str">f"║  HR ANALYTICS SUMMARY        ║"</span>)
+<span class="fn">print</span>(<span class="str">f"╠══════════════════════════════╣"</span>)
+<span class="fn">print</span>(<span class="str">f"║  Total Employees:   {n:,}      ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║  Attrition Rate:    {attrition_rate:.1f}%     ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║  Avg Salary:  ₹{df['salary'].mean():>8,.0f}  ║"</span>)
+<span class="fn">print</span>(<span class="str">f"║  Avg Satisfaction:  {df['satisfaction'].mean():.1f}/10   ║"</span>)
+<span class="fn">print</span>(<span class="str">f"╚══════════════════════════════╝"</span>)
+
+<span class="cmt"># ═══ ANALYSIS 2: DEPARTMENT HEALTH ═══</span>
+dept_health = df.<span class="fn">groupby</span>(<span class="str">'department'</span>).<span class="fn">agg</span>(
+    headcount        = (<span class="str">'emp_id'</span>,      <span class="str">'count'</span>),
+    attrition_rate   = (<span class="str">'left'</span>,        <span class="str">'mean'</span>),
+    avg_salary       = (<span class="str">'salary'</span>,      <span class="str">'mean'</span>),
+    avg_satisfaction = (<span class="str">'satisfaction'</span>,<span class="str">'mean'</span>),
+    avg_performance  = (<span class="str">'performance'</span>, <span class="str">'mean'</span>),
+    overtime_pct     = (<span class="str">'overtime'</span>,    <span class="str">'mean'</span>)
+).<span class="fn">round</span>(<span class="num">2</span>)
+dept_health[<span class="str">'health_score'</span>] = (
+    dept_health[<span class="str">'avg_satisfaction'</span>] / <span class="num">10</span> * <span class="num">40</span> +
+    (<span class="num">1</span> - dept_health[<span class="str">'attrition_rate'</span>]) * <span class="num">30</span> +
+    dept_health[<span class="str">'avg_performance'</span>] / <span class="num">5</span> * <span class="num">30</span>
+).<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"\n🏢 Department Health Scores:"</span>)
+<span class="fn">print</span>(dept_health.<span class="fn">sort_values</span>(<span class="str">'health_score'</span>, ascending=<span class="kw">False</span>))
+
+<span class="cmt"># ═══ ANALYSIS 3: SALARY EQUITY ═══</span>
+gender_salary = df.<span class="fn">groupby</span>([<span class="str">'department'</span>, <span class="str">'gender'</span>])[<span class="str">'salary'</span>].<span class="fn">mean</span>().<span class="fn">unstack</span>()
+gender_salary[<span class="str">'gap_pct'</span>] = (
+    (gender_salary[<span class="str">'M'</span>] - gender_salary[<span class="str">'F'</span>]) / gender_salary[<span class="str">'F'</span>] * <span class="num">100</span>
+).<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"\n⚖️ Gender Salary Gap Analysis:"</span>)
+<span class="fn">print</span>(gender_salary)
+
+<span class="cmt"># ═══ VISUALIZATION ═══</span>
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">2</span>, <span class="num">3</span>, figsize=(<span class="num">18</span>, <span class="num">10</span>))
+fig.suptitle(<span class="str">'👥 HR Analytics Dashboard'</span>, fontsize=<span class="num">15</span>, fontweight=<span class="str">'bold'</span>)
+
+<span class="cmt"># Attrition by dept</span>
+dept_attr = df.<span class="fn">groupby</span>(<span class="str">'department'</span>)[<span class="str">'left'</span>].<span class="fn">mean</span>() * <span class="num">100</span>
+colors = [<span class="str">'#F44336'</span> <span class="kw">if</span> v > <span class="num">20</span> <span class="kw">else</span> <span class="str">'#FF9800'</span> <span class="kw">if</span> v > <span class="num">15</span> <span class="kw">else</span> <span class="str">'#4CAF50'</span> <span class="kw">for</span> v <span class="kw">in</span> dept_attr]
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">bar</span>(dept_attr.index, dept_attr.values, color=colors)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">axhline</span>(y=<span class="num">15</span>, color=<span class="str">'red'</span>, linestyle=<span class="str">'--'</span>, label=<span class="str">'Risk threshold'</span>)
+axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Attrition Rate by Department %'</span>); axes[<span class="num">0</span>][<span class="num">0</span>].<span class="fn">legend</span>()
+
+<span class="cmt"># Satisfaction vs Left</span>
+sns.<span class="fn">boxplot</span>(data=df, x=<span class="str">'left'</span>, y=<span class="str">'satisfaction'</span>, ax=axes[<span class="num">0</span>][<span class="num">1</span>],
+           palette=[<span class="str">'#4CAF50'</span>, <span class="str">'#F44336'</span>])
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_xticklabels</span>([<span class="str">'Stayed'</span>, <span class="str">'Left'</span>])
+axes[<span class="num">0</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Satisfaction: Stayed vs Left'</span>)
+
+<span class="cmt"># Salary distribution</span>
+df[df[<span class="str">'left'</span>]==<span class="num">0</span>][<span class="str">'salary'</span>].<span class="fn">hist</span>(ax=axes[<span class="num">0</span>][<span class="num">2</span>], alpha=<span class="num">0.6</span>, bins=<span class="num">30</span>, color=<span class="str">'green'</span>, label=<span class="str">'Stayed'</span>)
+df[df[<span class="str">'left'</span>]==<span class="num">1</span>][<span class="str">'salary'</span>].<span class="fn">hist</span>(ax=axes[<span class="num">0</span>][<span class="num">2</span>], alpha=<span class="num">0.6</span>, bins=<span class="num">30</span>, color=<span class="str">'red'</span>,   label=<span class="str">'Left'</span>)
+axes[<span class="num">0</span>][<span class="num">2</span>].<span class="fn">legend</span>(); axes[<span class="num">0</span>][<span class="num">2</span>].<span class="fn">set_title</span>(<span class="str">'Salary Distribution'</span>)
+
+<span class="cmt"># Department health scores</span>
+dept_health[<span class="str">'health_score'</span>].<span class="fn">sort_values</span>().<span class="fn">plot</span>(kind=<span class="str">'barh'</span>, ax=axes[<span class="num">1</span>][<span class="num">0</span>],
+    color=[<span class="str">'#F44336'</span>,<span class="str">'#FF9800'</span>,<span class="str">'#FFC107'</span>,<span class="str">'#8BC34A'</span>,<span class="str">'#4CAF50'</span>])
+axes[<span class="num">1</span>][<span class="num">0</span>].<span class="fn">set_title</span>(<span class="str">'Department Health Score'</span>)
+
+<span class="cmt"># Correlation heatmap</span>
+corr_cols = [<span class="str">'age'</span>,<span class="str">'salary'</span>,<span class="str">'performance'</span>,<span class="str">'satisfaction'</span>,<span class="str">'tenure'</span>,<span class="str">'left'</span>]
+sns.<span class="fn">heatmap</span>(df[corr_cols].<span class="fn">corr</span>(), annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>, cmap=<span class="str">'RdYlGn'</span>,
+           ax=axes[<span class="num">1</span>][<span class="num">1</span>], square=<span class="kw">True</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>)
+axes[<span class="num">1</span>][<span class="num">1</span>].<span class="fn">set_title</span>(<span class="str">'Correlation Matrix'</span>)
+
+<span class="cmt"># Performance vs Salary scatter</span>
+colors_scatter = [<span class="str">'red'</span> <span class="kw">if</span> l == <span class="num">1</span> <span class="kw">else</span> <span class="str">'green'</span> <span class="kw">for</span> l <span class="kw">in</span> df[<span class="str">'left'</span>]]
+axes[<span class="num">1</span>][<span class="num">2</span>].<span class="fn">scatter</span>(df[<span class="str">'performance'</span>], df[<span class="str">'salary'</span>]/1000,
+               alpha=<span class="num">0.3</span>, c=colors_scatter, s=<span class="num">20</span>)
+axes[<span class="num">1</span>][<span class="num">2</span>].<span class="fn">set_title</span>(<span class="str">'Performance vs Salary (Red=Left)'</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="str">'hr_dashboard.png'</span>, dpi=<span class="num">150</span>)
+plt.<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 2 -->
+<div class="chapter" id="proj2">
+  <span class="ch-label">Advanced Project 02</span>
+  <h2>📦 Supply Chain Analysis</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">Inventory & Delivery Performance Analysis</div>
+        <div class="proj-sub">Stockouts detect karo, delivery delays analyze karo, vendor performance</div>
+      </div>
+      <span class="proj-co">📦 Operations</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Amazon/Flipkart jaisi companies mein supply chain analysts yahi kaam karte hain — inventory optimization, delivery time analysis, supplier scorecard.</div>
+      <div class="tags"><span class="tag">Time Series</span><span class="tag">Statistical Analysis</span><span class="tag">KPIs</span><span class="tag">Aggregation</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Supply Chain Analysis</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">5000</span>
+
+orders = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'order_id'</span>:   [f<span class="str">'ORD{i:06d}'</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n)],
+    <span class="str">'order_date'</span>: pd.<span class="fn">date_range</span>(<span class="str">'2024-01-01'</span>, periods=n, freq=<span class="str">'2H'</span>),
+    <span class="str">'product'</span>:    np.random.<span class="fn">choice</span>([<span class="str">'Laptop'</span>,<span class="str">'Phone'</span>,<span class="str">'TV'</span>,<span class="str">'AC'</span>,<span class="str">'Fridge'</span>], n),
+    <span class="str">'vendor'</span>:     np.random.<span class="fn">choice</span>([<span class="str">'Vendor_A'</span>,<span class="str">'Vendor_B'</span>,<span class="str">'Vendor_C'</span>], n),
+    <span class="str">'quantity'</span>:   np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">20</span>, n),
+    <span class="str">'cost'</span>:       np.random.<span class="fn">lognormal</span>(<span class="num">9</span>, <span class="num">1</span>, n).<span class="fn">round</span>(<span class="num">2</span>),
+    <span class="str">'promised_days'</span>: np.random.<span class="fn">randint</span>(<span class="num">2</span>, <span class="num">7</span>, n),
+    <span class="str">'actual_days'</span>:   np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">12</span>, n),
+    <span class="str">'damaged'</span>:    np.random.<span class="fn">choice</span>([<span class="kw">True</span>,<span class="kw">False</span>], n, p=[<span class="num">0.03</span>,<span class="num">0.97</span>])
+})
+orders[<span class="str">'on_time'</span>]    = orders[<span class="str">'actual_days'</span>] <= orders[<span class="str">'promised_days'</span>]
+orders[<span class="str">'delay_days'</span>] = (orders[<span class="str">'actual_days'</span>] - orders[<span class="str">'promised_days'</span>]).<span class="fn">clip</span>(<span class="num">0</span>)
+orders[<span class="str">'total_cost'</span>] = orders[<span class="str">'cost'</span>] * orders[<span class="str">'quantity'</span>]
+orders[<span class="str">'month'</span>]      = orders[<span class="str">'order_date'</span>].dt.month
+
+<span class="cmt"># ── KPIs ──</span>
+<span class="fn">print</span>(<span class="str">"📦 SUPPLY CHAIN KPIs"</span>)
+<span class="fn">print</span>(<span class="str">f"On-Time Delivery Rate: {orders['on_time'].mean():.1%}"</span>)
+<span class="fn">print</span>(<span class="str">f"Avg Delay (late orders): {orders[~orders['on_time']]['delay_days'].mean():.1f} days"</span>)
+<span class="fn">print</span>(<span class="str">f"Damage Rate: {orders['damaged'].mean():.1%}"</span>)
+<span class="fn">print</span>(<span class="str">f"Total Spend: ₹{orders['total_cost'].sum():,.0f}"</span>)
+
+<span class="cmt"># ── Vendor Scorecard ──</span>
+vendor_score = orders.<span class="fn">groupby</span>(<span class="str">'vendor'</span>).<span class="fn">agg</span>(
+    total_orders    = (<span class="str">'order_id'</span>,    <span class="str">'count'</span>),
+    on_time_rate    = (<span class="str">'on_time'</span>,     <span class="str">'mean'</span>),
+    avg_delay       = (<span class="str">'delay_days'</span>,  <span class="str">'mean'</span>),
+    damage_rate     = (<span class="str">'damaged'</span>,     <span class="str">'mean'</span>),
+    total_spend     = (<span class="str">'total_cost'</span>,  <span class="str">'sum'</span>),
+    avg_cost        = (<span class="str">'cost'</span>,        <span class="str">'mean'</span>)
+).<span class="fn">round</span>(<span class="num">3</span>)
+vendor_score[<span class="str">'score'</span>] = (
+    vendor_score[<span class="str">'on_time_rate'</span>] * <span class="num">50</span> +
+    (<span class="num">1</span> - vendor_score[<span class="str">'damage_rate'</span>]) * <span class="num">30</span> +
+    (<span class="num">1</span> - vendor_score[<span class="str">'avg_delay'</span>]/<span class="num">10</span>.<span class="fn">clip</span>(<span class="num">0</span>,<span class="num">1</span>)) * <span class="num">20</span>
+).<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"\n📊 Vendor Scorecard:"</span>)
+<span class="fn">print</span>(vendor_score.<span class="fn">sort_values</span>(<span class="str">'score'</span>, ascending=<span class="kw">False</span>))
+
+<span class="cmt"># ── Monthly Trend ──</span>
+monthly = orders.<span class="fn">groupby</span>(<span class="str">'month'</span>).<span class="fn">agg</span>(
+    orders  = (<span class="str">'order_id'</span>,  <span class="str">'count'</span>),
+    on_time = (<span class="str">'on_time'</span>,   <span class="str">'mean'</span>),
+    spend   = (<span class="str">'total_cost'</span>,<span class="str">'sum'</span>)
+)
+<span class="fn">print</span>(<span class="str">"\n📅 Monthly Performance:"</span>)
+<span class="fn">print</span>(monthly)</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="chapter" id="proj3">
+  <span class="ch-label">Advanced Project 03</span>
+  <h2>🤖 Customer Segmentation (K-Means)</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">RFM + ML Customer Segmentation</div>
+        <div class="proj-sub">Customers ko groups mein divide karo — targeted marketing ke liye</div>
+      </div>
+      <span class="proj-co">🛒 Marketing Analytics</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">RFM analysis + K-Means clustering se customers ko segments mein divide karo. Marketing teams ko batao ki konse customers discount se convert honge aur konse loyal hain.</div>
+      <div class="tags"><span class="tag">RFM</span><span class="tag">K-Means</span><span class="tag">Feature Engineering</span><span class="tag">Business Insights</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Customer Segmentation</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">from</span> <span class="lib">sklearn.cluster</span> <span class="kw">import</span> KMeans
+<span class="kw">from</span> <span class="lib">sklearn.preprocessing</span> <span class="kw">import</span> StandardScaler
+
+np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+n = <span class="num">1000</span>
+today = pd.Timestamp(<span class="str">'2024-12-31'</span>)
+
+<span class="cmt"># Transaction data</span>
+transactions = pd.<span class="fn">DataFrame</span>({
+    <span class="str">'customer_id'</span>: np.random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">201</span>, n),
+    <span class="str">'date'</span>:        pd.<span class="fn">to_datetime</span>(np.random.<span class="fn">choice</span>(
+                        pd.<span class="fn">date_range</span>(<span class="str">'2024-01-01'</span>, <span class="str">'2024-12-31'</span>), n)),
+    <span class="str">'amount'</span>:      np.random.<span class="fn">lognormal</span>(<span class="num">7</span>, <span class="num">1</span>, n).<span class="fn">round</span>(<span class="num">2</span>)
+})
+
+<span class="cmt"># ── Build RFM Table ──</span>
+rfm = transactions.<span class="fn">groupby</span>(<span class="str">'customer_id'</span>).<span class="fn">agg</span>(
+    recency   = (<span class="str">'date'</span>,   <span class="kw">lambda</span> x: (today - x.<span class="fn">max</span>()).days),
+    frequency = (<span class="str">'date'</span>,   <span class="str">'count'</span>),
+    monetary  = (<span class="str">'amount'</span>, <span class="str">'sum'</span>)
+).<span class="fn">reset_index</span>()
+
+<span class="cmt"># ── Scale + Cluster ──</span>
+features = [<span class="str">'recency'</span>, <span class="str">'frequency'</span>, <span class="str">'monetary'</span>]
+scaler = <span class="fn">StandardScaler</span>()
+rfm_scaled = scaler.<span class="fn">fit_transform</span>(rfm[features])
+
+<span class="cmt"># Elbow method</span>
+inertias = []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">9</span>):
+    km = <span class="fn">KMeans</span>(n_clusters=k, n_init=<span class="num">10</span>, random_state=<span class="num">42</span>)
+    km.<span class="fn">fit</span>(rfm_scaled)
+    inertias.<span class="fn">append</span>(km.inertia_)
+
+<span class="cmt"># Apply k=4</span>
+km = <span class="fn">KMeans</span>(n_clusters=<span class="num">4</span>, n_init=<span class="num">10</span>, random_state=<span class="num">42</span>)
+rfm[<span class="str">'cluster'</span>] = km.<span class="fn">fit_predict</span>(rfm_scaled)
+
+<span class="cmt"># ── Profile each cluster ──</span>
+cluster_profile = rfm.<span class="fn">groupby</span>(<span class="str">'cluster'</span>)[features].<span class="fn">mean</span>().<span class="fn">round</span>(<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">"🎯 Customer Segments:"</span>)
+<span class="fn">print</span>(cluster_profile)
+
+<span class="cmt"># Name segments based on profile</span>
+segment_names = {
+    cluster_profile[<span class="str">'monetary'</span>].<span class="fn">idxmax</span>(): <span class="str">'Champions'</span>,
+    cluster_profile[<span class="str">'recency'</span>].<span class="fn">idxmax</span>():  <span class="str">'At-Risk'</span>,
+    cluster_profile[<span class="str">'frequency'</span>].<span class="fn">idxmax</span>(): <span class="str">'Loyal'</span>,
+}
+rfm[<span class="str">'segment'</span>] = rfm[<span class="str">'cluster'</span>].<span class="fn">map</span>(segment_names).<span class="fn">fillna</span>(<span class="str">'Occasional'</span>)
+
+<span class="fn">print</span>(<span class="str">"\n📊 Segment Distribution:"</span>)
+<span class="fn">print</span>(rfm[<span class="str">'segment'</span>].<span class="fn">value_counts</span>())
+
+<span class="fn">print</span>(<span class="str">"\n💡 Marketing Actions:"</span>)
+actions = {
+    <span class="str">'Champions'</span> : <span class="str">'→ Loyalty program, exclusive offers'</span>,
+    <span class="str">'Loyal'</span>      : <span class="str">'→ Upsell premium products'</span>,
+    <span class="str">'At-Risk'</span>    : <span class="str">'→ Win-back campaign, big discount'</span>,
+    <span class="str">'Occasional'</span> : <span class="str">'→ Newsletter, seasonal promotions'</span>
+}
+<span class="kw">for</span> seg, action <span class="kw">in</span> actions.items():
+    count = (rfm[<span class="str">'segment'</span>] == seg).<span class="fn">sum</span>()
+    <span class="fn">print</span>(<span class="str">f"  {seg} ({count} customers): {action}"</span>)</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 4 -->
+<div class="chapter" id="proj4">
+  <span class="ch-label">Advanced Project 04</span>
+  <h2>📊 Automated Weekly Report System</h2>
+  <div class="project">
+    <div class="proj-head">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">End-to-End Auto Report Pipeline</div>
+        <div class="proj-sub">Data lao → Clean karo → Analyze karo → Report banao → Email karo</div>
+      </div>
+      <span class="proj-co">⚙️ Automation</span>
+    </div>
+    <div class="proj-body">
+      <div class="proj-desc">Ek complete pipeline jo automatically: data fetch karta hai → clean karta hai → analysis karta hai → Excel report generate karta hai → email bhejta hai. Yeh ek analyst ki productivity 10x kar deta hai!</div>
+      <div class="tags"><span class="tag">End-to-End Pipeline</span><span class="tag">Excel Reports</span><span class="tag">Email Automation</span><span class="tag">Scheduling</span></div>
+      <div class="cb">
+        <div class="cb-head"><div class="dots"><div class="d dr"></div><div class="d dy"></div><div class="d dg"></div></div><span class="cb-lang">PYTHON — Complete Auto Report Pipeline</span></div>
+        <pre><span class="kw">import</span> <span class="lib">pandas</span> <span class="kw">as</span> pd
+<span class="kw">import</span> <span class="lib">numpy</span> <span class="kw">as</span> np
+<span class="kw">import</span> <span class="lib">smtplib</span>
+<span class="kw">from</span> <span class="lib">email.mime.multipart</span> <span class="kw">import</span> MIMEMultipart
+<span class="kw">from</span> <span class="lib">email.mime.text</span> <span class="kw">import</span> MIMEText
+<span class="kw">from</span> <span class="lib">email.mime.base</span> <span class="kw">import</span> MIMEBase
+<span class="kw">from</span> <span class="lib">email</span> <span class="kw">import</span> encoders
+<span class="kw">import</span> <span class="lib">matplotlib.pyplot</span> <span class="kw">as</span> plt
+<span class="kw">from</span> <span class="lib">datetime</span> <span class="kw">import</span> datetime, timedelta
+<span class="kw">import</span> <span class="lib">os</span>
+
+<span class="kw">class</span> <span class="cls">WeeklyReportPipeline</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.today = datetime.<span class="fn">now</span>()
+        self.week_start = self.today - timedelta(days=<span class="num">7</span>)
+        self.report_data = {}
+
+    <span class="kw">def</span> <span class="fn">fetch_data</span>(self):
+        <span class="str">"""Step 1: Data fetch karo"""</span>
+        <span class="fn">print</span>(<span class="str">"📥 Step 1: Fetching data..."</span>)
+        np.random.<span class="fn">seed</span>(<span class="num">42</span>)
+        n = <span class="num">500</span>
+        dates = pd.<span class="fn">date_range</span>(self.week_start, self.today, periods=n)
+        self.raw_data = pd.<span class="fn">DataFrame</span>({
+            <span class="str">'date'</span>:     dates,
+            <span class="str">'revenue'</span>:  np.random.<span class="fn">lognormal</span>(<span class="num">8</span>, <span class="num">0.8</span>, n),
+            <span class="str">'orders'</span>:   np.random.<span class="fn">randint</span>(<span class="num">10</span>, <span class="num">100</span>, n),
+            <span class="str">'category'</span>: np.random.<span class="fn">choice</span>([<span class="str">'Electronics'</span>,<span class="str">'Fashion'</span>,<span class="str">'Home'</span>], n),
+            <span class="str">'returns'</span>:  np.random.<span class="fn">randint</span>(<span class="num">0</span>, <span class="num">5</span>, n)
+        })
+        <span class="fn">print</span>(<span class="str">f"  ✅ {len(self.raw_data)} records loaded"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">clean_data</span>(self):
+        <span class="str">"""Step 2: Clean karo"""</span>
+        <span class="fn">print</span>(<span class="str">"🧹 Step 2: Cleaning data..."</span>)
+        self.clean = self.raw_data.<span class="fn">dropna</span>().<span class="fn">copy</span>()
+        self.clean[<span class="str">'date'</span>] = pd.<span class="fn">to_datetime</span>(self.clean[<span class="str">'date'</span>])
+        self.clean[<span class="str">'hour'</span>] = self.clean[<span class="str">'date'</span>].dt.hour
+        self.clean[<span class="str">'dayname'</span>] = self.clean[<span class="str">'date'</span>].dt.day_name()
+        <span class="fn">print</span>(<span class="str">f"  ✅ {len(self.clean)} clean records"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">analyze</span>(self):
+        <span class="str">"""Step 3: Analyze karo"""</span>
+        <span class="fn">print</span>(<span class="str">"📊 Step 3: Analyzing..."</span>)
+        df = self.clean
+        self.report_data = {
+            <span class="str">'total_revenue'</span>:  df[<span class="str">'revenue'</span>].<span class="fn">sum</span>(),
+            <span class="str">'total_orders'</span>:   df[<span class="str">'orders'</span>].<span class="fn">sum</span>(),
+            <span class="str">'avg_order_val'</span>:  df[<span class="str">'revenue'</span>].<span class="fn">mean</span>(),
+            <span class="str">'return_rate'</span>:    (df[<span class="str">'returns'</span>].<span class="fn">sum</span>() / df[<span class="str">'orders'</span>].<span class="fn">sum</span>()) * <span class="num">100</span>,
+            <span class="str">'top_category'</span>:   df.<span class="fn">groupby</span>(<span class="str">'category'</span>)[<span class="str">'revenue'</span>].<span class="fn">sum</span>().<span class="fn">idxmax</span>(),
+            <span class="str">'peak_hour'</span>:      df.<span class="fn">groupby</span>(<span class="str">'hour'</span>)[<span class="str">'orders'</span>].<span class="fn">mean</span>().<span class="fn">idxmax</span>(),
+            <span class="str">'best_day'</span>:       df.<span class="fn">groupby</span>(<span class="str">'dayname'</span>)[<span class="str">'revenue'</span>].<span class="fn">mean</span>().<span class="fn">idxmax</span>()
+        }
+        <span class="fn">print</span>(<span class="str">"  ✅ Analysis complete"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">generate_report</span>(self):
+        <span class="str">"""Step 4: Report banao"""</span>
+        <span class="fn">print</span>(<span class="str">"📝 Step 4: Generating report..."</span>)
+        r = self.report_data
+        date_str = self.today.<span class="fn">strftime</span>(<span class="str">'%Y-%m-%d'</span>)
+        self.filename = <span class="str">f'weekly_report_{date_str}.xlsx'</span>
+
+        writer = pd.<span class="fn">ExcelWriter</span>(self.filename, engine=<span class="str">'xlsxwriter'</span>)
+        wb = writer.book
+
+        <span class="cmt"># Summary Sheet</span>
+        ws = wb.<span class="fn">add_worksheet</span>(<span class="str">'Summary'</span>)
+        title_fmt = wb.<span class="fn">add_format</span>({<span class="str">'bold'</span>:<span class="kw">True</span>,<span class="str">'font_size'</span>:<span class="num">14</span>,<span class="str">'font_color'</span>:<span class="str">'#1565C0'</span>})
+        ws.<span class="fn">write</span>(<span class="str">'B2'</span>, <span class="str">f'Weekly Report — {date_str}'</span>, title_fmt)
+
+        kpis = [
+            (<span class="str">'Total Revenue'</span>,   <span class="str">f"₹{r['total_revenue']:,.0f}"</span>),
+            (<span class="str">'Total Orders'</span>,    <span class="str">f"{r['total_orders']:,}"</span>),
+            (<span class="str">'Avg Order Value'</span>, <span class="str">f"₹{r['avg_order_val']:,.0f}"</span>),
+            (<span class="str">'Return Rate'</span>,     <span class="str">f"{r['return_rate']:.1f}%"</span>),
+            (<span class="str">'Top Category'</span>,    r[<span class="str">'top_category'</span>]),
+            (<span class="str">'Peak Hour'</span>,       <span class="str">f"{r['peak_hour']}:00"</span>),
+            (<span class="str">'Best Day'</span>,        r[<span class="str">'best_day'</span>])
+        ]
+        hdr = wb.<span class="fn">add_format</span>({<span class="str">'bold'</span>:<span class="kw">True</span>,<span class="str">'bg_color'</span>:<span class="str">'#1565C0'</span>,<span class="str">'font_color'</span>:<span class="str">'white'</span>})
+        <span class="kw">for</span> i, (k, v) <span class="kw">in</span> <span class="fn">enumerate</span>(kpis):
+            ws.<span class="fn">write</span>(i+<span class="num">4</span>, <span class="num">1</span>, k, hdr)
+            ws.<span class="fn">write</span>(i+<span class="num">4</span>, <span class="num">2</span>, v)
+        ws.<span class="fn">set_column</span>(<span class="str">'B:C'</span>, <span class="num">20</span>)
+
+        <span class="cmt"># Data Sheet</span>
+        self.clean.<span class="fn">to_excel</span>(writer, sheet_name=<span class="str">'Raw Data'</span>, index=<span class="kw">False</span>)
+        writer.<span class="fn">close</span>()
+        <span class="fn">print</span>(<span class="str">f"  ✅ Report: {self.filename}"</span>)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="fn">send_email</span>(self, recipient, sender, password):
+        <span class="str">"""Step 5: Email bhejo (Gmail SMTP)"""</span>
+        <span class="fn">print</span>(<span class="str">"📧 Step 5: Sending email..."</span>)
+        r = self.report_data
+
+        msg = <span class="fn">MIMEMultipart</span>()
+        msg[<span class="str">'From'</span>] = sender
+        msg[<span class="str">'To'</span>]   = recipient
+        msg[<span class="str">'Subject'</span>] = <span class="str">f"📊 Weekly Report — {self.today.strftime('%d %b %Y')}"</span>
+
+        body = <span class="str">f"""
+        📊 WEEKLY SALES SUMMARY
+        ═══════════════════════
+        Revenue:      ₹{r['total_revenue']:>12,.0f}
+        Orders:       {r['total_orders']:>13,}
+        Return Rate:  {r['return_rate']:>12.1f}%
+        Top Category: {r['top_category']:>13}
+        Best Day:     {r['best_day']:>13}
+        ═══════════════════════
+        Full report attached.
+        """</span>
+        msg.<span class="fn">attach</span>(<span class="fn">MIMEText</span>(body))
+
+        <span class="kw">with</span> <span class="fn">open</span>(self.filename, <span class="str">'rb'</span>) <span class="kw">as</span> f:
+            attach = <span class="fn">MIMEBase</span>(<span class="str">'application'</span>, <span class="str">'octet-stream'</span>)
+            attach.<span class="fn">set_payload</span>(f.<span class="fn">read</span>())
+        encoders.<span class="fn">encode_base64</span>(attach)
+        attach.<span class="fn">add_header</span>(<span class="str">'Content-Disposition'</span>, <span class="str">f'attachment; filename={self.filename}'</span>)
+        msg.<span class="fn">attach</span>(attach)
+
+        <span class="kw">with</span> smtplib.<span class="fn">SMTP_SSL</span>(<span class="str">'smtp.gmail.com'</span>, <span class="num">465</span>) <span class="kw">as</span> server:
+            server.<span class="fn">login</span>(sender, password)
+            server.<span class="fn">send_message</span>(msg)
+        <span class="fn">print</span>(<span class="str">f"  ✅ Email sent to {recipient}"</span>)
+
+    <span class="kw">def</span> <span class="fn">run</span>(self, recipient=<span class="kw">None</span>, sender=<span class="kw">None</span>, password=<span class="kw">None</span>):
+        <span class="str">"""Full pipeline chalao"""</span>
+        <span class="fn">print</span>(<span class="str">"\n🚀 Starting Weekly Report Pipeline"</span>)
+        (<span class="kw">self</span>.<span class="fn">fetch_data</span>().<span class="fn">clean_data</span>().<span class="fn">analyze</span>().<span class="fn">generate_report</span>())
+        <span class="kw">if</span> recipient:
+            <span class="kw">self</span>.<span class="fn">send_email</span>(recipient, sender, password)
+        <span class="fn">print</span>(<span class="str">"\n✅ Pipeline complete!"</span>)
+
+<span class="cmt"># ── Run It ──</span>
+pipeline = <span class="cls">WeeklyReportPipeline</span>()
+pipeline.<span class="fn">run</span>()   <span class="cmt"># Email args add karo for email sending</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAREER TIPS -->
+<div class="divider"></div>
+<div class="chapter" id="tips">
+  <span class="ch-label">Career Section</span>
+  <h2>💼 Job Tips + Salary Expectations</h2>
+
+  <table>
+    <tr><th>Role</th><th>Experience</th><th>Salary Range</th><th>Key Skills</th></tr>
+    <tr><td>Junior Data Analyst</td><td>0-1 year</td><td>₹3-6 LPA</td><td>Excel, SQL, Basic Python, Pandas</td></tr>
+    <tr><td>Data Analyst</td><td>1-3 years</td><td>₹6-14 LPA</td><td>Python, SQL, Visualization, Statistics</td></tr>
+    <tr><td>Senior Data Analyst</td><td>3-6 years</td><td>₹14-25 LPA</td><td>ML basics, Dashboards, Business insights</td></tr>
+    <tr><td>Lead Analyst</td><td>6+ years</td><td>₹25-50 LPA</td><td>Strategy, Team lead, Advanced ML, Storytelling</td></tr>
+    <tr><td>Analytics Manager</td><td>8+ years</td><td>₹40-80 LPA</td><td>Leadership, Product sense, Stakeholder mgmt</td></tr>
+  </table>
+
+  <div class="section">
+    <h3>Resume mein kya dikhao</h3>
+    <div class="step-guide">
+      <div class="step-guide-title">Job-Ready Portfolio Checklist</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-left"><div class="step-num">✓</div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>3-4 GitHub Projects with README</h4>
+            <p>Har project ka ek Jupyter Notebook — problem statement, data, analysis, insights. Screenshot bhi daalo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">✓</div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Kaggle Profile (Silver+ Medal)</h4>
+            <p>2-3 competitions mein participate karo ya notebooks publish karo. Upvotes aate hain toh visibility badhti hai.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">✓</div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>1 Streamlit App Live</h4>
+            <p>Ek dashboard live deploy karo (free Streamlit Cloud pe). Portfolio mein link daao — impressive lagta hai!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">✓</div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>SQL Skills Prove Karo</h4>
+            <p>HackerRank ya StrataScratch pe SQL challenges solve karo. Certificate download karo — resume pe add karo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num">✓</div><div class="step-line"></div></div>
+          <div class="step-content">
+            <h4>Numbers use karo resume mein</h4>
+            <p>"Analyzed data" nahi — "Analyzed 2M+ records, reduced report generation time from 3 hours to 5 minutes using Python automation"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>💡 FINAL ADVICE</strong>
+    Seekhna kabhi band mat karo — data analytics field fast evolve hoti hai. Har 6 mahine koi naya tool ya technique aata hai. Communities join karo: r/datascience, Analytics Vidhya, Kaggle discussions. Dusron se seekho aur share karo!
+  </div>
+</div>
+
+</div><!-- /content -->
+<footer>
+  <span style="color:var(--py2)">Python</span> &nbsp;·&nbsp; Data Analysis Advanced Course &nbsp;·&nbsp; Plotly · SQL · Streamlit · ML · Automation &nbsp;·&nbsp; <span style="color:var(--green)">Keep Analyzing! 📊🚀</span>
+</footer>
+</div><!-- /main -->
+</body>
+</html>
